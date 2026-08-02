@@ -6,8 +6,11 @@ const logDev = (event, params) => {
   if (isDev) console.log('[Analytics]', event, params);
 };
 
-const hasGa = () => config.gaId && typeof window.gtag === 'function';
-const hasPixel = () => config.metaPixelId && typeof window.fbq === 'function';
+const getGaId = () => config.gaId || (typeof window !== 'undefined' ? window.__AUSAUTH_GA_ID__ : '') || '';
+const getPixelId = () => config.metaPixelId || (typeof window !== 'undefined' ? window.__AUSAUTH_PIXEL_ID__ : '') || '';
+
+const hasGa = () => getGaId() && typeof window.gtag === 'function';
+const hasPixel = () => getPixelId() && typeof window.fbq === 'function';
 
 /**
  * Track a custom event in GA4 and Meta Pixel (when configured).
@@ -49,7 +52,7 @@ export const trackPageView = (path, title) => {
   logDev('page_view', { path, title });
 
   if (hasGa()) {
-    window.gtag('config', config.gaId, {
+    window.gtag('config', getGaId(), {
       page_path: path,
       page_title: title || document.title,
     });
