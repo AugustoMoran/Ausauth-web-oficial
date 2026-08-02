@@ -137,7 +137,7 @@ const Header = () => {
                 <img 
                   src="/logooficial.png" 
                   alt="Ausauth" 
-                  className="h-10 md:h-20 w-auto object-contain transition-all duration-500 drop-shadow-[0_0_15px_rgba(139,92,246,0.3)] group-hover:drop-shadow-[0_0_20px_rgba(139,92,246,0.6)]"
+                  className="h-8 sm:h-10 md:h-20 w-auto object-contain transition-all duration-500 drop-shadow-[0_0_15px_rgba(139,92,246,0.3)] group-hover:drop-shadow-[0_0_20px_rgba(139,92,246,0.6)]"
                 />
               </motion.div>
               <div className="hidden lg:flex flex-col">
@@ -150,6 +150,31 @@ const Header = () => {
             </Link>
           </div>
 
+          {/* Nav links — mobile */}
+          <div className="flex md:hidden items-center gap-3 flex-1 justify-end min-w-0">
+            <Link
+              to="/demos"
+              onClick={() => dispatch(closeMenu())}
+              className="text-[10px] font-bold text-gray-400 hover:text-white transition-colors uppercase tracking-wider whitespace-nowrap"
+            >
+              DEMOS
+            </Link>
+            <Link
+              to="/proyectos"
+              onClick={() => dispatch(closeMenu())}
+              className="text-[10px] font-bold text-gray-400 hover:text-white transition-colors uppercase tracking-wider whitespace-nowrap"
+            >
+              PROYECTOS
+            </Link>
+            <Link
+              to="/servicios"
+              onClick={() => dispatch(closeMenu())}
+              className="text-[10px] font-bold text-gray-400 hover:text-white transition-colors uppercase tracking-wider whitespace-nowrap"
+            >
+              TECNOLOGÍA
+            </Link>
+          </div>
+
           {/* Nav Links Desktop */}
           <div className="hidden md:flex items-center gap-8">
             <Link to="/proyectos" className="text-sm font-bold text-gray-400 hover:text-white transition-colors uppercase tracking-widest">PROYECTOS</Link>
@@ -157,8 +182,8 @@ const Header = () => {
             <Link to="/servicios" className="text-sm font-bold text-gray-400 hover:text-white transition-colors uppercase tracking-widest">TECNOLOGÍA</Link>
           </div>
 
-          {/* Right Section */}
-          <div className="flex items-center gap-4">
+          {/* Right Section — desktop only (mobile: login/profile in hamburger) */}
+          <div className="hidden md:flex items-center gap-4">
             <div className="hidden md:flex flex-1 max-w-[150px] relative" ref={suggestionsRef}>
               <form onSubmit={handleSearch} className="w-full">
                 <div className="relative w-full">
@@ -299,7 +324,15 @@ const Header = () => {
               onClick={() => dispatch(closeMenu())}
               className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 font-bold transition-colors text-white"
             >
-              Demos Interactivas
+              Demos
+            </Link>
+
+            <Link
+              to="/servicios"
+              onClick={() => dispatch(closeMenu())}
+              className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 font-bold transition-colors text-white"
+            >
+              Tecnología
             </Link>
 
             <Link
@@ -327,8 +360,8 @@ const Header = () => {
             )}
           </div>
 
-          {/* Footer */}
-          <div className="p-6 border-t border-white/5 space-y-3">
+          {/* Footer — Ingresar al final del menú */}
+          <div className="p-5 border-t border-white/5 space-y-2">
             {isAuthenticated ? (
               <>
                 <Link
@@ -338,8 +371,17 @@ const Header = () => {
                 >
                   Mi Perfil
                 </Link>
-                <button 
-                  onClick={() => { logout(); dispatch(closeMenu()); }} 
+                {isAdmin && (
+                  <Link
+                    to="/admin"
+                    onClick={() => dispatch(closeMenu())}
+                    className="block w-full text-center py-3 rounded-xl bg-primary-400/10 text-primary-400 font-bold text-sm"
+                  >
+                    Panel Admin
+                  </Link>
+                )}
+                <button
+                  onClick={() => { logout(); dispatch(closeMenu()); }}
                   className="w-full py-3 rounded-xl text-red-400 font-bold text-sm hover:bg-red-500/10 transition-colors"
                 >
                   Cerrar Sesión
@@ -347,10 +389,18 @@ const Header = () => {
               </>
             ) : (
               <>
-                <Link to="/login" onClick={() => dispatch(closeMenu())} className="block w-full text-center py-3 rounded-xl bg-primary-400 text-black font-black uppercase text-xs">
-                  Iniciar Sesión
+                <Link
+                  to="/login"
+                  onClick={() => dispatch(closeMenu())}
+                  className="block w-full text-center py-3.5 rounded-xl bg-primary-400 text-black font-black uppercase tracking-tighter text-sm"
+                >
+                  Ingresar
                 </Link>
-                <Link to="/registro" onClick={() => dispatch(closeMenu())} className="block w-full text-center py-3 rounded-xl border border-white/10 text-white font-bold text-xs uppercase">
+                <Link
+                  to="/registro"
+                  onClick={() => dispatch(closeMenu())}
+                  className="block w-full text-center py-2.5 rounded-xl border border-white/10 text-gray-400 font-bold text-xs uppercase"
+                >
                   Registrarse
                 </Link>
               </>
