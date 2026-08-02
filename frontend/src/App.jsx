@@ -35,6 +35,9 @@ const FAQsAdmin = lazy(() => import('./pages/admin/FAQsAdmin'));
 
 const MyQuotes = lazy(() => import('./pages/MyQuotes'));
 
+// Demo routes
+import { demoRoutes } from './demos/DemoRoutes';
+
 // Guards
 const ProtectedRoute = ({ children }) => {
   const user = useSelector(selectCurrentUser);
@@ -132,6 +135,9 @@ const App = () => {
       <Route path="/admin/servicios" element={<AdminRoute><ServicesAdmin /></AdminRoute>} />
       {/* <Route path="/admin/testimonios" element={<AdminRoute><TestimonialsAdmin /></AdminRoute>} /> */}
       <Route path="/admin/faqs" element={<AdminRoute><FAQsAdmin /></AdminRoute>} />
+
+      {/* Demo routes (no main Layout wrapper) */}
+      {demoRoutes}
 
       <Route path="*" element={<Layout><NotFound /></Layout>} />
           </Routes>

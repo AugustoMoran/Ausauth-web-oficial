@@ -11,6 +11,9 @@ const config = {
   // API
   apiUrl: import.meta.env.VITE_API_URL || '/api',
 
+  // Site URL (SEO, canonical, sitemap)
+  siteUrl: (import.meta.env.VITE_SITE_URL || 'https://ausauth.com').replace(/\/$/, ''),
+
   // Store branding
   storeName: import.meta.env.VITE_STORE_NAME || 'Ausauth',
 

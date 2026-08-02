@@ -153,6 +153,7 @@ const Header = () => {
           {/* Nav Links Desktop */}
           <div className="hidden md:flex items-center gap-8">
             <Link to="/proyectos" className="text-sm font-bold text-gray-400 hover:text-white transition-colors uppercase tracking-widest">PROYECTOS</Link>
+            <Link to="/demos" className="text-sm font-bold text-gray-400 hover:text-white transition-colors uppercase tracking-widest">DEMOS</Link>
             <Link to="/servicios" className="text-sm font-bold text-gray-400 hover:text-white transition-colors uppercase tracking-widest">TECNOLOGÍA</Link>
           </div>
 
@@ -291,6 +292,14 @@ const Header = () => {
               className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 font-bold transition-colors text-white"
             >
               Proyectos
+            </Link>
+
+            <Link
+              to="/demos"
+              onClick={() => dispatch(closeMenu())}
+              className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 font-bold transition-colors text-white"
+            >
+              Demos Interactivas
             </Link>
 
             <Link

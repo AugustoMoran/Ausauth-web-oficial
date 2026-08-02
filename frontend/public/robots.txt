@@ -1,0 +1,11 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Allow: /
+
+Disallow: /admin
+Disallow: /admin/
+Disallow: /perfil
+Disallow: /mis-presupuestos
+Disallow: /demos/ecommerce/admin
+
+Sitemap: https://ausauth.com/sitemap.xml
