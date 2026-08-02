@@ -20,7 +20,22 @@ const DemoNavbar = ({ links = [], actions = [] }) => {
             <span className="text-lg font-bold" style={{ color: 'var(--demo-text)' }}>{theme.logoText}</span>
           </Link>
 
-          <div className="hidden md:flex items-center gap-6">
+          <div className="hidden md:flex items-center gap-4">
+            <Link
+              to="/"
+              className="text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors hover:opacity-80"
+              style={{ color: 'var(--demo-text-muted)', border: '1px solid var(--demo-border)' }}
+            >
+              ← AusAuth
+            </Link>
+            <Link
+              to="/demos"
+              className="text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors hover:opacity-80"
+              style={{ color: 'var(--demo-text-muted)', border: '1px solid var(--demo-border)' }}
+            >
+              Demos
+            </Link>
+            <div className="h-4 w-px" style={{ background: 'var(--demo-border)' }} />
             {links.map((link) => (
               <a
                 key={link.href}
@@ -73,6 +88,12 @@ const DemoNavbar = ({ links = [], actions = [] }) => {
             style={{ borderColor: 'var(--demo-border)', background: 'var(--demo-bg)' }}
           >
             <div className="px-4 py-4 space-y-3">
+              <Link to="/" className="block text-sm font-medium py-2" style={{ color: 'var(--demo-primary)' }}>
+                ← Volver a AusAuth
+              </Link>
+              <Link to="/demos" className="block text-sm font-medium py-2" style={{ color: 'var(--demo-text)' }}>
+                Todas las demos
+              </Link>
               {links.map((link) => (
                 <a key={link.href} href={link.href} className="block text-sm font-medium py-2" style={{ color: 'var(--demo-text)' }}>
                   {link.label}

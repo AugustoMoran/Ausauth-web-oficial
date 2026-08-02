@@ -2,15 +2,21 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useDemoTheme } from '../context/DemoThemeContext';
 import { getWhatsAppLink } from '../config/demoConfig';
+import { trackDemoCtaClick } from '../../utils/analytics';
 
 const DemoCTA = () => {
-  const { theme } = useDemoTheme();
+  const { theme, demoId } = useDemoTheme();
+
+  const handleClick = () => {
+    trackDemoCtaClick(demoId, theme.rubro);
+  };
 
   return (
     <motion.a
       href={getWhatsAppLink(theme)}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={handleClick}
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
       whileHover={{ scale: 1.05 }}

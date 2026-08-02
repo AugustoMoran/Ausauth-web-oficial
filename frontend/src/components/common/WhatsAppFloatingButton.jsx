@@ -2,6 +2,8 @@ import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaWhatsapp } from 'react-icons/fa';
 import { HiX } from 'react-icons/hi';
+import config from '../../config/app';
+import { trackWhatsAppClick } from '../../utils/analytics';
 
 const WhatsAppFloatingButton = () => {
   const [showTooltip, setShowTooltip] = React.useState(false);
@@ -38,6 +40,7 @@ const WhatsAppFloatingButton = () => {
         href={`https://wa.me/${config.whatsappNumber}?text=Hola!%20Vi%20tu%20web%20y%20me%20gustar%C3%ADa%20consultar%20por%20un%20proyecto.`}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => trackWhatsAppClick('whatsapp_floating_button')}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
         className="bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-2xl flex items-center justify-center transition-colors group relative"

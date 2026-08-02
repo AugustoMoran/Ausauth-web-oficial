@@ -22,6 +22,8 @@ export const DEMO_THEMES = {
     font: 'Inter',
     logo: '🛍️',
     logoText: 'ShopPro',
+    coverImage: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&h=700&fit=crop&q=85',
+    heroImage: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1920&h=1080&fit=crop&q=85',
   },
   restaurant: {
     id: 'restaurant',
@@ -44,6 +46,8 @@ export const DEMO_THEMES = {
     font: 'Inter',
     logo: '🍽️',
     logoText: 'La Terraza',
+    coverImage: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&h=700&fit=crop&q=85',
+    heroImage: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&h=1080&fit=crop&q=85',
   },
   realestate: {
     id: 'realestate',
@@ -66,6 +70,8 @@ export const DEMO_THEMES = {
     font: 'Inter',
     logo: '🏠',
     logoText: 'PropiedadPlus',
+    coverImage: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&h=700&fit=crop&q=85',
+    heroImage: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1920&h=1080&fit=crop&q=85',
   },
   salon: {
     id: 'salon',
@@ -88,6 +94,8 @@ export const DEMO_THEMES = {
     font: 'Inter',
     logo: '💇',
     logoText: 'Bella Studio',
+    coverImage: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1200&h=700&fit=crop&q=85',
+    heroImage: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1920&h=1080&fit=crop&q=85',
   },
   gym: {
     id: 'gym',
@@ -110,6 +118,8 @@ export const DEMO_THEMES = {
     font: 'Inter',
     logo: '💪',
     logoText: 'PowerFit',
+    coverImage: 'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=1200&h=700&fit=crop&q=85',
+    heroImage: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1920&h=1080&fit=crop&q=85',
   },
 };
 

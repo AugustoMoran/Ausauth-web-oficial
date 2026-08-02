@@ -33,3 +33,5 @@ export const useDemoTheme = () => {
   if (!ctx) throw new Error('useDemoTheme must be used within DemoThemeProvider');
   return ctx;
 };
+
+export const useDemoThemeOptional = () => useContext(DemoThemeContext);

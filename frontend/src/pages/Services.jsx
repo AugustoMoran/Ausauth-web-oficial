@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { HiOutlineCode, HiOutlineServer, HiOutlineShieldCheck, HiOutlineCube, HiOutlineLightningBolt, HiOutlineGlobeAlt, HiOutlineChartBar, HiOutlineAcademicCap } from 'react-icons/hi';
 import { Link } from 'react-router-dom';
 import config from '../config/app';
+import { trackWhatsAppClick } from '../utils/analytics';
 
 const ServiceCard = ({ icon: Icon, title, description, features, color }) => (
   <motion.div 
@@ -111,6 +112,7 @@ const Services = () => {
                 href={`https://wa.me/${config.whatsappNumber}?text=Hola%20Ausauth!%20Me%20gustaría%20consultar%20por%20un%20servicio%20especializado.`}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick('services_cta')}
                 className="px-12 py-5 bg-white text-black font-black uppercase italic tracking-tighter rounded-2xl hover:bg-primary-400 transition-all scale-100 hover:scale-105"
             >
                 Iniciar Consultoría

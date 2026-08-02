@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import DemoButton from './DemoButton';
+import { trackFormSubmit } from '../../utils/analytics';
 
-const DemoForm = ({ fields, onSubmit, submitLabel = 'Enviar', className = '' }) => {
+const DemoForm = ({ fields, onSubmit, submitLabel = 'Enviar', className = '', formName = 'demo_form' }) => {
   const [formData, setFormData] = useState({});
   const [submitted, setSubmitted] = useState(false);
 
@@ -9,6 +10,7 @@ const DemoForm = ({ fields, onSubmit, submitLabel = 'Enviar', className = '' }) 
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    trackFormSubmit(formName);
     onSubmit?.(formData);
     setSubmitted(true);
     setTimeout(() => setSubmitted(false), 3000);

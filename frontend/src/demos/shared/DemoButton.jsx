@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { trackWhatsAppClick, isWhatsAppUrl } from '../../utils/analytics';
 
 const variants = {
   primary: 'text-white shadow-lg',
@@ -16,6 +17,7 @@ const DemoButton = ({
   href,
   className = '',
   disabled = false,
+  trackSource,
   ...props
 }) => {
   const sizes = {
@@ -40,8 +42,17 @@ const DemoButton = ({
   };
 
   if (href) {
+    const handleLinkClick = (e) => {
+      if (isWhatsAppUrl(href)) {
+        trackWhatsAppClick(trackSource || 'demo_button', {
+          label: typeof children === 'string' ? children : undefined,
+        });
+      }
+      onClick?.(e);
+    };
+
     return (
-      <motion.a href={href} className={`${base} ${variants[variant]}`} style={style} {...motionProps} {...props}>
+      <motion.a href={href} onClick={handleLinkClick} className={`${base} ${variants[variant]}`} style={style} {...motionProps} {...props}>
         {children}
       </motion.a>
     );

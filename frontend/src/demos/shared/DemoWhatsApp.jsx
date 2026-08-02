@@ -1,15 +1,26 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import config from '../../config/app';
+import { useDemoThemeOptional } from '../context/DemoThemeContext';
+import { trackWhatsAppClick } from '../../utils/analytics';
 
-const DemoWhatsApp = ({ message }) => {
+const DemoWhatsApp = ({ message, source = 'demo_floating' }) => {
+  const themeCtx = useDemoThemeOptional();
   const link = `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(message || 'Hola! Quiero más información.')}`;
+
+  const handleClick = () => {
+    trackWhatsAppClick(source, {
+      demo_id: themeCtx?.demoId,
+      rubro: themeCtx?.theme?.rubro,
+    });
+  };
 
   return (
     <motion.a
       href={link}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={handleClick}
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.9 }}
       className="fixed bottom-6 left-6 z-50 w-14 h-14 rounded-full bg-[#25D366] flex items-center justify-center shadow-lg shadow-green-500/30"

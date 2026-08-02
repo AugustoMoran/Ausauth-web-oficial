@@ -14,6 +14,13 @@ const config = {
   // Site URL (SEO, canonical, sitemap)
   siteUrl: (import.meta.env.VITE_SITE_URL || 'https://ausauth.com').replace(/\/$/, ''),
 
+  // Analytics (optional — leave empty to disable)
+  gaId: import.meta.env.VITE_GA_ID || '',
+  metaPixelId: import.meta.env.VITE_META_PIXEL_ID || '',
+  analyticsEnabled: Boolean(
+    import.meta.env.VITE_GA_ID || import.meta.env.VITE_META_PIXEL_ID
+  ),
+
   // Store branding
   storeName: import.meta.env.VITE_STORE_NAME || 'Ausauth',
 

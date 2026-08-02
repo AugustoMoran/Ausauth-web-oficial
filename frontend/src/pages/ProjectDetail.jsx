@@ -13,6 +13,7 @@ import {
 } from "react-icons/hi";
 import { FaWhatsapp } from "react-icons/fa";
 import config from "../config/app";
+import { trackWhatsAppClick } from "../utils/analytics";
 
 const ProjectDetail = () => {
   const { id } = useParams();
@@ -82,6 +83,7 @@ const ProjectDetail = () => {
                 href={`https://wa.me/${waNumber}?text=Hola%20Ausauth!%20Vi%20su%20proyecto%20${encodeURIComponent(project.nombre)}%20y%20me%20gustaría%20desarrollar%20algo%20similar.`}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick('project_detail', { project: project.nombre })}
                 className="bg-primary-400 hover:bg-cyan-400 text-black px-12 py-6 rounded-2xl font-black flex items-center gap-4 transition-all hover:scale-105 active:scale-95 shadow-[0_0_50px_rgba(139,92,246,0.3)] italic uppercase tracking-widest text-sm"
               >
                 <FaWhatsapp size={20} /> Iniciar Consulta
