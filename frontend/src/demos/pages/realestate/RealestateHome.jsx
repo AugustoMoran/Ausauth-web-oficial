@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import DemoNavbar from '../../shared/DemoNavbar';
 import DemoHero from '../../shared/DemoHero';
@@ -10,12 +9,14 @@ import DemoForm from '../../shared/DemoForm';
 import DemoModal from '../../shared/DemoModal';
 import DemoCTASection from '../../shared/DemoCTASection';
 import { DemoTestimonials } from '../../shared/DemoTestimonials';
-import config from '../../../config/app';
+import { getWhatsAppLink } from '../../config/demoConfig';
+import { useDemoTheme } from '../../context/DemoThemeContext';
 import { properties, team, blogPosts, testimonials } from '../../data/realestate';
 
 const formatPrice = (p) => `${p.currency} $${p.price.toLocaleString()}`;
 
 const RealestateHome = () => {
+  const { theme } = useDemoTheme();
   const [typeFilter, setTypeFilter] = useState('all');
   const [searchLocation, setSearchLocation] = useState('');
   const [selectedProperty, setSelectedProperty] = useState(null);
@@ -105,8 +106,8 @@ const RealestateHome = () => {
               <img src={member.image} alt={member.name} className="w-24 h-24 rounded-full object-cover mx-auto mb-4" loading="lazy" />
               <h3 className="font-bold" style={{ color: 'var(--demo-text)' }}>{member.name}</h3>
               <p className="text-sm mb-3" style={{ color: 'var(--demo-primary)' }}>{member.role}</p>
-              <DemoButton size="sm" href={`https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(`Hola ${member.name}, quiero consultar sobre una propiedad.`)}`}>
-                Contactar
+              <DemoButton size="sm" href={getWhatsAppLink(theme, 'equipo demo')} trackSource="realestate_team">
+                Solicitar info
               </DemoButton>
             </DemoCard>
           ))}
@@ -166,8 +167,8 @@ const RealestateHome = () => {
             </div>
             <div className="flex items-center justify-between">
               <span className="text-2xl font-bold" style={{ color: 'var(--demo-primary)' }}>{formatPrice(selectedProperty)}</span>
-              <DemoButton href={`https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(`Hola, me interesa: ${selectedProperty.title}`)}`}>
-                Consultar
+              <DemoButton href={getWhatsAppLink(theme, `propiedad ejemplo — ${selectedProperty.title}`)} trackSource="realestate_property">
+                Solicitar info
               </DemoButton>
             </div>
           </div>

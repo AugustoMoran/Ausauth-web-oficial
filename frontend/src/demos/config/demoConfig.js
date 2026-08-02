@@ -7,7 +7,7 @@ export const DEMO_THEMES = {
     tagline: 'E-commerce Profesional',
     description: 'Tienda online completa con carrito, checkout y panel administrativo.',
     rubro: 'e-commerce',
-    whatsappMessage: 'Hola! Me interesa una web de e-commerce como la demo que vi. Quiero una tienda online profesional para mi negocio.',
+    whatsappMessage: 'Hola AusAuth! Estoy viendo la DEMO de Tienda Online en ausauth.com. Quisiera información para desarrollar un e-commerce similar para mi negocio.',
     colors: {
       primary: '#8B5CF6',
       primaryDark: '#6D28D9',
@@ -31,7 +31,7 @@ export const DEMO_THEMES = {
     tagline: 'Experiencia Gastronómica Premium',
     description: 'Web elegante con menú digital, reservas y pedidos por WhatsApp.',
     rubro: 'restaurante',
-    whatsappMessage: 'Hola! Me interesa una web para restaurante como la demo que vi. Quiero mostrar mi menú y recibir reservas online.',
+    whatsappMessage: 'Hola AusAuth! Estoy viendo la DEMO de Restaurante en ausauth.com. Quisiera información para un sitio con menú digital y reservas online.',
     colors: {
       primary: '#D97706',
       primaryDark: '#B45309',
@@ -55,7 +55,7 @@ export const DEMO_THEMES = {
     tagline: 'Propiedades de Confianza',
     description: 'Portal inmobiliario con buscador avanzado, fichas y simulador de crédito.',
     rubro: 'inmobiliaria',
-    whatsappMessage: 'Hola! Me interesa una web inmobiliaria como la demo que vi. Necesito mostrar propiedades y captar clientes.',
+    whatsappMessage: 'Hola AusAuth! Estoy viendo la DEMO de Inmobiliaria en ausauth.com. Quisiera información para un portal de propiedades similar.',
     colors: {
       primary: '#0EA5E9',
       primaryDark: '#0284C7',
@@ -79,7 +79,7 @@ export const DEMO_THEMES = {
     tagline: 'Belleza & Estilo',
     description: 'Web elegante con reserva de turnos, servicios, galería y gift cards.',
     rubro: 'peluquería / estética',
-    whatsappMessage: 'Hola! Me interesa una web para mi peluquería/centro de estética como la demo que vi. Quiero reservas online y mostrar mis servicios.',
+    whatsappMessage: 'Hola AusAuth! Estoy viendo la DEMO de Centro de Estética en ausauth.com. Quisiera información para un sitio con reservas de turnos y servicios.',
     colors: {
       primary: '#EC4899',
       primaryDark: '#DB2777',
@@ -103,7 +103,7 @@ export const DEMO_THEMES = {
     tagline: 'Transforma Tu Vida',
     description: 'Web deportiva con planes, clases, calculadora IMC y tienda de suplementos.',
     rubro: 'gimnasio',
-    whatsappMessage: 'Hola! Me interesa una web para gimnasio como la demo que vi. Quiero mostrar planes, clases y captar nuevos miembros.',
+    whatsappMessage: 'Hola AusAuth! Estoy viendo la DEMO de Gimnasio en ausauth.com. Quisiera información para un sitio con planes, clases y captación de miembros.',
     colors: {
       primary: '#EF4444',
       primaryDark: '#DC2626',
@@ -123,9 +123,11 @@ export const DEMO_THEMES = {
   },
 };
 
-export const getWhatsAppLink = (theme) => {
-  const message = encodeURIComponent(theme.whatsappMessage);
-  return `https://wa.me/${config.whatsappNumber}?text=${message}`;
+export const getWhatsAppLink = (theme, detail) => {
+  const message = detail
+    ? `${theme.whatsappMessage} Referencia en la demo: ${detail}.`
+    : theme.whatsappMessage;
+  return `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(message)}`;
 };
 
 export const ALL_DEMOS = Object.values(DEMO_THEMES);

@@ -4,9 +4,12 @@ import config from '../../config/app';
 import { useDemoThemeOptional } from '../context/DemoThemeContext';
 import { trackWhatsAppClick } from '../../utils/analytics';
 
+const DEFAULT_MESSAGE = 'Hola AusAuth! Estoy explorando una DEMO en ausauth.com. Quisiera información para desarrollar un sitio web similar para mi negocio.';
+
 const DemoWhatsApp = ({ message, source = 'demo_floating' }) => {
   const themeCtx = useDemoThemeOptional();
-  const link = `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(message || 'Hola! Quiero más información.')}`;
+  const text = message || themeCtx?.theme?.whatsappMessage || DEFAULT_MESSAGE;
+  const link = `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(text)}`;
 
   const handleClick = () => {
     trackWhatsAppClick(source, {

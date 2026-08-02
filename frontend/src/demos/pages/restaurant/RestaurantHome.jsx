@@ -10,12 +10,14 @@ import DemoGallery from '../../shared/DemoGallery';
 import DemoCTASection from '../../shared/DemoCTASection';
 import DemoModal from '../../shared/DemoModal';
 import { DemoTestimonials, DemoFAQ, DemoNewsletter } from '../../shared/DemoTestimonials';
-import config from '../../../config/app';
+import { getWhatsAppLink } from '../../config/demoConfig';
+import { useDemoTheme } from '../../context/DemoThemeContext';
 import { menuCategories, menuItems, events, testimonials, faqs, gallery } from '../../data/restaurant';
 
 const formatPrice = (n) => `$${n.toLocaleString('es-AR')}`;
 
 const RestaurantHome = () => {
+  const { theme } = useDemoTheme();
   const [activeCategory, setActiveCategory] = useState('all');
   const [showReserve, setShowReserve] = useState(false);
 
@@ -30,7 +32,7 @@ const RestaurantHome = () => {
     ? menuItems
     : menuItems.filter((m) => m.category === activeCategory);
 
-  const whatsappOrder = `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent('Hola! Quiero hacer un pedido en La Terraza.')}`;
+  const whatsappLink = getWhatsAppLink(theme);
 
   return (
     <div className="pt-[92px]">
@@ -70,7 +72,9 @@ const RestaurantHome = () => {
                     <span className="font-bold" style={{ color: 'var(--demo-primary)' }}>{formatPrice(item.price)}</span>
                   </div>
                   <p className="text-sm mb-4" style={{ color: 'var(--demo-text-muted)' }}>{item.description}</p>
-                  <DemoButton size="sm" href={whatsappOrder}>Pedir por WhatsApp</DemoButton>
+                  <DemoButton size="sm" href={getWhatsAppLink(theme, `menú — ${item.name}`)} trackSource="restaurant_menu">
+                    Solicitar info
+                  </DemoButton>
                 </div>
               </DemoCard>
             </motion.div>
@@ -144,7 +148,7 @@ const RestaurantHome = () => {
         title="Reserva Tu Mesa"
         description="Vive una experiencia gastronómica inolvidable"
         cta={{ label: 'Reservar Ahora', onClick: () => setShowReserve(true) }}
-        ctaSecondary={{ label: 'Pedir por WhatsApp', href: whatsappOrder }}
+        ctaSecondary={{ label: 'Consultar por WhatsApp', href: whatsappLink }}
       />
 
       <DemoModal isOpen={showReserve} onClose={() => setShowReserve(false)} title="Reservar Mesa">

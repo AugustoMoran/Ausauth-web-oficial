@@ -7,7 +7,7 @@ import config from '../../config/app';
 import { trackWhatsAppClick } from '../../utils/analytics';
 
 const DemosIndex = () => {
-  const whatsappLink = `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent('Hola! Vi las demos de AusAuth y me gustaría consultar por una web para mi negocio.')}`;
+  const whatsappLink = `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent('Hola AusAuth! Estoy viendo las DEMOS en ausauth.com. Quisiera información para desarrollar un sitio web para mi negocio.')}`;
 
   return (
     <div className="min-h-screen bg-[#050505] text-white">
@@ -155,7 +155,7 @@ const DemosIndex = () => {
         </div>
       </section>
 
-      <DemoWhatsApp message="Hola! Vi las demos de AusAuth y me gustaría consultar por una web para mi negocio." source="demos_floating" />
+      <DemoWhatsApp message="Hola AusAuth! Estoy viendo las DEMOS en ausauth.com. Quisiera información para desarrollar un sitio web para mi negocio." source="demos_floating" />
     </div>
   );
 };
