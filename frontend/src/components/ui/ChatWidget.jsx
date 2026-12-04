@@ -54,22 +54,14 @@ function ProductCard({ product, onAddToCart, onBuyNow }) {
 
       {/* Bottom row: buttons */}
       <div className="flex gap-1">
-        <button
-          onClick={() => onAddToCart(product)}
-          className="flex-1 px-2 py-1 text-xs rounded-md bg-primary-400 hover:bg-primary-500 text-white font-medium transition-colors flex items-center justify-center gap-1"
-          title="Agregar al carrito"
+        <a
+          href="https://wa.me/5491168393582?text=Hola%2C%20llegu%C3%A9%20a%20trav%C3%A9s%20de%20la%20web%20de%20AUSAUTH%20y%20quisiera%20consultar%20por%20un%20desarrollo%20digital."
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex-1 px-2 py-1 text-xs rounded-md bg-primary-400 hover:bg-primary-500 text-black font-medium transition-colors text-center"
         >
-          <FiShoppingCart size={12} />
-          Carrito
-        </button>
-        <button
-          onClick={() => onBuyNow(product)}
-          className="flex-1 px-2 py-1 text-xs rounded-md bg-gray-700 hover:bg-gray-600 text-gray-100 font-medium transition-colors flex items-center justify-center gap-1"
-          title="Comprar ahora"
-        >
-          <FiArrowRight size={12} />
-          Comprar
-        </button>
+          Consultar
+        </a>
       </div>
     </div>
   );

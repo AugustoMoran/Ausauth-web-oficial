@@ -1,5 +1,3 @@
-import React from 'react';
-import { motion } from 'framer-motion';
 import { useDemoTheme } from '../context/DemoThemeContext';
 import { getWhatsAppLink } from '../config/demoConfig';
 import { trackDemoCtaClick } from '../../utils/analytics';
@@ -7,28 +5,24 @@ import { trackDemoCtaClick } from '../../utils/analytics';
 const DemoCTA = () => {
   const { theme, demoId } = useDemoTheme();
 
-  const handleClick = () => {
-    trackDemoCtaClick(demoId, theme.rubro);
-  };
-
   return (
-    <motion.a
-      href={getWhatsAppLink(theme)}
-      target="_blank"
-      rel="noopener noreferrer"
-      onClick={handleClick}
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
-      className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-5 py-3 rounded-full text-sm font-bold text-white shadow-2xl transition-shadow hover:shadow-[0_0_30px_var(--demo-primary)]"
-      style={{ background: `linear-gradient(135deg, var(--demo-primary), var(--demo-secondary))` }}
-    >
-      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15v-4H7l5-9v4h4l-5 9z"/>
-      </svg>
-      Quiero una web como esta
-    </motion.a>
+    <div className="fixed bottom-0 inset-x-0 z-50 border-t border-white/10 bg-black/90 backdrop-blur-md">
+      <div className="max-w-6xl mx-auto px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-3 sm:justify-between">
+        <p className="text-sm text-white">
+          Demostración de {theme.name}. ¿Querés una plataforma como esta para tu negocio?
+        </p>
+        <a
+          href={getWhatsAppLink(theme)}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => trackDemoCtaClick(demoId, theme.rubro)}
+          className="inline-flex justify-center rounded-full px-4 py-2 text-sm font-semibold text-white"
+          style={{ background: 'var(--demo-primary)' }}
+        >
+          Solicitar un desarrollo similar
+        </a>
+      </div>
+    </div>
   );
 };
 

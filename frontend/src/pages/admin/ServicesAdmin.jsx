@@ -22,7 +22,9 @@ const EMPTY = {
   descripcion: '', 
   icono: '',
   orden: 0,
-  beneficios: ''
+  beneficios: '',
+  problemas: '',
+  funcionalidades: '',
 };
 
 const ServicesAdmin = () => {
@@ -42,7 +44,9 @@ const ServicesAdmin = () => {
     try {
       const payload = {
         ...form,
-        beneficios: form.beneficios.split('\n').filter(Boolean)
+        beneficios: form.beneficios.split('\n').map((line) => line.trim()).filter(Boolean),
+        problemas: form.problemas.split('\n').map((line) => line.trim()).filter(Boolean),
+        funcionalidades: form.funcionalidades.split('\n').map((line) => line.trim()).filter(Boolean),
       };
 
       if (editing) {
@@ -71,7 +75,9 @@ const ServicesAdmin = () => {
       descripcion: s.descripcion,
       icono: s.icono || '',
       orden: s.orden || 0,
-      beneficios: s.beneficios?.join('\n') || ''
+      beneficios: s.beneficios?.join('\n') || '',
+      problemas: s.problemas?.join('\n') || '',
+      funcionalidades: s.funcionalidades?.join('\n') || '',
     });
     setShowForm(true);
   };
@@ -233,7 +239,29 @@ const ServicesAdmin = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-black text-gray-500 mb-3 uppercase tracking-[0.2em] italic">Value Props (una por línea)</label>
+                  <label className="block text-xs font-semibold text-gray-400 mb-3">Problemas que resuelve (uno por línea)</label>
+                  <textarea
+                    rows="3"
+                    placeholder="Un problema por línea"
+                    value={form.problemas}
+                    onChange={(e) => setForm({ ...form, problemas: e.target.value })}
+                    className="w-full bg-white/5 border border-white/10 rounded-[2rem] px-6 py-5 text-white font-medium focus:border-primary-400 outline-none transition-all resize-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-gray-400 mb-3">Funcionalidades (una por línea)</label>
+                  <textarea
+                    rows="3"
+                    placeholder="Una funcionalidad por línea"
+                    value={form.funcionalidades}
+                    onChange={(e) => setForm({ ...form, funcionalidades: e.target.value })}
+                    className="w-full bg-white/5 border border-white/10 rounded-[2rem] px-6 py-5 text-white font-medium focus:border-primary-400 outline-none transition-all resize-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-black text-gray-500 mb-3 uppercase tracking-[0.2em] italic">Beneficios (uno por línea)</label>
                   <textarea
                     rows="3"
                     required

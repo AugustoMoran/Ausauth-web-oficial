@@ -22,7 +22,6 @@ const uploadRoutes = require('./src/routes/upload');
 const webhookRoutes = require('./src/routes/webhook');
 const popupRoutes = require('./src/routes/popup');
 const chatRoutes = require('./src/routes/chat');
-const testRoutes = require('./src/routes/test');
 const locationRoutes = require('./src/routes/location');
 
 // NEW: Quote and admin routes
@@ -114,7 +113,7 @@ app.use('/api/upload', uploadRoutes);
 app.use('/api/webhook', webhookRoutes);
 app.use('/api/popup', popupRoutes);
 app.use('/api/chat', chatRoutes);
-app.use('/api/test', testRoutes);
+// Diagnostic routes stay in src/routes/test.js and are not mounted.
 app.use('/api/location', locationRoutes);
 
 // NEW: Quote and admin routes
@@ -132,25 +131,6 @@ app.use('/api/pdf', pdfRoutes);
 // Health check
 app.get('/health', (req, res) => {
   res.json({ status: 'ok', env: process.env.NODE_ENV, timestamp: new Date() });
-});
-
-// TEST PDF ENDPOINT - Simple text response to verify server is working
-app.get('/api/test-pdf', (req, res) => {
-  try {
-    console.log('🧪 TEST-PDF: Request received');
-    
-    // Send JSON response instead of trying to generate PDF
-    // This will confirm the endpoint works
-    res.json({
-      success: true,
-      message: 'PDF endpoint is working',
-      timestamp: new Date().toISOString(),
-      note: 'Use /api/quotes/:id/pdf to download actual PDFs'
-    });
-  } catch (e) {
-    console.error('🧪 TEST-PDF: Error:', e.message);
-    res.status(500).json({ error: e.message });
-  }
 });
 
 // 404

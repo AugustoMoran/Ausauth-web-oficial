@@ -15,6 +15,8 @@ const statusColors = {
 
 const EcommerceAdmin = () => {
   const [tab, setTab] = useState('products');
+  const [stock, setStock] = useState(() => Object.fromEntries(products.map((product) => [product.id, product.stock])));
+  const changeStock = (id, delta) => setStock((current) => ({ ...current, [id]: Math.max(0, (current[id] || 0) + delta) }));
 
   const tabs = [
     { id: 'products', label: 'Productos' },
@@ -58,7 +60,7 @@ const EcommerceAdmin = () => {
                   <div className="flex-1">
                     <h3 className="font-semibold text-sm" style={{ color: 'var(--demo-text)' }}>{p.name}</h3>
                     <p className="text-sm font-bold" style={{ color: 'var(--demo-primary)' }}>{formatPrice(p.price)}</p>
-                    <p className="text-xs" style={{ color: 'var(--demo-text-muted)' }}>Stock: {p.stock}</p>
+                    <p className="text-xs" style={{ color: 'var(--demo-text-muted)' }}>Stock: {stock[p.id]}</p>
                   </div>
                   <DemoButton size="sm" variant="secondary">Editar</DemoButton>
                 </div>
@@ -104,14 +106,15 @@ const EcommerceAdmin = () => {
                 {products.map((p) => (
                   <tr key={p.id} style={{ borderBottom: '1px solid var(--demo-border)' }}>
                     <td className="py-3" style={{ color: 'var(--demo-text)' }}>{p.name}</td>
-                    <td className="py-3 text-center font-bold" style={{ color: 'var(--demo-text)' }}>{p.stock}</td>
+                    <td className="py-3 text-center font-bold" style={{ color: 'var(--demo-text)' }}>{stock[p.id]}</td>
                     <td className="py-3 text-center">
-                      <span className="text-xs px-2 py-1 rounded-full" style={{ background: p.stock > 20 ? '#22c55e20' : '#f59e0b20', color: p.stock > 20 ? '#22c55e' : '#f59e0b' }}>
-                        {p.stock > 20 ? 'OK' : 'Bajo'}
+                      <span className="text-xs px-2 py-1 rounded-full" style={{ background: stock[p.id] > 20 ? '#22c55e20' : '#f59e0b20', color: stock[p.id] > 20 ? '#22c55e' : '#f59e0b' }}>
+                        {stock[p.id] > 20 ? 'OK' : 'Bajo'}
                       </span>
                     </td>
-                    <td className="py-3 text-right">
-                      <DemoButton size="sm" variant="secondary">Actualizar</DemoButton>
+                    <td className="py-3 text-right space-x-2">
+                      <button type="button" onClick={() => changeStock(p.id, -1)} className="px-2 py-1 rounded-lg text-sm" style={{ border: '1px solid var(--demo-border)', color: 'var(--demo-text)' }}>−</button>
+                      <button type="button" onClick={() => changeStock(p.id, 1)} className="px-2 py-1 rounded-lg text-sm" style={{ border: '1px solid var(--demo-border)', color: 'var(--demo-text)' }}>+</button>
                     </td>
                   </tr>
                 ))}

@@ -19,6 +19,7 @@ const RealestateHome = () => {
   const { theme } = useDemoTheme();
   const [typeFilter, setTypeFilter] = useState('all');
   const [searchLocation, setSearchLocation] = useState('');
+  const [maxPrice, setMaxPrice] = useState('');
   const [selectedProperty, setSelectedProperty] = useState(null);
   const [showCredit, setShowCredit] = useState(false);
   const [creditAmount, setCreditAmount] = useState(200000);
@@ -33,7 +34,8 @@ const RealestateHome = () => {
 
   const filtered = properties.filter((p) => {
     if (typeFilter !== 'all' && p.type !== typeFilter) return false;
-    if (searchLocation && !p.location.toLowerCase().includes(searchLocation.toLowerCase())) return false;
+    if (searchLocation && !`${p.location} ${p.title}`.toLowerCase().includes(searchLocation.toLowerCase())) return false;
+    if (maxPrice && p.type === 'venta' && p.price > Number(maxPrice)) return false;
     return true;
   });
 
@@ -46,7 +48,7 @@ const RealestateHome = () => {
       <DemoHero
         title="Encuentra Tu Propiedad Ideal"
         subtitle="PropiedadPlus"
-        description="Más de 500 propiedades en venta y alquiler. Asesoramiento personalizado y confianza garantizada."
+        description="Ejemplo de portal con búsqueda, filtros y fichas. Los inmuebles y el equipo son ficticios."
         image="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1920&h=1080&fit=crop"
         cta={{ label: 'Ver Propiedades', href: '#propiedades' }}
         ctaSecondary={{ label: 'Simular Crédito', onClick: () => setShowCredit(true) }}
@@ -62,6 +64,12 @@ const RealestateHome = () => {
             className="flex-1 rounded-xl px-4 py-3 text-sm focus:outline-none"
             style={{ background: 'var(--demo-bg-card)', color: 'var(--demo-text)', border: '1px solid var(--demo-border)' }}
           />
+          <select value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} className="rounded-xl px-4 py-3 text-sm" style={{ background: 'var(--demo-bg-card)', color: 'var(--demo-text)', border: '1px solid var(--demo-border)' }}>
+            <option value="">Precio de venta</option>
+            <option value="150000">Hasta USD 150.000</option>
+            <option value="300000">Hasta USD 300.000</option>
+            <option value="500000">Hasta USD 500.000</option>
+          </select>
           <div className="flex gap-2">
             {['all', 'venta', 'alquiler'].map((t) => (
               <button key={t} onClick={() => setTypeFilter(t)} className="px-4 py-2 rounded-xl text-sm font-semibold" style={{ background: typeFilter === t ? 'var(--demo-primary)' : 'var(--demo-bg-card)', color: typeFilter === t ? '#fff' : 'var(--demo-text-muted)', border: '1px solid var(--demo-border)' }}>

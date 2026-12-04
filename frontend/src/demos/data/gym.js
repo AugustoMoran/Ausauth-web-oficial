@@ -8,28 +8,28 @@ export const classes = [
   { name: 'CrossFit', instructor: 'Marcos Vega', time: '07:00', duration: '60 min', image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&h=400&fit=crop', intensity: 'Alta' },
   { name: 'Yoga Flow', instructor: 'Ana Belén', time: '09:00', duration: '45 min', image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&h=400&fit=crop', intensity: 'Baja' },
   { name: 'Spinning', instructor: 'Carlos Ruiz', time: '18:00', duration: '45 min', image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&h=400&fit=crop', intensity: 'Alta' },
-  { name: 'Boxing', instructor: 'Diego Morales', time: '19:00', duration: '60 min', image: 'https://images.unsplash.com/photo-1549719386-69dfcf70a575?w=600&h=400&fit=crop', intensity: 'Alta' },
+  { name: 'Boxing', instructor: 'Diego Morales', time: '19:00', duration: '60 min', image: 'https://images.unsplash.com/photo-1517438476312-10d79c077509?w=600&h=400&fit=crop', intensity: 'Alta' },
   { name: 'Pilates', instructor: 'Laura Sánchez', time: '10:00', duration: '50 min', image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&h=400&fit=crop', intensity: 'Media' },
   { name: 'HIIT', instructor: 'Marcos Vega', time: '20:00', duration: '30 min', image: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&h=400&fit=crop', intensity: 'Alta' },
 ];
 
 export const trainers = [
-  { name: 'Marcos Vega', role: 'Head Coach', specialty: 'CrossFit & HIIT', image: 'https://images.unsplash.com/photo-1567013129542-5744e4fe7b6c?w=300&h=300&fit=crop', certs: ['CrossFit L2', 'NSCA-CPT'] },
+  { name: 'Marcos Vega', role: 'Head Coach', specialty: 'CrossFit & HIIT', image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&h=300&fit=crop', certs: ['CrossFit L2', 'NSCA-CPT'] },
   { name: 'Ana Belén', role: 'Yoga Instructor', specialty: 'Yoga & Pilates', image: 'https://images.unsplash.com/photo-1594381898411-846e7d193883?w=300&h=300&fit=crop', certs: ['RYT-500', 'Pilates Mat'] },
   { name: 'Carlos Ruiz', role: 'Spinning Coach', specialty: 'Ciclismo & Cardio', image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=300&h=300&fit=crop', certs: ['Spinning Certified'] },
-  { name: 'Diego Morales', role: 'Boxing Coach', specialty: 'Boxeo & MMA', image: 'https://images.unsplash.com/photo-1583454110551-21f2f2ea8cd7?w=300&h=300&fit=crop', certs: ['Boxing Coach L3'] },
+  { name: 'Diego Morales', role: 'Boxing Coach', specialty: 'Boxeo & MMA', image: 'https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=300&h=300&fit=crop', certs: ['Boxing Coach L3'] },
 ];
 
 export const supplements = [
   { name: 'Proteína Whey 1kg', price: 18500, image: 'https://images.unsplash.com/photo-1593095948071-474c5cc2989d?w=400&h=400&fit=crop', category: 'Proteínas' },
-  { name: 'Creatina Monohidrato', price: 8900, image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d4486?w=400&h=400&fit=crop', category: 'Performance' },
-  { name: 'BCAA 300g', price: 7200, image: 'https://images.unsplash.com/photo-1579722821273-04436c4e1c1f?w=400&h=400&fit=crop', category: 'Recovery' },
+  { name: 'Creatina Monohidrato', price: 8900, image: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=400&h=400&fit=crop', category: 'Performance' },
+  { name: 'BCAA 300g', price: 7200, image: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=400&h=400&fit=crop', category: 'Recovery' },
   { name: 'Pre-Workout', price: 9500, image: 'https://images.unsplash.com/photo-1593095948071-474c5cc2989d?w=400&h=400&fit=crop', category: 'Energía' },
 ];
 
 export const routines = [
   { title: 'Principiante Full Body', level: 'Principiante', duration: '45 min', exercises: 8, image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&h=400&fit=crop' },
-  { title: 'Hipertrofia Avanzada', level: 'Avanzado', duration: '75 min', exercises: 12, image: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2fa1?w=600&h=400&fit=crop' },
+  { title: 'Hipertrofia Avanzada', level: 'Avanzado', duration: '75 min', exercises: 12, image: 'https://images.unsplash.com/photo-1581009137042-c552e485697a?w=600&h=400&fit=crop' },
   { title: 'Cardio Explosivo', level: 'Intermedio', duration: '30 min', exercises: 6, image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&h=400&fit=crop' },
 ];
 

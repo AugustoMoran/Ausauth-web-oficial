@@ -7,6 +7,8 @@ export const SITEMAP_STATIC_ROUTES = [
   { path: '/proyectos', changefreq: 'weekly', priority: 0.9 },
   { path: '/servicios', changefreq: 'monthly', priority: 0.8 },
   { path: '/downloads', changefreq: 'monthly', priority: 0.6 },
+  { path: '/nosotros', changefreq: 'monthly', priority: 0.7 },
+  { path: '/contact', changefreq: 'monthly', priority: 0.8 },
   { path: '/demos', changefreq: 'weekly', priority: 0.9 },
   { path: '/demos/ecommerce', changefreq: 'weekly', priority: 0.8 },
   { path: '/demos/ecommerce/carrito', changefreq: 'monthly', priority: 0.5 },
@@ -15,8 +17,6 @@ export const SITEMAP_STATIC_ROUTES = [
   { path: '/demos/realestate', changefreq: 'weekly', priority: 0.8 },
   { path: '/demos/salon', changefreq: 'weekly', priority: 0.8 },
   { path: '/demos/gym', changefreq: 'weekly', priority: 0.8 },
-  { path: '/login', changefreq: 'yearly', priority: 0.3 },
-  { path: '/registro', changefreq: 'yearly', priority: 0.3 },
 ];
 
 export const ROBOTS_DISALLOW = [
@@ -24,5 +24,7 @@ export const ROBOTS_DISALLOW = [
   '/admin/',
   '/perfil',
   '/mis-presupuestos',
+  '/login',
+  '/registro',
   '/demos/ecommerce/admin',
 ];

@@ -20,6 +20,8 @@ const RestaurantHome = () => {
   const { theme } = useDemoTheme();
   const [activeCategory, setActiveCategory] = useState('all');
   const [showReserve, setShowReserve] = useState(false);
+  const [dish, setDish] = useState(null);
+  const [sampleOrder, setSampleOrder] = useState([]);
 
   const navLinks = [
     { label: 'Menú', href: '#menu' },
@@ -61,7 +63,7 @@ const RestaurantHome = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredMenu.map((item, i) => (
             <motion.div key={item.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}>
-              <DemoCard padding="p-0">
+              <DemoCard padding="p-0" className="cursor-pointer" onClick={() => setDish(item)}>
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <img src={item.image} alt={item.name} className="w-full h-full object-cover" loading="lazy" />
                   {item.popular && <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold text-white" style={{ background: 'var(--demo-primary)' }}>Popular</span>}
@@ -72,8 +74,8 @@ const RestaurantHome = () => {
                     <span className="font-bold" style={{ color: 'var(--demo-primary)' }}>{formatPrice(item.price)}</span>
                   </div>
                   <p className="text-sm mb-4" style={{ color: 'var(--demo-text-muted)' }}>{item.description}</p>
-                  <DemoButton size="sm" href={getWhatsAppLink(theme, `menú — ${item.name}`)} trackSource="restaurant_menu">
-                    Solicitar info
+                  <DemoButton size="sm" onClick={() => { setSampleOrder((current) => [...current, item]); setDish(item); }}>
+                    Sumar al pedido de ejemplo
                   </DemoButton>
                 </div>
               </DemoCard>
@@ -87,7 +89,7 @@ const RestaurantHome = () => {
           {[
             { icon: '🕐', title: 'Horarios', text: 'Mar-Dom: 12:00 - 23:00' },
             { icon: '📍', title: 'Ubicación', text: 'Av. Santa Fe 2500, CABA' },
-            { icon: '📞', title: 'Contacto', text: '+54 11 4567-8900' },
+            { icon: '🍽', title: 'Pedido de ejemplo', text: sampleOrder.length ? `${sampleOrder.length} plato${sampleOrder.length === 1 ? '' : 's'} en esta simulación` : 'Todavía no sumaste platos' },
           ].map((item, i) => (
             <DemoCard key={i} className="text-center">
               <span className="text-3xl mb-3 block">{item.icon}</span>
@@ -150,6 +152,17 @@ const RestaurantHome = () => {
         cta={{ label: 'Reservar Ahora', onClick: () => setShowReserve(true) }}
         ctaSecondary={{ label: 'Consultar por WhatsApp', href: whatsappLink }}
       />
+
+      <DemoModal isOpen={dish !== null} onClose={() => setDish(null)} title={dish?.name || 'Plato'}>
+        {dish && (
+          <div>
+            <img src={dish.image} alt="" className="w-full aspect-video object-cover rounded-xl mb-4" />
+            <p className="mb-3" style={{ color: 'var(--demo-text-muted)' }}>{dish.description}</p>
+            <p className="text-xl font-semibold mb-4" style={{ color: 'var(--demo-primary)' }}>{formatPrice(dish.price)}</p>
+            <DemoButton onClick={() => setSampleOrder((current) => [...current, dish])}>Sumar al pedido de ejemplo</DemoButton>
+          </div>
+        )}
+      </DemoModal>
 
       <DemoModal isOpen={showReserve} onClose={() => setShowReserve(false)} title="Reservar Mesa">
         <DemoForm

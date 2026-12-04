@@ -31,7 +31,7 @@ export const products = [
   },
   {
     id: 4, name: 'Camisa Premium Cotton', price: 18999, category: 'fashion',
-    image: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2b?w=600&h=600&fit=crop',
+    image: 'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=600&h=600&fit=crop',
     rating: 4.6, reviews: 98, stock: 35,
     description: 'Camisa de algodón egipcio 100%, corte slim fit.',
     features: ['Algodón egipcio', 'Corte slim fit', 'No plancha'],
@@ -52,14 +52,14 @@ export const products = [
   },
   {
     id: 7, name: 'Laptop Stand Pro', price: 15999, category: 'tech',
-    image: 'https://images.unsplash.com/photo-1527864553155-7d27893c34ef?w=600&h=600&fit=crop',
+    image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&h=600&fit=crop',
     rating: 4.4, reviews: 89, stock: 55,
     description: 'Soporte ergonómico de aluminio para laptop hasta 17".',
     features: ['Aluminio premium', 'Ajustable', 'Hasta 17"'],
   },
   {
     id: 8, name: 'Bolso Urban Classic', price: 27999, category: 'fashion',
-    image: 'https://images.unsplash.com/photo-1548036328-c9fa89d12838?w=600&h=600&fit=crop',
+    image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=600&h=600&fit=crop',
     rating: 4.7, reviews: 145, stock: 18,
     description: 'Bolso urbano de cuero sintético premium con múltiples compartimentos.',
     features: ['Cuero sintético', 'Anti-robo', 'USB integrado'],

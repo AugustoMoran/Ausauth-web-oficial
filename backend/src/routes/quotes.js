@@ -16,10 +16,11 @@ const {
   getPDFErrorLog,
 } = require('../controllers/quoteGeneratorController');
 
-// Test endpoint - NO AUTH (goes before protect middleware)
-router.get('/test/pdf', testPDF);
-router.get('/debug/pdf-errors', getPDFErrorLog);  // Debug errors
-router.post('/test/resend/:numero', require('../controllers/quoteGeneratorController').testResendQuote); // Test resend by numero
+const { adminOnly } = require('../middleware/auth');
+
+router.get('/test/pdf', protect, adminOnly, testPDF);
+router.get('/debug/pdf-errors', protect, adminOnly, getPDFErrorLog);
+router.post('/test/resend/:numero', protect, adminOnly, require('../controllers/quoteGeneratorController').testResendQuote);
 
 // Apply auth middleware to all routes below
 router.use(protect);

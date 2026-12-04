@@ -93,7 +93,7 @@ const Profile = () => {
           </div>
 
           <div className="pt-6 border-t border-white/10">
-            <h3 className="text-[10px] font-black uppercase tracking-widest text-primary-400 mb-6 italic">Geolocalización y Despacho</h3>
+            <h3 className="text-sm font-semibold text-[#F97316] mb-6">Ubicación</h3>
             <div className="space-y-6">
               <div>
                 <label className="block text-[10px] font-black uppercase tracking-widest text-gray-500 mb-2 ml-4">Calle y número</label>

@@ -3,9 +3,9 @@ import { FaWhatsapp, FaInstagram } from 'react-icons/fa';
 import ChatWidget from './ChatWidget';
 import config from '../../config/app';
 import { trackWhatsAppClick } from '../../utils/analytics';
+import { whatsappLink } from '../../utils/whatsapp';
 
 const FloatingButtons = () => {
-  const waNumber = config.whatsappNumber;
   const instaUrl = config.instagramUrl;
 
   return (
@@ -13,7 +13,7 @@ const FloatingButtons = () => {
       <ChatWidget />
 
       <a
-        href={`https://wa.me/${waNumber}`}
+        href={whatsappLink()}
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => trackWhatsAppClick('floating_buttons')}

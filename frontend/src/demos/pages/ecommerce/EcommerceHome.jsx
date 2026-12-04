@@ -59,6 +59,8 @@ const ProductCard = ({ product }) => {
 const EcommerceHome = () => {
   const { count } = useDemoCart();
   const [search, setSearch] = useState('');
+  const [category, setCategory] = useState('all');
+  const [sort, setSort] = useState('featured');
 
   const navLinks = [
     { label: 'Productos', href: '#productos' },
@@ -69,9 +71,14 @@ const EcommerceHome = () => {
 
   const navActions = [{ label: `🛒 (${count})`, onClick: () => window.location.href = '/demos/ecommerce/carrito' }];
 
-  const filtered = search
-    ? products.filter((p) => p.name.toLowerCase().includes(search.toLowerCase()))
-    : products;
+  const filtered = products
+    .filter((product) => category === 'all' || product.category === category)
+    .filter((product) => product.name.toLowerCase().includes(search.toLowerCase()))
+    .sort((a, b) => {
+      if (sort === 'price-asc') return a.price - b.price;
+      if (sort === 'price-desc') return b.price - a.price;
+      return 0;
+    });
 
   return (
     <div className="pt-[92px]">
@@ -95,30 +102,44 @@ const EcommerceHome = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.05 }}
+              onClick={() => { setCategory(cat.id); document.getElementById('productos')?.scrollIntoView({ behavior: 'smooth' }); }}
               className="rounded-2xl p-6 text-center cursor-pointer transition-all hover:scale-105"
-              style={{ background: 'var(--demo-bg-card)', border: '1px solid var(--demo-border)' }}
+              style={{ background: category === cat.id ? 'var(--demo-primary)' : 'var(--demo-bg-card)', border: '1px solid var(--demo-border)', color: category === cat.id ? '#fff' : 'inherit' }}
             >
               <span className="text-3xl mb-2 block">{cat.icon}</span>
-              <p className="font-semibold text-sm" style={{ color: 'var(--demo-text)' }}>{cat.name}</p>
-              <p className="text-xs mt-1" style={{ color: 'var(--demo-text-muted)' }}>{cat.count} productos</p>
+              <p className="font-semibold text-sm">{cat.name}</p>
+              <p className="text-xs mt-1 opacity-80">{products.filter((product) => product.category === cat.id).length} en esta demo</p>
             </motion.div>
           ))}
         </div>
       </DemoSection>
 
       <DemoSection id="productos" subtitle="Destacados" title="Productos Populares">
-        <div className="mb-8 max-w-md mx-auto">
+        <div className="mb-8 flex flex-col sm:flex-row gap-3 max-w-3xl mx-auto">
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Buscar productos..."
-            className="w-full rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2"
+            className="flex-1 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2"
             style={{ background: 'var(--demo-bg-card)', color: 'var(--demo-text)', border: '1px solid var(--demo-border)' }}
           />
+          <select
+            value={sort}
+            onChange={(e) => setSort(e.target.value)}
+            className="rounded-xl px-4 py-3 text-sm"
+            style={{ background: 'var(--demo-bg-card)', color: 'var(--demo-text)', border: '1px solid var(--demo-border)' }}
+          >
+            <option value="featured">Destacados</option>
+            <option value="price-asc">Precio menor</option>
+            <option value="price-desc">Precio mayor</option>
+          </select>
+          <button type="button" onClick={() => setCategory('all')} className="rounded-xl px-4 py-3 text-sm" style={{ border: '1px solid var(--demo-border)', color: 'var(--demo-text)' }}>
+            Todas
+          </button>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {filtered.slice(0, 8).map((p) => <ProductCard key={p.id} product={p} />)}
+          {filtered.map((p) => <ProductCard key={p.id} product={p} />)}
         </div>
         <div className="text-center mt-8">
           <DemoButton variant="outline" onClick={() => setSearch('')}>Ver Todos los Productos</DemoButton>

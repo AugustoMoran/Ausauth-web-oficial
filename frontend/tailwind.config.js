@@ -5,38 +5,39 @@ export default {
     extend: {
       colors: {
         primary: {
-          50:  '#F5F3FF',
-          100: '#EDE9FE',
-          200: '#DDD6FE',
-          300: '#C4B5FD',
-          400: '#8B5CF6', // Electric Violet
-          500: '#7C3AED', // Deeper Violet
-          600: '#6D28D9',
-          700: '#5B21B6',
-          800: '#4C1D95',
-          900: '#2E1065',
+          50: '#FFF7ED',
+          100: '#FFEDD5',
+          200: '#FED7AA',
+          300: '#FDBA74',
+          400: '#FB923C',
+          500: '#F97316',
+          600: '#EA580C',
+          700: '#C2410C',
+          800: '#9A3412',
+          900: '#7C2D12',
         },
         secondary: {
-          400: '#3B82F6', // Blue Neon
-          500: '#2563EB',
+          400: '#A3A3A3',
+          500: '#737373',
+          600: '#525252',
         },
         dark: {
-          pure: '#000000',
-          rich: '#050505',
-          card: 'rgba(20, 20, 25, 0.7)',
+          pure: '#090909',
+          rich: '#111111',
+          card: '#1C1C1C',
         },
         accent: {
-          400: '#FF0000',
-          500: '#CC0000',
-          600: '#999999',
+          400: '#F97316',
+          500: '#EA580C',
+          600: '#A3A3A3',
         },
         pearl: {
-          DEFAULT: '#F5F5F5', // body bg — light gray
-          dark:    '#E8E8E8', // borders / dividers
+          DEFAULT: '#F5F5F5',
+          dark: '#E8E8E8',
         },
         ink: {
-          DEFAULT: '#000000', // black for text
-          soft:    '#2A2A2A', // dark gray for text
+          DEFAULT: '#090909',
+          soft: '#1C1C1C',
         },
       },
       fontFamily: {

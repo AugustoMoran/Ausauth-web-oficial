@@ -4,7 +4,7 @@ import AdminLayout from '../../components/admin/AdminLayout';
 import { useGetProjectsQuery } from '../../services/projectsApi';
 import { useGetAllQuotesQuery } from '../../services/quotesApi';
 import { formatCurrency } from '../../utils/formatCurrency';
-import { HiOutlineDocumentText, HiOutlineCube, HiOutlineCurrencyDollar, HiOutlineTrendingUp } from 'react-icons/hi';
+import { HiOutlineDocumentText, HiOutlineCube, HiOutlineCurrencyDollar } from 'react-icons/hi';
 
 const StatCard = ({ icon: Icon, label, value, color, delay }) => (
   <motion.div 
@@ -20,10 +20,6 @@ const StatCard = ({ icon: Icon, label, value, color, delay }) => (
       <p className="text-sm text-gray-400 font-bold uppercase tracking-widest mb-1">{label}</p>
       <div className="flex items-baseline gap-2">
         <p className="text-4xl font-black text-white italic tracking-tighter">{value}</p>
-        <div className="text-emerald-400 flex items-center text-xs font-bold">
-          <HiOutlineTrendingUp size={14} className="mr-1" />
-          +12%
-        </div>
       </div>
     </div>
   </motion.div>
@@ -92,7 +88,7 @@ const Dashboard = () => {
                 <h2 className="text-2xl font-black text-white uppercase italic tracking-tighter">Actividad Reciente</h2>
                 <p className="text-xs text-gray-500 font-bold uppercase tracking-widest mt-1">Últimos movimientos del sistema</p>
               </div>
-              <button className="text-sm font-black text-primary-400 uppercase tracking-widest hover:underline">Ver reporte completo</button>
+              <a href="/admin/presupuestos" className="text-sm font-semibold text-primary-400 hover:underline">Ver presupuestos</a>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-sm text-left">

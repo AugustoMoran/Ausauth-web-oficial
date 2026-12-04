@@ -9,17 +9,17 @@ export const menuCategories = [
 
 export const menuItems = [
   { id: 1, name: 'Carpaccio de Res', category: 'entradas', price: 18900, image: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=600&h=600&fit=crop', description: 'Finas láminas de res con rúcula, parmesano y reducción de balsámico.', popular: true },
-  { id: 2, name: 'Burrata con Tomates', category: 'entradas', price: 16500, image: 'https://images.unsplash.com/photo-1608897012298-45ec2661135c?w=600&h=600&fit=crop', description: 'Burrata fresca con tomates cherry confitados y pesto de albahaca.' },
+  { id: 2, name: 'Burrata con Tomates', category: 'entradas', price: 16500, image: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600&h=600&fit=crop', description: 'Burrata fresca con tomates cherry confitados y pesto de albahaca.' },
   { id: 3, name: 'Bife de Chorizo', category: 'principales', price: 32500, image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600&h=600&fit=crop', description: 'Corte premium 400g con papas rosti y vegetales grillados.', popular: true },
   { id: 4, name: 'Salmón a la Plancha', category: 'principales', price: 28900, image: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600&h=600&fit=crop', description: 'Salmón fresco con salsa de limón y puré de coliflor.' },
   { id: 5, name: 'Risotto de Hongos', category: 'pastas', price: 21500, image: 'https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=600&h=600&fit=crop', description: 'Arroz cremoso con hongos porcini y trufa.' },
   { id: 6, name: 'Tiramisú Clásico', category: 'postres', price: 9800, image: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=600&h=600&fit=crop', description: 'Receta tradicional italiana con café y mascarpone.' },
-  { id: 7, name: 'Vino Malbec Reserva', category: 'bebidas', price: 12000, image: 'https://images.unsplash.com/photo-1510812431400-574010103dcb?w=600&h=600&fit=crop', description: 'Malbec de Mendoza, cosecha 2022.' },
+  { id: 7, name: 'Vino Malbec Reserva', category: 'bebidas', price: 12000, image: 'https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=600&h=600&fit=crop', description: 'Malbec de Mendoza, cosecha 2022.' },
   { id: 8, name: 'Menú Degustación', category: 'especiales', price: 45000, image: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&h=600&fit=crop', description: '5 tiempos diseñados por nuestro chef. Experiencia completa.', popular: true },
 ];
 
 export const events = [
-  { title: 'Noche de Vinos', date: '15 Feb 2026', description: 'Degustación de 6 vinos premium con maridaje.', image: 'https://images.unsplash.com/photo-1510812431400-574010103dcb?w=600&h=400&fit=crop' },
+  { title: 'Noche de Vinos', date: '15 Feb 2026', description: 'Degustación de 6 vinos premium con maridaje.', image: 'https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=600&h=400&fit=crop' },
   { title: 'Chef en Vivo', date: '22 Feb 2026', description: 'Show cooking con nuestro chef ejecutivo.', image: 'https://images.unsplash.com/photo-1555244162-803834f70033?w=600&h=400&fit=crop' },
   { title: 'Jazz & Dinner', date: '28 Feb 2026', description: 'Cena con música jazz en vivo.', image: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&h=400&fit=crop' },
 ];

@@ -34,6 +34,8 @@ const NAV_ITEMS = [
   { to: '/admin/usuarios', label: 'Gestión de Usuarios', icon: HiOutlineUsers },
   { to: '/admin/cloudinary', label: 'Almacenamiento', icon: HiOutlinePhotograph },
   { to: '/admin/categorias', label: 'Categorías', icon: HiOutlineTag },
+  { to: '/admin/cotizacion', label: 'Cotización', icon: HiOutlineDocument },
+  { to: '/admin/descargas', label: 'Descargas', icon: HiOutlinePhotograph },
 ];
 
 const AdminLayout = ({ children }) => {

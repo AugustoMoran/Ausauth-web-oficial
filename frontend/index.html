@@ -4,57 +4,49 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/logooficial.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#090909" />
     <meta name="robots" content="index, follow" />
-    <meta name="author" content="AusAuth" />
-    <link rel="canonical" href="https://ausauth.com" />
+    <meta name="author" content="AUSAUTH" />
+    <link rel="canonical" href="https://www.ausauth.com/" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     <!-- ANALYTICS_INJECT -->
 
-    <!-- SEO Primary Tags -->
-    <title>AusAuth - Desarrollo Web Profesional</title>
-    <meta name="description" content="Creamos landing pages, e-commerce, sistemas de gestión y aplicaciones web modernas para potenciar negocios y emprendimientos." />
-    
-    <!-- Open Graph / Social Media Meta Tags -->
+    <title>AUSAUTH | Desarrollo digital para empresas</title>
+    <meta name="description" content="AUSAUTH diseña y desarrolla sitios, tiendas online, sistemas de gestión y aplicaciones a medida para empresas y comercios." />
+
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://ausauth.com" />
-    <meta property="og:site_name" content="AusAuth" />
-    <meta property="og:title" content="AusAuth - Desarrollo Web Profesional" />
-    <meta property="og:description" content="Creamos landing pages, e-commerce, sistemas de gestión y aplicaciones web modernas para potenciar negocios y emprendimientos." />
-    <meta property="og:image" content="https://ausauth.com/og-image.png" />
-    <meta property="og:image:secure_url" content="https://ausauth.com/og-image.png" />
+    <meta property="og:url" content="https://www.ausauth.com/" />
+    <meta property="og:site_name" content="AUSAUTH" />
+    <meta property="og:title" content="AUSAUTH | Desarrollo digital para empresas" />
+    <meta property="og:description" content="Sitios, tiendas online, sistemas de gestión y aplicaciones a medida." />
+    <meta property="og:image" content="https://www.ausauth.com/og-image.png" />
+    <meta property="og:image:secure_url" content="https://www.ausauth.com/og-image.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
-    <!-- Twitter Meta Tags -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://ausauth.com" />
-    <meta name="twitter:title" content="AusAuth - Desarrollo Web Profesional" />
-    <meta name="twitter:description" content="Creamos landing pages, e-commerce, sistemas de gestión y aplicaciones web modernas para potenciar negocios y emprendimientos." />
-    <meta name="twitter:image" content="https://ausauth.com/og-image.png" />
+    <meta name="twitter:url" content="https://www.ausauth.com/" />
+    <meta name="twitter:title" content="AUSAUTH | Desarrollo digital para empresas" />
+    <meta name="twitter:description" content="Sitios, tiendas online, sistemas de gestión y aplicaciones a medida." />
+    <meta name="twitter:image" content="https://www.ausauth.com/og-image.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "AUSAUTH",
+        "url": "https://www.ausauth.com/",
+        "description": "Desarrollo digital de sitios, tiendas online, sistemas y aplicaciones a medida.",
+        "sameAs": ["https://www.instagram.com/ausauth.dev/"],
+        "areaServed": "AR"
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
-    <!-- Mercado Pago SDK - Must load before React app -->
-    <script type="text/javascript">
-      (function() {
-        const mpScript = document.createElement('script');
-        mpScript.src = 'https://sdk.mercadopago.com/js/v2';
-        mpScript.async = true;
-        mpScript.defer = true;
-        mpScript.onload = function() {
-          console.log('✅ Mercado Pago SDK loaded');
-        };
-        mpScript.onerror = function() {
-          console.warn('⚠️ Failed to load Mercado Pago SDK');
-        };
-        document.head.appendChild(mpScript);
-      })();
-    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

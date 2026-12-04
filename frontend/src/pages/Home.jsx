@@ -1,187 +1,209 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
-import Hero from '../components/layout/Hero';
-import ProjectCard from '../components/projects/ProjectCard';
 import { useGetProjectsQuery } from '../services/projectsApi';
-import { HiArrowRight, HiOutlineChip, HiOutlineCode, HiOutlineGlobeAlt, HiOutlinePresentationChartBar } from 'react-icons/hi';
-import { motion } from 'framer-motion';
+import ProjectCard from '../components/projects/ProjectCard';
+import FAQSection from '../components/home/FAQSection';
+import Seo from '../components/seo/Seo';
+import { whatsappLink } from '../utils/whatsapp';
+import { ALL_DEMOS } from '../demos/config/demoConfig';
+
+const solutions = [
+  { title: 'Desarrollo web', text: 'Sitios institucionales y landings que explican el negocio y abren una consulta.', href: '/servicios#desarrollo-web' },
+  { title: 'Ecommerce y marketplaces', text: 'Tiendas y plataformas de venta con catálogo, stock y cobro.', href: '/servicios#ecommerce' },
+  { title: 'Sistemas empresariales', text: 'Gestión, administración y facturación hechas para la operación real.', href: '/servicios#sistemas' },
+  { title: 'Aplicaciones', text: 'Productos web y multiplataforma para equipos y clientes.', href: '/servicios#aplicaciones' },
+  { title: 'Automatizaciones', text: 'APIs, pagos, avisos y procesos que dejan de hacerse a mano.', href: '/servicios#integraciones' },
+];
+
+const differences = [
+  { title: 'Soluciones a medida', text: 'Cada proyecto parte de cómo trabaja el negocio, no de una plantilla cerrada.' },
+  { title: 'De la idea a la implementación', text: 'Diseñamos, desarrollamos y dejamos la herramienta funcionando.' },
+  { title: 'Alcance variable', text: 'Podemos hacer un sitio comercial o un sistema con usuarios, datos e integraciones.' },
+  { title: 'Contacto directo', text: 'La consulta llega por WhatsApp, con el contexto de lo que viste en la web.' },
+];
+
+const deliverables = [
+  { title: 'Sitio comercial', text: 'Páginas que explican el negocio y abren una consulta.' },
+  { title: 'Tienda o plataforma', text: 'Catálogo, pedidos, stock y cobro en un solo lugar.' },
+  { title: 'Sistema o aplicación', text: 'Gestión interna, usuarios y procesos a medida.' },
+];
+
+const steps = [
+  { n: '01', title: 'Entendemos la necesidad', text: 'Escuchamos qué problema hay que resolver y qué tiene que poder hacer la solución.' },
+  { n: '02', title: 'Definimos el alcance', text: 'Acordamos qué entra en la primera versión y cómo se va a usar.' },
+  { n: '03', title: 'Diseñamos y desarrollamos', text: 'Construimos la interfaz, la lógica y las integraciones que el proyecto necesita.' },
+  { n: '04', title: 'Entregamos', text: 'Publicamos la solución y quedamos disponibles para los ajustes de salida.' },
+];
 
 const Home = () => {
-  const { data: featuredData } = useGetProjectsQuery({ limit: 4, sort: 'popular' });
-  const { data: newData } = useGetProjectsQuery({ limit: 4, sort: 'newest' });
+  const { data } = useGetProjectsQuery({ limit: 3, sort: 'newest' });
+  const projects = data?.proyectos || [];
 
   return (
-    <div className="bg-[#050505] min-h-screen text-white">
-      {/* Hero Agency Section */}
-      <Hero />
+    <div className="bg-[#090909] text-white">
+      <Seo
+        title="AUSAUTH | Desarrollo digital para empresas"
+        description="Diseñamos y desarrollamos sitios, tiendas online, sistemas de gestión y aplicaciones a medida."
+        path="/"
+      />
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Bento Services Section */}
-        <section className="py-24">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-black italic tracking-tighter uppercase mb-4">
-              SOLUCIONES PARA <span className="text-primary-400">IMPULSAR TU EMPRESA</span>
-            </h2>
-            <p className="text-gray-500 font-bold uppercase tracking-[0.3em] text-sm">TECNOLOGÍA Y EXPERIENCIA ORIENTADAS A RESULTADOS</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-4 grid-rows-2 gap-4 h-auto md:h-[600px]">
-            {/* Box 1: Web Apps */}
-            <motion.div 
-              whileHover={{ y: -5 }}
-              className="md:col-span-2 md:row-span-1 bg-white/5 border border-white/10 rounded-[2.5rem] p-8 relative overflow-hidden group backdrop-blur-xl"
-            >
-              <div className="relative z-10 h-full flex flex-col justify-between">
-                <div>
-                  <div className="w-12 h-12 rounded-2xl bg-primary-500/20 flex items-center justify-center mb-4 text-primary-400 group-hover:scale-110 transition-transform">
-                    <HiOutlineCode size={24} />
-                  </div>
-                  <h3 className="text-2xl font-black italic uppercase tracking-tighter mb-2">PLATAFORMAS WEB A MEDIDA</h3>
-                  <p className="text-gray-400 text-sm leading-relaxed max-w-xs">
-                    Desarrollamos sistemas personalizados para optimizar ventas, operaciones y procesos empresariales.
-                  </p>
-                </div>
-                <Link to="/proyectos" className="text-primary-400 font-black uppercase tracking-tighter text-xs mt-4 flex items-center gap-2 group-hover:gap-3 transition-all">
-                  Explorar tecnología <HiArrowRight />
-                </Link>
-              </div>
-              <div className="absolute top-0 right-0 w-32 h-32 bg-primary-400/10 blur-3xl -z-10" />
-            </motion.div>
-
-            {/* Box 2: E-commerce */}
-            <motion.div 
-              whileHover={{ y: -5 }}
-              className="md:col-span-1 md:row-span-1 bg-white/5 border border-white/10 rounded-[2.5rem] p-8 relative overflow-hidden group backdrop-blur-xl"
-            >
-              <div className="h-full flex flex-col justify-between">
-                <div className="w-12 h-12 rounded-2xl bg-secondary-500/20 flex items-center justify-center mb-4 text-secondary-400 group-hover:scale-110 transition-transform">
-                  <HiOutlineGlobeAlt size={24} />
-                </div>
-                <h3 className="text-xl font-black italic uppercase tracking-tighter leading-none mb-2">EXPERIENCIA CONECTADA</h3>
-                <p className="text-gray-500 text-xs">Integramos todos tus canales digitales para ofrecer una experiencia unificada a clientes y equipos.</p>
-              </div>
-            </motion.div>
-
-            {/* Box 3: Enterprise */}
-            <motion.div 
-              whileHover={{ y: -5 }}
-              className="md:col-span-1 md:row-span-2 bg-gradient-to-br from-primary-600 to-primary-900 border border-white/10 rounded-[2.5rem] p-8 relative overflow-hidden group flex flex-col justify-between"
-            >
-              <div className="relative z-10">
-                <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center mb-6 text-white group-hover:rotate-12 transition-transform">
-                  <HiOutlinePresentationChartBar size={24} />
-                </div>
-                <h3 className="text-2xl font-black italic uppercase tracking-tighter leading-tight mb-4 text-white">
-                  FACTURACIÓN Y SEGURIDAD
-                </h3>
-                <p className="text-white/70 text-sm mb-6">
-                  Integraciones con AFIP/ARCA, autenticación segura y gestión avanzada de usuarios.
-                </p>
-              </div>
-              <div className="w-full h-1/3 bg-black/20 rounded-2xl backdrop-blur-sm border border-white/10 flex flex-col items-center justify-center font-black italic tracking-widest text-xl">
-                <span>
-                  <span className="text-secondary-400">AUS</span>
-                  <span className="text-white">AUTH</span>
-                </span>
-              </div>
-              {/* Animated lines effect could go here */}
-            </motion.div>
-
-            {/* Box 4: AI Engine */}
-            <motion.div 
-              whileHover={{ y: -5 }}
-              className="md:col-span-1 md:row-span-1 bg-white/5 border border-white/10 rounded-[2.5rem] p-8 relative overflow-hidden group backdrop-blur-xl"
-            >
-              <div className="h-full flex flex-col justify-between">
-                <div className="w-12 h-12 rounded-2xl bg-primary-500/20 flex items-center justify-center mb-4 text-primary-400 group-hover:scale-110 transition-transform">
-                  <HiOutlineChip size={24} />
-                </div>
-                <h3 className="text-xl font-black italic uppercase tracking-tighter leading-none mb-2">CALIDAD GARANTIZADA</h3>
-                <p className="text-gray-500 text-xs">Probamos cada solución para garantizar estabilidad, rendimiento y confiabilidad a largo plazo.</p>
-              </div>
-            </motion.div>
-
-            {/* Box 5: Big CTA */}
-            <motion.div 
-              whileHover={{ scale: 1.01 }}
-              className="md:col-span-2 md:row-span-1 bg-white/5 border border-white/10 rounded-[2.5rem] p-4 flex flex-col sm:flex-row items-center gap-6 group hover:border-primary-400/30 transition-all backdrop-blur-md"
-            >
-              <div className="flex-1 p-4">
-                <h2 className="text-3xl font-black italic uppercase tracking-tighter mb-2">
-                  ¿Listo para <span className="text-primary-400">Escalar?</span>
-                </h2>
-                <p className="text-gray-500 text-sm font-bold uppercase tracking-widest">Inicia tu transformación hoy</p>
-              </div>
-              <Link to="/proyectos" className="bg-primary-400 text-black font-black px-10 py-6 rounded-2xl hover:bg-white hover:scale-105 transition-all w-full sm:w-auto text-center uppercase tracking-tighter italic">
-                Cotizar Proyecto
+      <section className="relative overflow-hidden border-b border-white/10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20 lg:py-28 grid lg:grid-cols-2 gap-14 items-center">
+          <div>
+            <p className="text-sm text-[#F97316] font-medium mb-4">Desarrollo digital</p>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05]">
+              Desarrollamos tecnología para impulsar negocios.
+            </h1>
+            <p className="mt-6 text-lg text-zinc-400 max-w-xl leading-relaxed">
+              Transformamos ideas y necesidades empresariales en soluciones digitales. Diseñamos y desarrollamos plataformas, sistemas y aplicaciones a medida.
+            </p>
+            <div className="mt-8 flex flex-col sm:flex-row gap-3">
+              <a
+                href={whatsappLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex justify-center rounded-full bg-[#F97316] px-6 py-3 text-sm font-semibold text-black hover:bg-[#fb923c]"
+              >
+                Solicitar presupuesto
+              </a>
+              <Link
+                to="/servicios"
+                className="inline-flex justify-center rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white hover:border-white/40"
+              >
+                Explorar soluciones
               </Link>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* Portfolio Highlights (Prev Featured Products) */}
-        <section className="py-24 border-t border-white/5">
-          <div className="flex items-end justify-between mb-12">
-            <div>
-              <p className="text-primary-400 font-bold uppercase tracking-[0.4em] text-[10px] mb-2">CASOS REALES</p>
-              <h2 className="text-4xl font-black italic uppercase tracking-tighter">PROYECTOS <span className="text-gray-600">DESTACADOS</span></h2>
             </div>
-            <Link to="/proyectos" className="group text-white hover:text-primary-400 text-xs font-black uppercase tracking-widest flex items-center gap-3 border-b-2 border-primary-400/20 pb-1 transition-all">
-              Ver Archivo <HiArrowRight className="group-hover:translate-x-1 transition-transform" />
-            </Link>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {(featuredData?.proyectos || []).slice(0, 4).map((p) => (
-              <ProjectCard key={p._id} project={p} />
-            ))}
-          </div>
-        </section>
 
-        {/* Trust Banner (Prev Banner CTA) */}
-        <section className="py-12">
-          <div className="bg-gradient-to-r from-gray-900 to-black rounded-[3rem] p-12 border border-white/5 relative overflow-hidden">
-             <div className="absolute top-0 right-1/4 w-64 h-64 bg-primary-600/10 blur-[100px]" />
-             <div className="max-w-3xl">
-                <h2 className="text-4xl font-black italic uppercase tracking-tighter text-white mb-4">
-                  SOPORTE DE <span className="text-primary-400">ALTO RENDIMIENTO</span>
-                </h2>
-                <p className="text-gray-400 text-lg mb-8">
-                  No solo escribimos código. Construimos relaciones basadas en transparencia, 
-                  velocidad de entrega y excelencia técnica garantizada por contrato.
-                </p>
-                <div className="flex flex-wrap gap-8 text-white/50">
-                  <div className="flex flex-col">
-                    <span className="text-2xl font-black text-white italic">24/7</span>
-                    <span className="text-[10px] uppercase font-bold tracking-widest leading-none mt-1">Monitoreo</span>
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="text-2xl font-black text-white italic">100%</span>
-                    <span className="text-[10px] uppercase font-bold tracking-widest leading-none mt-1">Propiedad del Código</span>
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="text-2xl font-black text-white italic">Cloud</span>
-                    <span className="text-[10px] uppercase font-bold tracking-widest leading-none mt-1">Native First</span>
-                  </div>
+          <div className="relative">
+            <div className="rounded-3xl border border-white/10 bg-[#111111] p-5 sm:p-6">
+              <div className="flex items-start justify-between gap-4 pb-4 border-b border-white/10">
+                <div>
+                  <p className="text-sm font-medium text-white">Algunos ejemplos</p>
+                  <p className="mt-1 text-sm text-zinc-400">También puede ser otra cosa, o una combinación.</p>
                 </div>
-             </div>
-          </div>
-        </section>
-
-        {/* Latest Tech/Projects (Prev New products) */}
-        <section className="py-24 pb-32">
-          <div className="flex items-end justify-between mb-12">
-            <div>
-              <p className="text-secondary-400 font-bold uppercase tracking-[0.4em] text-[10px] mb-2">ÚLTIMAS IMPLEMENTACIONES</p>
-              <h2 className="text-4xl font-black italic uppercase tracking-tighter">SISTEMAS <span className="text-gray-600">RECIENTES</span></h2>
+                <span className="shrink-0 rounded-full bg-[#F97316]/10 px-3 py-1 text-xs font-medium text-[#F97316]">A medida</span>
+              </div>
+              <ul className="mt-4 space-y-3">
+                {deliverables.map((item) => (
+                  <li key={item.title} className="rounded-2xl border border-white/10 bg-[#1C1C1C] px-4 py-3.5">
+                    <p className="text-sm font-medium text-white">{item.title}</p>
+                    <p className="mt-1 text-sm text-zinc-400 leading-relaxed">{item.text}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {(newData?.proyectos || []).slice(0, 4).map((p) => (
-              <ProjectCard key={p._id} project={p} />
+        </div>
+      </section>
+
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+        <div className="max-w-3xl">
+          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight">AUSAUTH desarrolla soluciones digitales</h2>
+          <p className="mt-4 text-lg text-zinc-400 leading-relaxed">
+            Trabajamos con empresas, emprendimientos y comercios que necesitan una web, una tienda, un sistema o una aplicación. El punto de partida es el problema del negocio, no una lista de herramientas.
+          </p>
+        </div>
+      </section>
+
+      <section className="border-y border-white/10 bg-[#111111]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+          <h2 className="text-3xl font-semibold tracking-tight mb-10">Soluciones que desarrollamos</h2>
+          <div className="grid md:grid-cols-2 gap-4">
+            {solutions.map((item) => (
+              <Link key={item.href} to={item.href} className="rounded-2xl border border-white/10 bg-[#090909] p-6 hover:border-[#F97316]/60 transition-colors">
+                <h3 className="text-xl font-semibold">{item.title}</h3>
+                <p className="mt-2 text-zinc-400 leading-relaxed">{item.text}</p>
+              </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+        <h2 className="text-3xl font-semibold tracking-tight mb-10">Qué nos diferencia</h2>
+        <div className="grid sm:grid-cols-2 gap-8">
+          {differences.map((item) => (
+            <div key={item.title} className="border-t border-white/10 pt-5">
+              <h3 className="text-lg font-semibold">{item.title}</h3>
+              <p className="mt-2 text-zinc-400 leading-relaxed">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-[#111111] border-y border-white/10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+          <div className="flex items-end justify-between gap-6 mb-10">
+            <div>
+              <h2 className="text-3xl font-semibold tracking-tight">Demos interactivas</h2>
+              <p className="mt-3 text-zinc-400 max-w-xl">
+                Ejemplos ficticios para ver cómo puede funcionar una tienda, un restaurante, una inmobiliaria, un centro de estética o un gimnasio. No son clientes de AUSAUTH.
+              </p>
+            </div>
+            <Link to="/demos" className="hidden sm:inline text-sm text-[#F97316] hover:text-white">Ver todas</Link>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {ALL_DEMOS.map((demo) => (
+              <Link key={demo.id} to={`/demos/${demo.id}`} className="rounded-2xl border border-white/10 bg-[#090909] overflow-hidden hover:border-[#F97316]/50">
+                <img src={demo.coverImage} alt="" className="h-36 w-full object-cover" loading="lazy" />
+                <div className="p-5">
+                  <p className="text-xs text-[#F97316] mb-1">Demostración</p>
+                  <h3 className="text-lg font-semibold">{demo.name}</h3>
+                  <p className="mt-1 text-sm text-zinc-400">{demo.description}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+        <h2 className="text-3xl font-semibold tracking-tight mb-10">Cómo trabajamos</h2>
+        <ol className="grid md:grid-cols-2 gap-6">
+          {steps.map((step) => (
+            <li key={step.n} className="rounded-2xl bg-[#111111] border border-white/10 p-6">
+              <span className="text-sm text-[#F97316]">{step.n}</span>
+              <h3 className="mt-2 text-lg font-semibold">{step.title}</h3>
+              <p className="mt-2 text-zinc-400 leading-relaxed">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {projects.length > 0 && (
+        <section className="border-t border-white/10">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+            <div className="flex items-end justify-between mb-8">
+              <h2 className="text-3xl font-semibold tracking-tight">Proyectos publicados</h2>
+              <Link to="/proyectos" className="text-sm text-[#F97316]">Ver proyectos</Link>
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {projects.slice(0, 3).map((project) => (
+                <ProjectCard key={project._id} project={project} />
+              ))}
+            </div>
+          </div>
         </section>
-      </div>
+      )}
+
+      <FAQSection />
+
+      <section className="border-t border-white/10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div>
+            <h2 className="text-3xl font-semibold tracking-tight">Contanos qué necesita tu negocio</h2>
+            <p className="mt-3 text-zinc-400 max-w-xl">Escribinos por WhatsApp. Cuanto más claro sea el problema, más preciso puede ser el alcance.</p>
+          </div>
+          <a
+            href={whatsappLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex justify-center rounded-full bg-[#F97316] px-6 py-3 text-sm font-semibold text-black"
+          >
+            Solicitar presupuesto
+          </a>
+        </div>
+      </section>
     </div>
   );
 };

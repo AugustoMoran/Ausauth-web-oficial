@@ -175,7 +175,8 @@ const SalonHome = () => {
           fields={[
             { name: 'name', label: 'Nombre', required: true },
             { name: 'phone', label: 'Teléfono', type: 'tel', required: true },
-            { name: 'service', label: 'Servicio', type: 'select', required: true, options: services.map((s) => ({ value: s.id, label: s.name })) },
+            { name: 'service', label: 'Servicio', type: 'select', required: true, options: services.map((s) => ({ value: s.id, label: `${s.name} · ${formatPrice(s.price)}` })) },
+            { name: 'professional', label: 'Profesional', type: 'select', required: true, options: team.map((person) => ({ value: person.name, label: person.name })) },
             { name: 'date', label: 'Fecha', type: 'date', required: true },
             { name: 'time', label: 'Hora', type: 'select', required: true, options: [{ value: '10:00', label: '10:00' }, { value: '12:00', label: '12:00' }, { value: '14:00', label: '14:00' }, { value: '16:00', label: '16:00' }, { value: '18:00', label: '18:00' }] },
           ]}

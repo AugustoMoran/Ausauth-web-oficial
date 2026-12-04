@@ -1,76 +1,64 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useDispatch } from 'react-redux';
 import { useRegisterMutation } from '../services/authApi';
 import toast from 'react-hot-toast';
+import Seo from '../components/seo/Seo';
 
 const Register = () => {
-  const dispatch = useDispatch();
   const navigate = useNavigate();
   const [form, setForm] = useState({ nombre: '', apellido: '', email: '', password: '', telefono: '' });
   const [register, { isLoading }] = useRegisterMutation();
 
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const handleChange = (event) => setForm({ ...form, [event.target.name]: event.target.value });
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = async (event) => {
+    event.preventDefault();
     try {
-      const result = await register(form).unwrap();
-      // authApi automatically dispatches setCredentials with user data
-      // Backend sets HttpOnly cookies - they're sent automatically
-      toast.success('¡Cuenta creada correctamente!');
+      await register(form).unwrap();
+      toast.success('Cuenta creada');
       navigate('/');
     } catch (err) {
-      toast.error(err?.data?.message || err?.data?.errors?.[0]?.msg || 'Error al registrarse');
+      toast.error(err?.data?.message || err?.data?.errors?.[0]?.msg || 'No pudimos crear la cuenta');
     }
   };
 
   return (
-    <div className="min-h-[calc(100vh-64px)] flex items-center justify-center px-4 py-12 bg-gray-950">
-      <div className="w-full max-w-md">
-        <div className="card p-8">
-          <div className="text-center mb-8">
-            <div className="w-12 h-12 bg-primary-600 rounded-xl flex items-center justify-center mx-auto mb-4">
-              <span className="text-white font-bold text-xl">T</span>
-            </div>
-            <h1 className="text-2xl font-bold text-gray-900">Crear cuenta</h1>
-            <p className="text-gray-500 text-sm mt-1">Completá tus datos</p>
+    <div className="min-h-[70vh] flex items-center justify-center px-4 py-16 bg-[#090909]">
+      <Seo title="Crear cuenta | AUSAUTH" description="Creá una cuenta para ver tus presupuestos en AUSAUTH." path="/registro" />
+      <div className="w-full max-w-md rounded-3xl border border-white/10 bg-[#111111] p-8">
+        <img src="/logooficial.png" alt="AUSAUTH" className="h-12 w-auto mb-6" />
+        <h1 className="text-3xl font-semibold text-white">Crear cuenta</h1>
+        <p className="mt-2 text-sm text-zinc-400">Para seguir tus presupuestos. La consulta comercial no necesita registro.</p>
+        <form onSubmit={handleSubmit} className="mt-8 space-y-4">
+          <div className="grid grid-cols-2 gap-3">
+            <label className="block text-sm text-zinc-300">
+              Nombre
+              <input name="nombre" required value={form.nombre} onChange={handleChange} className="mt-2 w-full rounded-xl border border-white/10 bg-[#090909] px-4 py-3 text-white outline-none focus:border-[#F97316]" />
+            </label>
+            <label className="block text-sm text-zinc-300">
+              Apellido
+              <input name="apellido" required value={form.apellido} onChange={handleChange} className="mt-2 w-full rounded-xl border border-white/10 bg-[#090909] px-4 py-3 text-white outline-none focus:border-[#F97316]" />
+            </label>
           </div>
-
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Nombre</label>
-                <input type="text" name="nombre" value={form.nombre} onChange={handleChange} className="input-field" required />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Apellido</label>
-                <input type="text" name="apellido" value={form.apellido} onChange={handleChange} className="input-field" required />
-              </div>
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
-              <input type="email" name="email" value={form.email} onChange={handleChange} className="input-field" required autoComplete="email" />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Contraseña</label>
-              <input type="password" name="password" value={form.password} onChange={handleChange} className="input-field" placeholder="Mínimo 6 caracteres" required autoComplete="new-password" />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Teléfono (opcional)</label>
-              <input type="tel" name="telefono" value={form.telefono} onChange={handleChange} className="input-field" />
-            </div>
-
-            <button type="submit" disabled={isLoading} className="btn-primary w-full py-3 mt-2">
-              {isLoading ? 'Registrando...' : 'Crear cuenta'}
-            </button>
-          </form>
-
-          <p className="text-center text-sm text-gray-500 mt-6">
-            ¿Ya tenés cuenta?{' '}
-            <Link to="/login" className="text-primary-600 hover:underline font-medium">Iniciá sesión</Link>
-          </p>
-        </div>
+          <label className="block text-sm text-zinc-300">
+            Email
+            <input type="email" name="email" required autoComplete="email" value={form.email} onChange={handleChange} className="mt-2 w-full rounded-xl border border-white/10 bg-[#090909] px-4 py-3 text-white outline-none focus:border-[#F97316]" />
+          </label>
+          <label className="block text-sm text-zinc-300">
+            Contraseña
+            <input type="password" name="password" required autoComplete="new-password" placeholder="Mínimo 6 caracteres" value={form.password} onChange={handleChange} className="mt-2 w-full rounded-xl border border-white/10 bg-[#090909] px-4 py-3 text-white outline-none focus:border-[#F97316]" />
+          </label>
+          <label className="block text-sm text-zinc-300">
+            Teléfono
+            <input type="tel" name="telefono" value={form.telefono} onChange={handleChange} className="mt-2 w-full rounded-xl border border-white/10 bg-[#090909] px-4 py-3 text-white outline-none focus:border-[#F97316]" />
+          </label>
+          <button type="submit" disabled={isLoading} className="w-full rounded-full bg-[#F97316] py-3 text-sm font-semibold text-black disabled:opacity-60">
+            {isLoading ? 'Creando cuenta…' : 'Crear cuenta'}
+          </button>
+        </form>
+        <p className="mt-6 text-sm text-zinc-400">
+          ¿Ya tenés cuenta? <Link to="/login" className="text-[#F97316]">Ingresar</Link>
+        </p>
       </div>
     </div>
   );

@@ -9,13 +9,13 @@ const DEFAULT_IMAGE =
   'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=80';
 
 const DEFAULTS = {
-  titulo: '¿Listo para escalar tu Proyecto?',
+  titulo: '¿Querés una solución para tu negocio?',
   descripcion:
-    'Hablemos hoy sobre tu próxima solución digital. Arquitectura de software y diseño premium a un clic.',
-  ctaTexto: 'Iniciar Consultoría',
+    'Contanos qué necesitás. Diseñamos y desarrollamos la plataforma, el sistema o la aplicación.',
+  ctaTexto: 'Escribir por WhatsApp',
   whatsappNumero: config.whatsappNumber,
   mensajePrellenado:
-    'Hola, estuve viendo la página y me gustaría recibir atención personalizada.',
+    'Hola, llegué a través de la web de AUSAUTH y quisiera consultar por un desarrollo digital.',
   imagen: DEFAULT_IMAGE,
   tiempoAparicion: 5,
   activo: true,
@@ -108,7 +108,7 @@ const WhatsAppPopup = () => {
           {/* BADGE */}
           <div className="absolute top-3 sm:top-4 left-3 sm:left-4 flex items-center gap-1.5 sm:gap-2 bg-white/10 backdrop-blur-md border border-white/20 text-white text-[8px] sm:text-[9px] font-black px-2.5 sm:px-3 py-1 rounded-full uppercase tracking-[0.2em]">
             <span className="w-1.5 h-1.5 bg-primary-400 rounded-full animate-pulse" />
-            Software Agency
+            AUSAUTH
           </div>
 
           {/* CLOSE */}
@@ -143,7 +143,7 @@ const WhatsAppPopup = () => {
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleClose}
-            className="group relative flex items-center justify-center gap-3 w-full bg-white text-black font-black uppercase tracking-widest text-[9px] sm:text-[10px] py-3.5 sm:py-4 rounded-xl sm:rounded-2xl transition-all duration-300 hover:bg-primary-400 hover:text-white active:scale-95 shadow-[0_10px_20px_rgba(0,0,0,0.3)]"
+            className="group relative flex items-center justify-center gap-3 w-full bg-white text-black font-semibold text-sm py-3.5 rounded-xl transition-all duration-300 hover:bg-primary-400 hover:text-white active:scale-95"
           >
             <FaWhatsapp size={14} className="sm:hidden transition-transform group-hover:rotate-12" />
             <FaWhatsapp size={16} className="hidden sm:block transition-transform group-hover:rotate-12" />
@@ -151,14 +151,6 @@ const WhatsAppPopup = () => {
             <div className="absolute inset-0 rounded-2xl bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity blur-xl" />
           </a>
 
-          {/* FOOTER */}
-          <div className="flex items-center justify-center gap-4 mt-4 sm:mt-5">
-            <span className="h-px flex-1 bg-white/5" />
-            <p className="text-gray-600 font-bold uppercase tracking-[0.3em] text-[7px] sm:text-[8px] whitespace-nowrap">
-              EST. 2024 · AUSAUTH DEV
-            </p>
-            <span className="h-px flex-1 bg-white/5" />
-          </div>
         </div>
       </div>
     </div>

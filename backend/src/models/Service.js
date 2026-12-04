@@ -8,6 +8,8 @@ const serviceSchema = new mongoose.Schema(
     habilitado: { type: Boolean, default: true },
     orden: { type: Number, default: 0 },
     beneficios: [{ type: String }],
+    problemas: [{ type: String }],
+    funcionalidades: [{ type: String }],
   },
   { timestamps: true }
 );

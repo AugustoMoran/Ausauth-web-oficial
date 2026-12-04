@@ -7,7 +7,8 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply font-sans bg-gray-950 text-gray-100 antialiased;
+    @apply font-sans text-gray-100 antialiased;
+    background-color: #090909;
   }
   * {
     @apply box-border;
@@ -47,11 +48,11 @@
 
 /* Swiper — Theme colors */
 .swiper-pagination-bullet-active {
-  background: #8B5CF6 !important;
+  background: #F97316 !important;
 }
 .swiper-button-next,
 .swiper-button-prev {
-  color: #8B5CF6 !important;
+  color: #F97316 !important;
   filter: drop-shadow(0 0 10px rgba(139,92,246,0.3));
 }
 
@@ -60,14 +61,14 @@
   width: 4px;
 }
 ::-webkit-scrollbar-track {
-  background: #050505;
+  background: #090909;
 }
 ::-webkit-scrollbar-thumb {
   background: #222;
   border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #8B5CF6;
+  background: #F97316;
 }
 
 /* Line clamp utilities */

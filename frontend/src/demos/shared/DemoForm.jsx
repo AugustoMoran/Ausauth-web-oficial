@@ -20,8 +20,8 @@ const DemoForm = ({ fields, onSubmit, submitLabel = 'Enviar', className = '', fo
     return (
       <div className="text-center py-8">
         <div className="text-4xl mb-4">✅</div>
-        <p className="text-lg font-semibold" style={{ color: 'var(--demo-text)' }}>¡Mensaje enviado!</p>
-        <p className="text-sm mt-2" style={{ color: 'var(--demo-text-muted)' }}>Te contactaremos pronto.</p>
+        <p className="text-lg font-semibold" style={{ color: 'var(--demo-text)' }}>Demostración registrada</p>
+        <p className="text-sm mt-2" style={{ color: 'var(--demo-text-muted)' }}>No se envió ninguna reserva, pedido ni pago. Es una simulación dentro de esta demo.</p>
       </div>
     );
   }

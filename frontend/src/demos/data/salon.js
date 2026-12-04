@@ -10,18 +10,18 @@ export const services = [
 export const team = [
   { name: 'Camila Estévez', role: 'Directora & Colorista', image: 'https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=200&h=200&fit=crop', specialty: 'Coloración' },
   { name: 'Lucas Fernández', role: 'Estilista Senior', image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&fit=crop', specialty: 'Cortes' },
-  { name: 'Sofía Martínez', role: 'Especialista Facial', image: 'https://images.unsplash.com/photo-1594744803329-e58b31de8f5b?w=200&h=200&fit=crop', specialty: 'Skincare' },
+  { name: 'Sofía Martínez', role: 'Especialista Facial', image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop', specialty: 'Skincare' },
 ];
 
 export const beforeAfter = [
-  { before: 'https://images.unsplash.com/photo-1594744803329-e58b31de8f5b?w=400&h=400&fit=crop', after: 'https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=400&h=400&fit=crop', title: 'Transformación Color' },
+  { before: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=400&fit=crop', after: 'https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=400&h=400&fit=crop', title: 'Transformación Color' },
   { before: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=400&fit=crop', after: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=400&h=400&fit=crop', title: 'Corte Moderno' },
 ];
 
 export const products = [
   { name: 'Shampoo Keratina', price: 4500, image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&h=400&fit=crop' },
-  { name: 'Serum Facial', price: 6800, image: 'https://images.unsplash.com/photo-162091656719-3b7c0c0e0c0e?w=400&h=400&fit=crop' },
-  { name: 'Aceite Capilar', price: 3200, image: 'https://images.unsplash.com/photo-1608248543801-ba977f7a4b46?w=400&h=400&fit=crop' },
+  { name: 'Serum Facial', price: 6800, image: 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=400&h=400&fit=crop' },
+  { name: 'Aceite Capilar', price: 3200, image: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=400&h=400&fit=crop' },
 ];
 
 export const promotions = [

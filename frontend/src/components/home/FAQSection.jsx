@@ -20,7 +20,7 @@ const FAQItem = ({ faq, index }) => {
         <span className="text-xl font-bold text-gray-200 group-hover:text-white transition-colors">
           {faq.pregunta}
         </span>
-        <div className={`p-2 rounded-full transition-all ${isOpen ? 'bg-blue-600 text-white' : 'bg-white/5 text-gray-500'}`}>
+        <div className={`p-2 rounded-full transition-all ${isOpen ? 'bg-[#F97316] text-black' : 'bg-white/5 text-gray-500'}`}>
           {isOpen ? <Minus size={18} /> : <Plus size={18} />}
         </div>
       </button>
@@ -46,7 +46,19 @@ const FAQItem = ({ faq, index }) => {
 const FAQSection = () => {
   const { data: faqs = [], isLoading } = useGetFAQsQuery();
 
-  if (isLoading || faqs.length === 0) return null;
+  if (isLoading) return null;
+
+  if (faqs.length === 0) {
+    return (
+      <section className="py-20 border-t border-white/10 bg-[#090909]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <h2 className="text-3xl font-semibold text-white">Preguntas frecuentes</h2>
+          <p className="mt-3 text-zinc-400 max-w-xl">Si tenés una consulta sobre un desarrollo, escribinos y la respondemos por WhatsApp.</p>
+          <a href="/contact" className="inline-flex mt-6 text-sm font-semibold text-[#F97316]">Hacer una consulta</a>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="py-24 bg-black">
@@ -58,17 +70,17 @@ const FAQSection = () => {
               whileInView={{ opacity: 1, x: 0 }}
               className="sticky top-24"
             >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 text-blue-400 text-sm font-bold mb-6">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F97316]/10 text-[#F97316] text-sm font-medium mb-6">
                 <HelpCircle size={16} /> FAQ
               </div>
               <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 italic leading-tight">
-                Preguntas <br /> <span className="text-blue-500">Recurrentes</span>
+                Preguntas <br /> <span className="text-[#F97316]">frecuentes</span>
               </h2>
               <p className="text-gray-500 text-lg mb-8">
                 Despejamos tus dudas iniciales. Si no encuentras lo que buscas, nuestro equipo de soporte está a un click de distancia.
               </p>
               <a 
-                href="/contacto" 
+                href="/contact" 
                 className="inline-block px-8 py-4 border border-white/10 rounded-full font-bold text-white hover:bg-white hover:text-black transition-all"
               >
                 Hacer otra pregunta

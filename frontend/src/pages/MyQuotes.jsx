@@ -74,7 +74,8 @@ const MyQuotes = () => {
               <HiOutlineDocumentText size={40} />
             </div>
             <p className="text-white text-xl font-black uppercase italic tracking-tighter">No hay cotizaciones activas</p>
-            <p className="text-gray-500 mt-2 font-medium">Los presupuestos que nos solicites aparecerán aquí.</p>
+            <p className="text-gray-500 mt-2 font-medium">Los presupuestos que te enviemos van a aparecer acá.</p>
+            <a href="/contact" className="inline-flex mt-6 text-sm font-semibold text-[#F97316]">Hacer una consulta</a>
           </motion.div>
         ) : (
           <div className="grid gap-10">

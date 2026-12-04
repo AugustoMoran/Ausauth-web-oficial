@@ -26,7 +26,7 @@ const DemoWhatsApp = ({ message, source = 'demo_floating' }) => {
       onClick={handleClick}
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.9 }}
-      className="fixed bottom-6 left-6 z-50 w-14 h-14 rounded-full bg-[#25D366] flex items-center justify-center shadow-lg shadow-green-500/30"
+      className="fixed bottom-28 left-4 z-50 w-12 h-12 rounded-full bg-[#25D366] flex items-center justify-center shadow-lg"
       aria-label="WhatsApp"
     >
       <svg className="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">

@@ -14,6 +14,18 @@ const EcommerceProductDetail = () => {
   const product = products.find((p) => p.id === Number(id)) || products[0];
   const { addToCart, toggleWishlist, isInWishlist } = useDemoCart();
   const [qty, setQty] = useState(1);
+  const [activeImage, setActiveImage] = useState(0);
+  const [variant, setVariant] = useState('Estándar');
+  const extraImages = {
+    electronics: 'https://images.unsplash.com/photo-1484704849700-f032a568e944?w=600&h=600&fit=crop',
+    fashion: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&h=600&fit=crop',
+    sports: 'https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=600&h=600&fit=crop',
+    home: 'https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=600&h=600&fit=crop',
+    beauty: 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=600&h=600&fit=crop',
+    tech: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&h=600&fit=crop',
+  };
+  const gallery = [product.image, extraImages[product.category], ...(product.gallery || [])].filter(Boolean);
+  const variants = product.variants || (product.category === 'fashion' ? ['S', 'M', 'L'] : product.category === 'sports' ? ['40', '41', '42'] : ['Estándar', 'Negro', 'Blanco']);
   const related = products.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 4);
 
   return (
@@ -24,8 +36,17 @@ const EcommerceProductDetail = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>
             <div className="rounded-2xl overflow-hidden aspect-square" style={{ background: 'var(--demo-bg-card)' }}>
-              <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
+              <img src={gallery[activeImage] || product.image} alt={product.name} className="w-full h-full object-cover" />
             </div>
+            {gallery.length > 1 && (
+              <div className="flex gap-2 mt-3">
+                {gallery.map((src, index) => (
+                  <button key={src + index} type="button" onClick={() => setActiveImage(index)} className="w-16 h-16 rounded-lg overflow-hidden border" style={{ borderColor: activeImage === index ? 'var(--demo-primary)' : 'var(--demo-border)' }}>
+                    <img src={src} alt="" className="w-full h-full object-cover" />
+                  </button>
+                ))}
+              </div>
+            )}
           </motion.div>
 
           <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }}>
@@ -46,6 +67,13 @@ const EcommerceProductDetail = () => {
               )}
             </div>
             <p className="mb-6" style={{ color: 'var(--demo-text-muted)' }}>{product.description}</p>
+            <div className="flex flex-wrap gap-2 mb-6">
+              {variants.map((option) => (
+                <button key={option} type="button" onClick={() => setVariant(option)} className="px-3 py-2 rounded-lg text-sm" style={{ background: variant === option ? 'var(--demo-primary)' : 'transparent', color: variant === option ? '#fff' : 'var(--demo-text)', border: '1px solid var(--demo-border)' }}>
+                  {option}
+                </button>
+              ))}
+            </div>
 
             <ul className="space-y-2 mb-6">
               {product.features?.map((f, i) => (
@@ -65,7 +93,7 @@ const EcommerceProductDetail = () => {
                 <span className="px-4 py-2 font-semibold" style={{ color: 'var(--demo-text)' }}>{qty}</span>
                 <button onClick={() => setQty(qty + 1)} className="px-4 py-2" style={{ color: 'var(--demo-text)' }}>+</button>
               </div>
-              <DemoButton onClick={() => addToCart(product, qty)} size="lg" className="flex-1">Agregar al Carrito</DemoButton>
+              <DemoButton onClick={() => addToCart({ ...product, id: `${product.id}-${variant}`, name: `${product.name} · ${variant}` }, qty)} size="lg" className="flex-1">Agregar al carrito</DemoButton>
               <button
                 onClick={() => toggleWishlist(product)}
                 className="w-12 h-12 rounded-xl flex items-center justify-center text-xl"

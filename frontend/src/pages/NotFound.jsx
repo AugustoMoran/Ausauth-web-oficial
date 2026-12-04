@@ -1,15 +1,25 @@
-import React from 'react';
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
-const NotFound = () => (
-  <div className="min-h-screen bg-black flex flex-col items-center justify-center px-4 text-center text-white">
-    <h1 className="text-[10rem] md:text-[15rem] font-black italic tracking-tighter leading-none text-white/5 absolute select-none">404</h1>
-    <div className="relative z-10">
-      <h2 className="text-6xl md:text-8xl font-black mb-4 italic uppercase tracking-tighter leading-none">PÁGINA <span className="text-primary-400">INEXISTENTE</span></h2>
-      <p className="text-gray-500 mb-12 font-bold uppercase tracking-widest text-xs italic">El recurso solicitado fue reubicado o no se encuentra disponible.</p>
-      <Link to="/" className="inline-block bg-primary-400 text-black px-12 py-5 rounded-2xl font-black uppercase tracking-widest italic shadow-[0_0_50px_rgba(139,92,246,0.2)] hover:scale-105 transition-transform">Volver a la Terminal</Link>
+const NotFound = () => {
+  useEffect(() => {
+    document.title = 'Página no encontrada | AUSAUTH';
+  }, []);
+
+  return (
+    <div className="bg-[#090909] text-white">
+      <div className="max-w-xl mx-auto px-4 py-28 text-center">
+        <p className="text-sm font-medium text-[#F97316]">404</p>
+        <h1 className="mt-3 text-4xl font-semibold tracking-tight">Esta página no existe</h1>
+        <p className="mt-4 text-zinc-400 leading-relaxed">
+          El enlace puede estar mal escrito o la página ya no está publicada.
+        </p>
+        <Link to="/" className="inline-flex mt-8 rounded-full bg-[#F97316] px-6 py-3 text-sm font-semibold text-black">
+          Volver al inicio
+        </Link>
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 export default NotFound;
