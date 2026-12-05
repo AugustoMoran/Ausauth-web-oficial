@@ -11,7 +11,7 @@ const Layout = ({ children }) => {
         Saltar al contenido
       </a>
       <Header />
-      <main id="contenido" className="flex-1 pt-16">
+      <main id="contenido" className="flex-1 pt-[7.5rem] lg:pt-16">
         {children ?? <Outlet />}
       </main>
       <Footer />

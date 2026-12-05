@@ -3,7 +3,7 @@ import config from '../../config/app';
 import { whatsappLink } from '../../utils/whatsapp';
 
 const Footer = () => (
-  <footer className="border-t border-white/10 bg-[#090909] text-zinc-400">
+  <footer className="border-t border-white/10 bg-[#090909] text-zinc-400 pb-24 lg:pb-0">
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 grid gap-10 md:grid-cols-4">
       <div>
         <Link to="/" className="inline-flex items-center gap-3">

@@ -16,7 +16,7 @@ const ANCHORS = [
 const anchorFor = (titulo, fallback) => ANCHORS.find((item) => item.test.test(titulo || ''))?.id || fallback;
 
 const ServiceBlock = ({ id, titulo, descripcion, problemas, funcionalidades, beneficios }) => (
-  <article id={id} className="scroll-mt-24 border-t border-white/10 py-14">
+  <article id={id} className="scroll-mt-32 border-t border-white/10 py-14">
     <div className="grid lg:grid-cols-12 gap-10">
       <div className="lg:col-span-5">
         <h2 className="text-3xl font-semibold tracking-tight">{titulo}</h2>

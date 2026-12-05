@@ -47,10 +47,10 @@ const Home = () => {
       />
 
       <section className="relative overflow-hidden border-b border-white/10">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20 lg:py-28 grid lg:grid-cols-2 gap-14 items-center">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 lg:py-28 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
           <div>
             <p className="text-sm text-[#F97316] font-medium mb-4">Desarrollo digital</p>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05]">
+            <h1 className="text-[2rem] sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.08]">
               Desarrollamos tecnología para impulsar negocios.
             </h1>
             <p className="mt-6 text-lg text-zinc-400 max-w-xl leading-relaxed">
@@ -61,13 +61,13 @@ const Home = () => {
                 href={whatsappLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex justify-center rounded-full bg-[#F97316] px-6 py-3 text-sm font-semibold text-black hover:bg-[#fb923c]"
+                className="inline-flex justify-center items-center min-h-12 rounded-full bg-[#F97316] px-6 py-3 text-sm font-semibold text-black hover:bg-[#fb923c]"
               >
                 Solicitar presupuesto
               </a>
               <Link
                 to="/servicios"
-                className="inline-flex justify-center rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white hover:border-white/40"
+                className="inline-flex justify-center items-center min-h-12 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white hover:border-white/40"
               >
                 Explorar soluciones
               </Link>

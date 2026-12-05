@@ -76,7 +76,7 @@ const WhatsAppPopup = () => {
 
   return (
     <div
-      className={`fixed bottom-5 sm:bottom-8 right-4 z-[9999] w-[calc(100vw-2rem)] sm:max-w-[340px] sm:w-[320px] transition-all duration-500 ease-out ${
+      className={`hidden sm:block fixed sm:bottom-8 sm:right-4 z-[9999] sm:max-w-[340px] sm:w-[320px] transition-all duration-500 ease-out ${
         animating
           ? 'opacity-100 translate-y-0 scale-100'
           : 'opacity-0 translate-y-10 scale-95'
@@ -93,7 +93,7 @@ const WhatsAppPopup = () => {
       <div className="relative rounded-3xl sm:rounded-[2rem] overflow-hidden border border-white/10 bg-gray-950/95 sm:bg-gray-950/90 backdrop-blur-2xl shadow-2xl">
 
         {/* HEADER MEDIA */}
-        <div className="relative h-40 sm:h-44 overflow-hidden group">
+        <div className="relative hidden sm:block h-44 overflow-hidden group">
           <img
             src={cfg.imagen}
             alt="Ausauth Agency"
@@ -128,6 +128,16 @@ const WhatsAppPopup = () => {
 
         {/* CONTENT */}
         <div className="px-5 pt-3 pb-5 sm:px-6 sm:pt-4 sm:pb-6">
+          <div className="flex justify-end sm:hidden">
+            <button
+              type="button"
+              onClick={handleClose}
+              className="h-9 w-9 -mr-1 rounded-full border border-white/15 text-white flex items-center justify-center"
+              aria-label="Cerrar"
+            >
+              <HiX size={16} />
+            </button>
+          </div>
           <div className="mb-3 sm:mb-4">
             <h3 className="text-white font-black text-base sm:text-lg italic uppercase tracking-tighter leading-tight sm:leading-none mb-1.5 sm:mb-2">
               {cfg.titulo.split(' ').map((word, i) => i === cfg.titulo.split(' ').length - 1 ? <span key={i} className="text-primary-400">{word}</span> : word + ' ')}
