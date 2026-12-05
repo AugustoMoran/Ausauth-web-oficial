@@ -1,4 +1,4 @@
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useCallback, useState } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { selectCurrentUser, selectIsAdmin } from './features/auth/authSlice';
@@ -6,6 +6,7 @@ import useAuthInit from './hooks/useAuthInit';
 import Layout from './components/layout/Layout';
 import ScrollToTop from './components/utils/ScrollToTop';
 import Analytics from './components/analytics/Analytics';
+import SplashScreen from './components/ui/SplashScreen';
 
 const Home = lazy(() => import('./pages/Home'));
 const Projects = lazy(() => import('./pages/Projects'));
@@ -80,9 +81,21 @@ const AuthInitializer = () => {
   return null;
 };
 
+const splashAlreadySeen = () => {
+  try {
+    return sessionStorage.getItem('ausauth_splash_seen') === 'true';
+  } catch {
+    return true;
+  }
+};
+
 const App = () => {
+  const [showSplash, setShowSplash] = useState(() => !splashAlreadySeen());
+  const hideSplash = useCallback(() => setShowSplash(false), []);
+
   return (
     <div className="bg-[#090909]">
+      {showSplash && <SplashScreen onComplete={hideSplash} />}
       <Suspense fallback={<Loading />}>
         <AuthInitializer />
         <ScrollToTop />

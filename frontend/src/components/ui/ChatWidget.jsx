@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { sendChatMessage } from '../../services/chatApi';
 import { formatCurrency } from '../../utils/formatCurrency';
 import useCart from '../../hooks/useCart';
+import { DEFAULT_WHATSAPP_MESSAGE, whatsappLink } from '../../utils/whatsapp';
 
 // ─── Session ID ───────────────────────────────────────────────────────────────
 // Persisted per browser tab so the analytics plugin can track sessions
@@ -67,6 +68,50 @@ function ProductCard({ product, onAddToCart, onBuyNow }) {
   );
 }
 
+const URL_RE = /(https?:\/\/[^\s]+)/g;
+
+function whatsappHref(rawUrl) {
+  const clean = rawUrl.replace(/[),.;]+$/, '');
+  const trailing = rawUrl.slice(clean.length);
+  let href = clean;
+  if (/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(clean)) {
+    try {
+      const url = new URL(clean);
+      href = url.searchParams.get('text') ? clean : whatsappLink(DEFAULT_WHATSAPP_MESSAGE);
+    } catch {
+      href = whatsappLink(DEFAULT_WHATSAPP_MESSAGE);
+    }
+  }
+  return { href, trailing, isWhatsApp: href.includes('wa.me/') };
+}
+
+function MessageText({ text, isUser }) {
+  const parts = String(text || '').split(URL_RE);
+  return parts.map((part, index) => {
+    if (!/^https?:\/\//.test(part)) return <React.Fragment key={index}>{part}</React.Fragment>;
+    const { href, trailing, isWhatsApp } = whatsappHref(part);
+    return (
+      <React.Fragment key={index}>
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={
+            isWhatsApp
+              ? 'flex w-fit mt-2 rounded-full bg-[#25D366] px-3 py-1.5 text-xs font-semibold text-white no-underline'
+              : isUser
+                ? 'underline font-medium'
+                : 'text-[#F97316] underline font-medium break-all'
+          }
+        >
+          {isWhatsApp ? 'Escribir por WhatsApp' : part.replace(/[),.;]+$/, '')}
+        </a>
+        {trailing}
+      </React.Fragment>
+    );
+  });
+}
+
 function Message({ msg, onAddToCart, onBuyNow }) {
   const isUser = msg.role === 'user';
 
@@ -88,7 +133,7 @@ function Message({ msg, onAddToCart, onBuyNow }) {
               : 'bg-gray-900 border border-gray-700 text-gray-100 rounded-tl-sm shadow-sm'
           }`}
         >
-          {msg.text}
+          <MessageText text={msg.text} isUser={isUser} />
         </div>
 
         {/* Product cards */}
