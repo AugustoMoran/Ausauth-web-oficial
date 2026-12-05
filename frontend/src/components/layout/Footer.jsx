@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
 import config from '../../config/app';
 import { whatsappLink } from '../../utils/whatsapp';
+import { StaggerContainer, StaggerItem } from '../ui/MotionPrimitives';
 
 const Footer = () => (
   <footer className="border-t border-white/10 bg-[#090909] text-zinc-400 pb-24 lg:pb-0">
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 grid gap-10 md:grid-cols-4">
-      <div>
+    <StaggerContainer className="max-w-6xl mx-auto px-4 sm:px-6 py-14 grid gap-10 md:grid-cols-4">
+      <StaggerItem>
         <Link to="/" className="inline-flex items-center gap-3">
           <img src="/logooficial.png" alt="AUSAUTH" className="h-10 w-auto" />
           <span className="text-white font-semibold tracking-wide">AUSAUTH</span>
@@ -13,9 +14,9 @@ const Footer = () => (
         <p className="mt-4 text-sm leading-relaxed">
           Desarrollo digital para empresas, emprendimientos y comercios. Diseñamos e implementamos sitios, tiendas, sistemas y aplicaciones a medida.
         </p>
-      </div>
+      </StaggerItem>
 
-      <div>
+      <StaggerItem>
         <h2 className="text-sm font-semibold text-white mb-3">Navegación</h2>
         <ul className="space-y-2 text-sm">
           <li><Link className="hover:text-white" to="/">Inicio</Link></li>
@@ -26,9 +27,9 @@ const Footer = () => (
           <li><Link className="hover:text-white" to="/contact">Contacto</Link></li>
           <li><Link className="hover:text-white" to="/downloads">Recursos</Link></li>
         </ul>
-      </div>
+      </StaggerItem>
 
-      <div>
+      <StaggerItem>
         <h2 className="text-sm font-semibold text-white mb-3">Servicios</h2>
         <ul className="space-y-2 text-sm">
           <li><Link className="hover:text-white" to="/servicios#desarrollo-web">Desarrollo web</Link></li>
@@ -37,9 +38,9 @@ const Footer = () => (
           <li><Link className="hover:text-white" to="/servicios#aplicaciones">Aplicaciones</Link></li>
           <li><Link className="hover:text-white" to="/servicios#integraciones">Automatizaciones e integraciones</Link></li>
         </ul>
-      </div>
+      </StaggerItem>
 
-      <div>
+      <StaggerItem>
         <h2 className="text-sm font-semibold text-white mb-3">Demos</h2>
         <ul className="space-y-2 text-sm">
           <li><Link className="hover:text-white" to="/demos/ecommerce">Tienda online</Link></li>
@@ -56,8 +57,8 @@ const Footer = () => (
             WhatsApp
           </a>
         </div>
-      </div>
-    </div>
+        </StaggerItem>
+      </StaggerContainer>
     <div className="border-t border-white/10">
       <p className="max-w-6xl mx-auto px-4 sm:px-6 py-5 text-xs text-zinc-500">
         © {new Date().getFullYear()} AUSAUTH. Todos los derechos reservados.

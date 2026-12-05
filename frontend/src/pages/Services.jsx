@@ -1,7 +1,22 @@
+import { motion } from 'framer-motion';
+import {
+  Globe,
+  ShoppingBag,
+  Building2,
+  Smartphone,
+  Workflow,
+  MessageCircle,
+  ArrowUpRight,
+  AlertCircle,
+  Layers,
+  CheckCircle2,
+  Sparkles,
+} from 'lucide-react';
 import { useGetServicesQuery } from '../services/servicesApi';
 import { serviceCatalog } from '../content/serviceCatalog';
 import Seo from '../components/seo/Seo';
 import { serviceWhatsappMessage, whatsappLink } from '../utils/whatsapp';
+import { FadeIn, StaggerContainer, StaggerItem } from '../components/ui/MotionPrimitives';
 
 const lines = (value) => (Array.isArray(value) ? value.filter(Boolean) : []);
 
@@ -13,49 +28,135 @@ const ANCHORS = [
   { id: 'desarrollo-web', test: /web|landing|instituc/i },
 ];
 
-const anchorFor = (titulo, fallback) => ANCHORS.find((item) => item.test.test(titulo || ''))?.id || fallback;
+const SERVICE_ICONS = {
+  ecommerce: ShoppingBag,
+  sistemas: Building2,
+  aplicaciones: Smartphone,
+  integraciones: Workflow,
+  'desarrollo-web': Globe,
+};
 
-const ServiceBlock = ({ id, titulo, descripcion, problemas, funcionalidades, beneficios }) => (
-  <article id={id} className="scroll-mt-32 border-t border-white/10 py-14">
-    <div className="grid lg:grid-cols-12 gap-10">
-      <div className="lg:col-span-5">
-        <h2 className="text-3xl font-semibold tracking-tight">{titulo}</h2>
-        <p className="mt-4 text-zinc-400 leading-relaxed">{descripcion}</p>
-        <a
-          href={whatsappLink(serviceWhatsappMessage(titulo))}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex mt-6 rounded-full bg-[#F97316] px-5 py-2.5 text-sm font-semibold text-black"
-        >
-          Consultar por WhatsApp
-        </a>
-      </div>
-      <div className="lg:col-span-7 grid sm:grid-cols-3 gap-6">
-        <List title="Problemas que resuelve" items={problemas} />
-        <List title="Qué puede incluir" items={funcionalidades} />
-        <List title="Beneficios" items={beneficios} />
-      </div>
-    </div>
-  </article>
-);
+const LIST_META = {
+  'Problemas que resuelve': {
+    icon: AlertCircle,
+    accent: 'text-zinc-300',
+    badgeBg: 'bg-white/[0.05] border-white/10 text-zinc-300',
+  },
+  'Qué puede incluir': {
+    icon: Layers,
+    accent: 'text-[#F97316]',
+    badgeBg: 'bg-[#F97316]/10 border-[#F97316]/25 text-[#F97316]',
+  },
+  Beneficios: {
+    icon: CheckCircle2,
+    accent: 'text-emerald-400',
+    badgeBg: 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400',
+  },
+};
 
-const List = ({ title, items }) => (
-  <div>
-    <h3 className="text-sm font-semibold text-white mb-3">{title}</h3>
-    {items?.length ? (
-      <ul className="space-y-2 text-sm text-zinc-400">
-        {items.map((item) => (
-          <li key={item} className="flex gap-2">
-            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F97316]" />
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
-    ) : (
-      <p className="text-sm text-zinc-600">Se define con el alcance de cada proyecto.</p>
-    )}
-  </div>
-);
+const anchorFor = (titulo, fallback) =>
+  ANCHORS.find((item) => item.test.test(titulo || ''))?.id || fallback;
+
+const ListCard = ({ title, items }) => {
+  const meta = LIST_META[title] || {
+    icon: Layers,
+    badgeBg: 'bg-[#F97316]/10 border-[#F97316]/25 text-[#F97316]',
+  };
+  const Icon = meta.icon;
+
+  return (
+    <StaggerItem className="h-full">
+      <div className="h-full rounded-2xl border border-white/[0.07] bg-[#0d0d0d] p-5 transition-colors duration-300 hover:border-white/15">
+        <div className="flex items-center gap-2.5 mb-4">
+          <div className={`h-7 w-7 rounded-lg border flex items-center justify-center shrink-0 ${meta.badgeBg}`}>
+            <Icon className="w-3.5 h-3.5" />
+          </div>
+          <h3 className="text-sm font-semibold text-white">{title}</h3>
+        </div>
+
+        {items?.length ? (
+          <ul className="space-y-2.5 text-sm text-zinc-400">
+            {items.map((item) => (
+              <li key={item} className="flex items-start gap-2.5 leading-relaxed">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F97316]" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-sm text-zinc-600 leading-relaxed">
+            Se define con el alcance de cada proyecto.
+          </p>
+        )}
+      </div>
+    </StaggerItem>
+  );
+};
+
+const ServiceBlock = ({ id, index, titulo, descripcion, problemas, funcionalidades, beneficios }) => {
+  const ServiceIcon = SERVICE_ICONS[id] || Globe;
+  const stepNumber = String(index + 1).padStart(2, '0');
+
+  return (
+    <FadeIn>
+      <article
+        id={id}
+        className="group scroll-mt-28 relative overflow-hidden rounded-3xl border border-white/[0.08] bg-[#111111]/90 p-6 sm:p-8 lg:p-10 transition-all duration-300 hover:border-[#F97316]/35"
+      >
+        {/* Resplandor radial naranja sutil en hover */}
+        <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#F97316]/[0.06] blur-3xl opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+
+        <div className="relative grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Columna izquierda: Info + CTA */}
+          <div className="lg:col-span-5 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between gap-3 mb-5">
+                <div className="h-11 w-11 rounded-2xl border border-[#F97316]/25 bg-[#F97316]/10 text-[#F97316] flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                  <ServiceIcon className="w-5 h-5" />
+                </div>
+                <span className="font-mono text-xs text-zinc-600 group-hover:text-[#F97316]/80 transition-colors">
+                  /{stepNumber}
+                </span>
+              </div>
+
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+                {titulo}
+              </h2>
+              <p className="mt-3.5 text-sm sm:text-base text-zinc-400 leading-relaxed">
+                {descripcion}
+              </p>
+            </div>
+
+            <div className="mt-7">
+              <motion.a
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                href={whatsappLink(serviceWhatsappMessage(titulo))}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/btn inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#F97316] px-5 py-2.5 text-sm font-semibold text-black hover:bg-[#fb923c] transition-all shadow-[0_0_20px_rgba(249,115,22,0.22)]"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>Consultar por WhatsApp</span>
+                <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+              </motion.a>
+            </div>
+          </div>
+
+          {/* Columna derecha: 3 sub-tarjetas */}
+          <StaggerContainer
+            staggerDelay={0.07}
+            className="lg:col-span-7 grid sm:grid-cols-3 gap-4"
+          >
+            <ListCard title="Problemas que resuelve" items={problemas} />
+            <ListCard title="Qué puede incluir" items={funcionalidades} />
+            <ListCard title="Beneficios" items={beneficios} />
+          </StaggerContainer>
+        </div>
+      </article>
+    </FadeIn>
+  );
+};
 
 const Services = () => {
   const { data, isError } = useGetServicesQuery();
@@ -72,24 +173,59 @@ const Services = () => {
     : serviceCatalog;
 
   return (
-    <div className="bg-[#090909] text-white">
+    <div className="relative min-h-screen bg-[#090909] text-white overflow-hidden">
       <Seo
         title="Servicios | AUSAUTH"
         description="Desarrollo web, ecommerce, sistemas empresariales, aplicaciones y automatizaciones."
         path="/servicios"
       />
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-8">
-        <p className="text-sm text-[#F97316] mb-3">Servicios</p>
-        <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight max-w-3xl">
-          Lo que podemos desarrollar para tu negocio
-        </h1>
-        <p className="mt-5 text-lg text-zinc-400 max-w-2xl leading-relaxed">
-          Cada pieza se define según la operación real. Estas son las líneas de trabajo.
-        </p>
+
+      {/* Patrón de fondo sutil */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(#ffffff10_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,#000_60%,transparent_100%)]"
+      />
+
+      {/* Hero de Servicios */}
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-10">
+        <FadeIn>
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#F97316]/25 bg-[#F97316]/10 px-3 py-1 text-xs font-medium text-[#F97316] mb-4">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Servicios</span>
+          </div>
+
+          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight max-w-3xl leading-[1.12]">
+            Lo que podemos desarrollar para tu negocio
+          </h1>
+          <p className="mt-5 text-base sm:text-lg text-zinc-400 max-w-2xl leading-relaxed">
+            Cada pieza se define según la operación real. Estas son las líneas de trabajo.
+          </p>
+
+          {/* Píldoras de salto rápido */}
+          {services.length > 1 && (
+            <div className="mt-8 flex flex-wrap gap-2">
+              {services.map((service) => {
+                const Icon = SERVICE_ICONS[service.id] || Globe;
+                return (
+                  <a
+                    key={service.id}
+                    href={`#${service.id}`}
+                    className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs font-medium text-zinc-300 hover:border-[#F97316]/40 hover:bg-[#F97316]/10 hover:text-white transition-all"
+                  >
+                    <Icon className="w-3.5 h-3.5 text-[#F97316]" />
+                    <span>{service.titulo}</span>
+                  </a>
+                );
+              })}
+            </div>
+          )}
+        </FadeIn>
       </div>
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 pb-20">
-        {services.map((service) => (
-          <ServiceBlock key={service.id} {...service} />
+
+      {/* Lista de bloques de servicio */}
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pb-24 space-y-6">
+        {services.map((service, index) => (
+          <ServiceBlock key={service.id} index={index} {...service} />
         ))}
       </div>
     </div>

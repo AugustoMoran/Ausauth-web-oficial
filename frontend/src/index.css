@@ -18,7 +18,7 @@
 @layer components {
   /* Primary CTA — Global Theme */
   .btn-primary {
-    @apply bg-primary-400 hover:bg-primary-500 text-black font-black uppercase tracking-tighter px-6 py-2.5 rounded-xl transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_0_20px_rgba(139,92,246,0.2)];
+    @apply bg-primary-400 hover:bg-primary-500 text-black font-black uppercase tracking-tighter px-6 py-2.5 rounded-xl transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_0_20px_rgba(249,115,22,0.2)];
   }
   /* Secondary — Glassmorphism style */
   .btn-secondary {
@@ -53,7 +53,7 @@
 .swiper-button-next,
 .swiper-button-prev {
   color: #F97316 !important;
-  filter: drop-shadow(0 0 10px rgba(139,92,246,0.3));
+  filter: drop-shadow(0 0 10px rgba(249,115,22,0.3));
 }
 
 /* Custom scrollbar */

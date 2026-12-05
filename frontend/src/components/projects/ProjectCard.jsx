@@ -3,24 +3,8 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { HiOutlineExternalLink, HiOutlineArrowNarrowRight } from 'react-icons/hi';
 
-const ProjectGraphic = ({ name }) => {
-  // Generar un gráfico abstracto basado en el nombre del proyecto
-  const getGradient = (name) => {
-    const gradients = {
-      'AusAuth Blog': 'from-blue-600 to-indigo-900',
-      'E-commerce Pro': 'from-purple-600 to-pink-900',
-      'Sistema de Gestión Comercial': 'from-emerald-600 to-teal-900',
-      'Dashboard Analytics': 'from-orange-600 to-red-900',
-      'Sistema de Turnos': 'from-cyan-600 to-blue-900',
-      'Landing Page Premium': 'from-amber-600 to-orange-900',
-      'Plataforma Educativa': 'from-rose-600 to-purple-900',
-      'Chat en Tiempo Real': 'from-green-600 to-emerald-900',
-      'Inmobiliaria Digital': 'from-sky-600 to-indigo-900',
-      'SaaS Empresarial': 'from-violet-600 to-fuchsia-900'
-    };
-    return gradients[name] || 'from-gray-600 to-gray-900';
-  };
-
+const ProjectGraphic = () => {
+  const getGradient = () => 'from-[#F97316]/40 to-[#090909]';
   return (
     <div className={`absolute inset-0 bg-gradient-to-br ${getGradient(name)} opacity-40 group-hover:opacity-60 transition-opacity duration-700`}>
       <svg className="w-full h-full opacity-30" viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -62,9 +46,9 @@ const ProjectCard = ({ project, index }) => {
       className="group relative"
     >
       <Link to={`/proyectos/${project._id}`} className="block">
-        <div className="relative h-[480px] w-full bg-[#0a0a0a] rounded-[2.5rem] border border-white/5 overflow-hidden transition-all duration-700 hover:border-primary-500/30 hover:shadow-[0_0_50px_rgba(139,92,246,0.15)] group-hover:-translate-y-2">
+        <div className="relative h-[480px] w-full bg-[#0a0a0a] rounded-[2.5rem] border border-white/5 overflow-hidden transition-all duration-700 hover:border-primary-500/30 hover:shadow-[0_0_50px_rgba(249,115,22,0.12)] group-hover:-translate-y-2">
           {/* Card Background / Graphic */}
-          <ProjectGraphic name={project.nombre} />
+          <ProjectGraphic />
 
           {/* Content Overlay */}
           <div className="absolute inset-0 p-8 flex flex-col justify-end z-10">

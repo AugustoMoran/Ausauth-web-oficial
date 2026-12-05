@@ -1,7 +1,7 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { useGetTestimonialsQuery } from '../../services/testimonialsApi';
 import { Star, MessageSquare } from 'lucide-react';
+import { FadeIn, StaggerContainer, StaggerItem } from '../ui/MotionPrimitives';
 
 const TestimonialsSection = () => {
   const { data: testimonials = [], isLoading } = useGetTestimonialsQuery();
@@ -10,36 +10,30 @@ const TestimonialsSection = () => {
 
   return (
     <section className="py-24 bg-black relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-600/10 blur-[150px] -z-10 rounded-full"></div>
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#F97316]/5 blur-[150px] -z-10 rounded-full"></div>
       
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 text-blue-400 text-sm font-bold mb-6"
-          >
+          <FadeIn className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F97316]/10 text-[#F97316] text-sm font-bold mb-6">
             <MessageSquare size={16} /> CASOS DE ÉXITO
-          </motion.div>
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4 italic">
-            Confían en nuestra <span className="text-blue-500 underline decoration-2 underline-offset-8">visión</span>
-          </h2>
-          <p className="text-gray-500 max-w-2xl mx-auto text-lg">
-            La mejor forma de conocer nuestro trabajo es escuchando a quienes ya lo han experimentado.
-          </p>
+          </FadeIn>
+          <FadeIn delay={0.08}>
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4 italic">
+              Confían en nuestra <span className="text-[#F97316] underline decoration-2 underline-offset-8">visión</span>
+            </h2>
+            <p className="text-gray-500 max-w-2xl mx-auto text-lg">
+              La mejor forma de conocer nuestro trabajo es escuchando a quienes ya lo han experimentado.
+            </p>
+          </FadeIn>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {testimonials.map((t, i) => (
-            <motion.div
+        <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {testimonials.map((t) => (
+            <StaggerItem
               key={t._id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="p-8 rounded-[2rem] bg-zinc-900 border border-white/5 relative group hover:border-blue-500/30 transition-all"
+              className="p-8 rounded-[2rem] bg-[#111111] border border-white/10 relative group hover:border-[#F97316]/30 transition-all"
             >
-              <div className="flex gap-1 mb-6 text-amber-500">
+              <div className="flex gap-1 mb-6 text-[#F97316]">
                 {[...Array(t.estrellas)].map((_, j) => (
                   <Star key={j} size={16} fill="currentColor" />
                 ))}
@@ -66,9 +60,9 @@ const TestimonialsSection = () => {
                   </p>
                 </div>
               </div>
-            </motion.div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );

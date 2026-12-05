@@ -1,101 +1,103 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowUpRight, ChevronDown, HelpCircle, MessageSquare } from 'lucide-react';
 import { useGetFAQsQuery } from '../../services/faqApi';
-import { Plus, Minus, HelpCircle } from 'lucide-react';
+import { FadeIn, StaggerContainer, StaggerItem } from '../ui/MotionPrimitives';
 
-const FAQItem = ({ faq, index }) => {
+const ease = [0.22, 1, 0.36, 1];
+
+const DEFAULT_FAQS = [
+  {
+    pregunta: '¿Pueden desarrollar una solución a medida para mi negocio?',
+    respuesta: 'Sí. Definimos el alcance a partir de las necesidades y la forma de trabajo de cada negocio.',
+  },
+  {
+    pregunta: '¿Cuánto tiempo lleva desarrollar un proyecto?',
+    respuesta: 'Los plazos dependen del alcance y las funcionalidades. Acordamos etapas y tiempos antes de comenzar.',
+  },
+  {
+    pregunta: '¿Ofrecen soporte después del lanzamiento?',
+    respuesta: 'Sí. Acompañamos la puesta en marcha y podemos definir el soporte que el proyecto necesite.',
+  },
+];
+
+const FAQItem = ({ faq }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <motion.div 
-      initial={{ opacity: 0, y: 10 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.05 }}
-      className={`border-b border-white/5 transition-all ${isOpen ? 'bg-zinc-900/50' : ''}`}
-    >
+    <StaggerItem className="rounded-2xl border border-white/[0.08] bg-[#111111] transition-colors hover:border-[#F97316]/40">
       <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between p-6 text-left"
+        type="button"
+        aria-expanded={isOpen}
+        onClick={() => setIsOpen((value) => !value)}
+        className="group flex w-full items-center justify-between gap-4 p-5 text-left sm:p-6"
       >
-        <span className="text-xl font-bold text-gray-200 group-hover:text-white transition-colors">
+        <span className="text-sm font-semibold leading-relaxed text-white sm:text-base">
           {faq.pregunta}
         </span>
-        <div className={`p-2 rounded-full transition-all ${isOpen ? 'bg-[#F97316] text-black' : 'bg-white/5 text-gray-500'}`}>
-          {isOpen ? <Minus size={18} /> : <Plus size={18} />}
-        </div>
+        <motion.span
+          animate={{ rotate: isOpen ? 180 : 0 }}
+          transition={{ duration: 0.25, ease }}
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/5 text-zinc-400 transition-colors group-hover:text-[#F97316]"
+        >
+          <ChevronDown size={18} />
+        </motion.span>
       </button>
-      
-      <AnimatePresence>
+
+      <AnimatePresence initial={false}>
         {isOpen && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
+            animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.32, ease }}
             className="overflow-hidden"
           >
-            <div className="p-6 pt-0 text-gray-400 text-lg leading-relaxed max-w-4xl">
+            <p className="px-5 pb-5 text-sm leading-relaxed text-zinc-400 sm:px-6 sm:pb-6">
               {faq.respuesta}
-            </div>
+            </p>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.div>
+    </StaggerItem>
   );
 };
 
 const FAQSection = () => {
-  const { data: faqs = [], isLoading } = useGetFAQsQuery();
-
-  if (isLoading) return null;
-
-  if (faqs.length === 0) {
-    return (
-      <section className="py-20 border-t border-white/10 bg-[#090909]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <h2 className="text-3xl font-semibold text-white">Preguntas frecuentes</h2>
-          <p className="mt-3 text-zinc-400 max-w-xl">Si tenés una consulta sobre un desarrollo, escribinos y la respondemos por WhatsApp.</p>
-          <a href="/contact" className="inline-flex mt-6 text-sm font-semibold text-[#F97316]">Hacer una consulta</a>
-        </div>
-      </section>
-    );
-  }
+  const { data: faqs = [] } = useGetFAQsQuery();
+  const items = Array.isArray(faqs) && faqs.length > 0 ? faqs : DEFAULT_FAQS;
 
   return (
-    <section className="py-24 bg-black">
-      <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
-          <div className="lg:col-span-4">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              className="sticky top-24"
-            >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F97316]/10 text-[#F97316] text-sm font-medium mb-6">
-                <HelpCircle size={16} /> FAQ
-              </div>
-              <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 italic leading-tight">
-                Preguntas <br /> <span className="text-[#F97316]">frecuentes</span>
-              </h2>
-              <p className="text-gray-500 text-lg mb-8">
-                Despejamos tus dudas iniciales. Si no encuentras lo que buscas, nuestro equipo de soporte está a un click de distancia.
-              </p>
-              <a 
-                href="/contact" 
-                className="inline-block px-8 py-4 border border-white/10 rounded-full font-bold text-white hover:bg-white hover:text-black transition-all"
-              >
-                Hacer otra pregunta
-              </a>
-            </motion.div>
+    <section className="border-t border-white/10 bg-[#090909] py-16 sm:py-20">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12">
+        <FadeIn className="lg:col-span-5">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#F97316]/25 bg-[#F97316]/10 px-3 py-1 text-xs font-medium text-[#F97316]">
+            <HelpCircle size={15} />
+            FAQ
           </div>
-          
-          <div className="lg:col-span-8">
-            <div className="border-t border-white/5">
-              {faqs.map((faq, index) => (
-                <FAQItem key={faq._id} faq={faq} index={index} />
-              ))}
-            </div>
-          </div>
-        </div>
+          <h2 className="mt-5 text-3xl font-semibold leading-tight text-white sm:text-4xl">
+            Preguntas frecuentes
+          </h2>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+            Despejamos tus dudas iniciales. Si no encuentras lo que buscas, nuestro equipo de soporte está a un click de distancia.
+          </p>
+          <a
+            href="/contact"
+            className="group mt-6 inline-flex items-center gap-2 rounded-full border border-[#F97316]/30 bg-[#F97316]/10 px-4 py-2 text-sm font-medium text-[#F97316] transition-all hover:bg-[#F97316] hover:text-black"
+          >
+            <MessageSquare size={16} />
+            Hacer una consulta
+            <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
+        </FadeIn>
+
+        <FadeIn delay={0.1} className="w-full lg:col-span-7">
+          <StaggerContainer className="space-y-3">
+            {items.map((faq) => (
+              <FAQItem key={faq._id || faq.pregunta} faq={faq} />
+            ))}
+          </StaggerContainer>
+        </FadeIn>
       </div>
     </section>
   );

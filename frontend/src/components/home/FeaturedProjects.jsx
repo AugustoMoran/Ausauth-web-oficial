@@ -4,6 +4,9 @@ import { Link } from 'react-router-dom';
 import { useGetProjectsQuery } from '../../services/projectsApi';
 import { HiOutlineArrowNarrowRight } from 'react-icons/hi';
 import ProjectCard from '../projects/ProjectCard';
+import { FadeIn, StaggerContainer, StaggerItem } from '../ui/MotionPrimitives';
+
+const MotionLink = motion(Link);
 
 const FeaturedProjects = () => {
   const { data, isLoading } = useGetProjectsQuery({ isFeatured: true, limit: 4 });
@@ -18,12 +21,7 @@ const FeaturedProjects = () => {
       
       <div className="container mx-auto px-6 relative z-10">
         <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-10">
-          <div className="max-w-3xl">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
+          <FadeIn className="max-w-3xl">
               <div className="flex items-center gap-4 mb-6">
                 <span className="w-12 h-[1px] bg-primary-500" />
                 <span className="text-primary-400 font-black uppercase tracking-[0.4em] text-[10px]">
@@ -38,23 +36,24 @@ const FeaturedProjects = () => {
                 Una selección exclusiva de sistemas complejos <br />
                 y experiencias de alto rendimiento.
               </p>
-            </motion.div>
-          </div>
+          </FadeIn>
           
-          <Link 
+          <MotionLink
             to="/proyectos" 
+            whileHover={{ y: -2, backgroundColor: 'rgba(255,255,255,0.1)' }}
+            whileTap={{ scale: 0.97 }}
             className="group flex items-center gap-4 px-10 py-5 bg-white/5 border border-white/10 rounded-2xl hover:bg-white/10 transition-all"
           >
             <span className="text-[10px] font-black uppercase tracking-widest">Explorar Todo</span>
             <HiOutlineArrowNarrowRight className="w-5 h-5 text-primary-400 group-hover:translate-x-2 transition-transform" />
-          </Link>
+          </MotionLink>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {projects.map((project, index) => (
-            <ProjectCard key={project._id} project={project} index={index} />
+            <StaggerItem key={project._id}><ProjectCard project={project} index={index} /></StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );
