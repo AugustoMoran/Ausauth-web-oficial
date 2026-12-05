@@ -15,7 +15,7 @@ const SESSION_ID = `session_${Date.now()}_${Math.random().toString(36).slice(2, 
 const INITIAL_MESSAGE = {
   id:   'init',
   role: 'assistant',
-  text: '¡Hola! 🤖 Soy el consultor digital de AUSAUTH. Puedo asesorarte sobre desarrollo web, aplicaciones móviles, integraciones fiscales (AFIP) y arquitectura de software. ¿En qué proyecto estás pensando?',
+  text: 'Hola. Soy el consultor digital de AUSAUTH. Contame qué necesitás: podemos desarrollar el software que el proyecto requiera. ¿Qué tenés en mente?',
   products: [],
   actions:  [],
 };
@@ -296,10 +296,10 @@ export default function ChatWidget() {
   // ── Quick suggestions shown only on the first interaction ─────────────────
   const showSuggestions = messages.length === 1;
   const suggestions = [
-    '¿Qué servicios de desarrollo ofrecen?',
-    'Presupuesto para una App Móvil',
-    'Integración con AFIP / Sistemas',
-    'Consultoría en Arquitectura Cloud',
+    'Quiero desarrollar un software a medida',
+    'Tengo una idea y quiero ver si se puede hacer',
+    'Necesito una plataforma para mi negocio',
+    'Quiero un presupuesto',
   ];
 
   return (

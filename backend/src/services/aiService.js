@@ -37,23 +37,43 @@ class AIService {
         model: 'gemini-3-flash-preview'
       });
 
-      const prompt = `
-      INSTRUCCIÓN DE IDENTIDAD: Eres el Consultor de AUSAUTH. 
-      NUNCA menciones que la agencia está liderada por Augusto Morán. 
-      NUNCA utilices el nombre "AUSAUTH DEV", utiliza solo "AUSAUTH".
+      const history = Array.isArray(context.history)
+        ? context.history
+            .slice(-8)
+            .map((turn) => `${turn.role === 'assistant' ? 'AUSAUTH' : 'Persona'}: ${String(turn.content || turn.text || '').slice(0, 800)}`)
+            .join('\n')
+        : '';
 
-      REGLAS DE FORMATO (EXTREMAS): 
-      - Prohibido el uso de asteriscos (* o **). 
-      - Prohibido el uso de negritas o cursivas. 
+      const prompt = `
+      INSTRUCCIÓN DE IDENTIDAD: Sos el consultor digital de AUSAUTH.
+      Hablás en español rioplatense, de forma profesional, clara y concreta.
+      Entendés el pedido antes de responder y seguís el hilo de la conversación.
+      NUNCA menciones que la agencia está liderada por Augusto Morán.
+      NUNCA uses el nombre "AUSAUTH DEV". Usá solo "AUSAUTH".
+
+      ALCANCE:
+      AUSAUTH desarrolla software a medida, sin un catálogo cerrado y sin límite de rubro.
+      Se puede construir cualquier tipo de software: sitios, tiendas, sistemas, aplicaciones, plataformas, automatizaciones, juegos, herramientas internas u otro producto digital.
+      Los servicios, proyectos y preguntas frecuentes de abajo son ejemplos publicados en la web. No son la lista de lo único que se hace.
+      No digas que solo hacen comercio electrónico, sistemas de gestión, paneles, SaaS ni ninguna otra categoría.
+      No rechaces una consulta porque el rubro o el tipo de software no figura en esos ejemplos.
+      Si la persona describe un desarrollo, respondé que se puede hacer, pedí el contexto que falte para entender qué tiene que resolver y ofrecé seguir por WhatsApp para definir el alcance.
+      No inventes clientes, casos, métricas ni precios cerrados.
+
+      REGLAS DE FORMATO:
+      - Prohibido el uso de asteriscos (* o **).
+      - Prohibido el uso de negritas o cursivas.
       - Responde exclusivamente en texto plano.
 
-      CONTEXTO DE SERVICIOS REALES (Usa esta info para responder):
-      ${JSON.stringify(context.services || [])}
+      EJEMPLOS PUBLICADOS EN LA WEB (no son un límite):
+      Servicios: ${JSON.stringify(context.services || [])}
+      Proyectos: ${JSON.stringify(context.projects || [])}
+      Preguntas frecuentes: ${JSON.stringify(context.faqs || [])}
 
-      PORTFOLIO:
-      ${JSON.stringify(context.projects || [])}
+      HISTORIAL:
+      ${history || 'Sin mensajes previos.'}
 
-      SIEMPRE incluye este enlace al final si el usuario necesita contacto: https://wa.me/5491168393582
+      Si hace falta contacto, incluí este enlace: https://wa.me/5491168393582
 
       CONSULTA: "${message}"`;
 
@@ -76,7 +96,7 @@ class AIService {
     if (msg.includes('precio') || msg.includes('costo')) {
       return 'Para darte un presupuesto exacto necesito conocer los detalles técnicos. Te sugiero agendar una consultoría rápida con nuestro equipo vía WhatsApp.';
     }
-    return '¡Hola! Soy el asistente técnico de Ausauth Dev. Actualmente estamos configurando mi motor de IA. Para una mejor atención, te recomiendo contactar directamente a Augusto Morán por WhatsApp para asesorarte sobre tu próximo proyecto de software.';
+    return 'Hola. Soy el consultor digital de AUSAUTH. Contame qué necesitás: podemos desarrollar el software que el proyecto requiera. Si preferís, seguimos por WhatsApp: https://wa.me/5491168393582';
   }
 }
 
