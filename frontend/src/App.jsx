@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useState } from 'react';
+import { Component, Suspense, lazy, useCallback, useState } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { selectCurrentUser, selectIsAdmin } from './features/auth/authSlice';
@@ -90,11 +90,66 @@ const splashAlreadySeen = () => {
   }
 };
 
+class AppErrorBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { failed: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  componentDidCatch() {
+    try {
+      if (sessionStorage.getItem('ausauth_recovered') === '1') return;
+      sessionStorage.setItem('ausauth_recovered', '1');
+      localStorage.removeItem('guestCart');
+      window.location.reload();
+    } catch {
+      /* private mode */
+    }
+  }
+
+  recover = () => {
+    try {
+      localStorage.clear();
+      sessionStorage.clear();
+    } catch {
+      /* private mode */
+    }
+    window.location.reload();
+  };
+
+  render() {
+    if (!this.state.failed) return this.props.children;
+
+    return (
+      <div style={{ minHeight: '100vh', background: '#090909', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24, fontFamily: 'Inter, sans-serif' }}>
+        <div style={{ maxWidth: 420 }}>
+          <h1 style={{ fontSize: 22, fontWeight: 600 }}>No se pudo mostrar la página</h1>
+          <p style={{ color: '#a1a1aa', lineHeight: 1.5 }}>
+            Este navegador tiene datos viejos del sitio. Borrarlos y recargar lo deja como en una ventana de incógnito.
+          </p>
+          <button
+            type="button"
+            onClick={this.recover}
+            style={{ marginTop: 16, background: '#F97316', color: '#000', border: 0, borderRadius: 999, padding: '12px 18px', fontWeight: 600, cursor: 'pointer' }}
+          >
+            Borrar datos y recargar
+          </button>
+        </div>
+      </div>
+    );
+  }
+}
+
 const App = () => {
   const [showSplash, setShowSplash] = useState(() => !splashAlreadySeen());
   const hideSplash = useCallback(() => setShowSplash(false), []);
 
   return (
+    <AppErrorBoundary>
     <div className="bg-[#090909]">
       {showSplash && <SplashScreen onComplete={hideSplash} />}
       <Suspense fallback={<Loading />}>
@@ -137,6 +192,7 @@ const App = () => {
         </Routes>
       </Suspense>
     </div>
+    </AppErrorBoundary>
   );
 };
 

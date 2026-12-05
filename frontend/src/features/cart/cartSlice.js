@@ -3,8 +3,14 @@ import { getProductPrice, detectProductCurrency } from '../../utils/detectCurren
 
 const loadFromStorage = () => {
   try {
-    return JSON.parse(localStorage.getItem('guestCart') || '[]');
+    const parsed = JSON.parse(localStorage.getItem('guestCart') || '[]');
+    return Array.isArray(parsed) ? parsed.filter(Boolean) : [];
   } catch {
+    try {
+      localStorage.removeItem('guestCart');
+    } catch {
+      /* ignore */
+    }
     return [];
   }
 };
@@ -75,17 +81,17 @@ export default cartSlice.reducer;
 export const selectCartItems = (state) => state.cart.items;
 export const selectCartIsOpen = (state) => state.cart.isOpen;
 export const selectCartCount = (state) =>
-  state.cart.items.reduce((sum, i) => sum + i.cantidad, 0);
+  (Array.isArray(state.cart.items) ? state.cart.items : []).reduce((sum, i) => sum + (Number(i?.cantidad) || 0), 0);
 export const selectCartTotal = (state) =>
-  state.cart.items.reduce((sum, i) => {
-    const price = getProductPrice(i.producto);
-    return sum + price * i.cantidad;
+  (Array.isArray(state.cart.items) ? state.cart.items : []).reduce((sum, i) => {
+    const price = getProductPrice(i?.producto);
+    return sum + price * (Number(i?.cantidad) || 0);
   }, 0);
 
 export const selectCartTotalByCurrency = (state) =>
-  state.cart.items.reduce((acc, i) => {
-    const currency = detectProductCurrency(i.producto) || 'ARS';
-    const price = getProductPrice(i.producto);
-    acc[currency] = (acc[currency] || 0) + price * i.cantidad;
+  (Array.isArray(state.cart.items) ? state.cart.items : []).reduce((acc, i) => {
+    const currency = detectProductCurrency(i?.producto) || 'ARS';
+    const price = getProductPrice(i?.producto);
+    acc[currency] = (acc[currency] || 0) + price * (Number(i?.cantidad) || 0);
     return acc;
   }, {});
