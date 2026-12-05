@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import useAuth from '../../hooks/useAuth';
 import { whatsappLink } from '../../utils/whatsapp';
@@ -105,8 +106,8 @@ const Header = () => {
         </div>
       </nav>
 
-      {open && (
-        <div className="lg:hidden fixed inset-0 top-[7.5rem] bg-[#090909] overflow-y-auto">
+      {open && createPortal(
+        <div className="lg:hidden fixed inset-x-0 bottom-0 top-[7.5rem] z-[10500] bg-[#090909] overflow-y-auto">
           <nav className="px-4 pt-4 pb-28" aria-label="Menú">
             <p className="px-2 text-xs font-medium text-zinc-500">Sitio</p>
             <div className="mt-2">
@@ -167,7 +168,8 @@ const Header = () => {
               )}
             </div>
           </nav>
-        </div>
+        </div>,
+        document.body
       )}
     </header>
   );
