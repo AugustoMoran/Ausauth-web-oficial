@@ -6,28 +6,14 @@ import { whatsappLink } from '../../utils/whatsapp';
 const message = 'Hola, vi las demostraciones en la web de AUSAUTH y quisiera consultar por un desarrollo similar.';
 
 const DemosIndex = () => (
-  <div className="min-h-screen bg-[#090909] text-white">
+  <div className="bg-[#090909] text-white">
     <Seo
       title="Demos | AUSAUTH"
       description="Demostraciones ficticias de tienda, restaurante, inmobiliaria, estética y gimnasio. No son clientes de AUSAUTH."
       path="/demos"
     />
 
-    <header className="border-b border-white/10">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-        <Link to="/" className="text-sm font-semibold tracking-tight">AUSAUTH</Link>
-        <a
-          href={whatsappLink(message)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="rounded-full bg-[#F97316] px-4 py-2 text-sm font-semibold text-black"
-        >
-          Solicitar presupuesto
-        </a>
-      </div>
-    </header>
-
-    <main className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 lg:py-16">
       <p className="text-sm text-[#F97316]">Demostraciones</p>
       <h1 className="mt-3 text-4xl sm:text-5xl font-semibold tracking-tight max-w-3xl">
         Ejemplos para ver cómo puede funcionar un desarrollo.
@@ -62,7 +48,7 @@ const DemosIndex = () => (
           Solicitar un desarrollo similar
         </a>
       </div>
-    </main>
+    </div>
   </div>
 );
 

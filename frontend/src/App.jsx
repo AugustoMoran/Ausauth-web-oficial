@@ -32,6 +32,7 @@ const DownloadsAdmin = lazy(() => import('./pages/admin/DownloadsAdmin'));
 const ServicesAdmin = lazy(() => import('./pages/admin/ServicesAdmin'));
 const FAQsAdmin = lazy(() => import('./pages/admin/FAQsAdmin'));
 const MyQuotes = lazy(() => import('./pages/MyQuotes'));
+const DemosIndex = lazy(() => import('./demos/pages/DemosIndex'));
 
 import { demoRoutes } from './demos/DemoRoutes';
 
@@ -108,6 +109,7 @@ const App = () => {
             <Route path="/servicios" element={<Services />} />
             <Route path="/nosotros" element={<Nosotros />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/demos" element={<DemosIndex />} />
 
             <Route path="/login" element={<GuestRoute><Login /></GuestRoute>} />
             <Route path="/registro" element={<GuestRoute><Register /></GuestRoute>} />
@@ -129,7 +131,7 @@ const App = () => {
           <Route path="/admin/servicios" element={<AdminRoute><ServicesAdmin /></AdminRoute>} />
           <Route path="/admin/faqs" element={<AdminRoute><FAQsAdmin /></AdminRoute>} />
 
-          {demoRoutes}
+          {demoRoutes.filter((route) => route.key !== 'demos-index')}
 
           <Route path="*" element={<Layout><NotFound /></Layout>} />
         </Routes>
