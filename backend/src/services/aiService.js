@@ -1,5 +1,39 @@
 const { GoogleGenerativeAI } = require('@google/generative-ai');
 
+const DEFAULT_WHATSAPP_BRIEF =
+  'Hola, llegué a través de la web de AUSAUTH y quisiera consultar por un desarrollo digital.';
+
+const GREETING_RE = /^(hola|buenas?|buen[oa]s?\s+(d[ií]as?|tardes?|noches?)|hey|hi|ola)[!.?\s]*$/i;
+
+function normalizeTurns(history) {
+  if (!Array.isArray(history)) return [];
+  return history
+    .slice(-30)
+    .map((turn) => ({
+      role: turn?.role === 'assistant' ? 'assistant' : 'user',
+      content: String(turn?.content || turn?.text || '').replace(/\s+/g, ' ').trim().slice(0, 800),
+    }))
+    .filter((turn) => turn.content);
+}
+
+function needsWhatsAppBrief(turns) {
+  const person = turns.filter((turn) => turn.role !== 'assistant');
+  const substantive = person.some((turn) => turn.content.length >= 12 && !GREETING_RE.test(turn.content));
+  return substantive || person.length >= 2;
+}
+
+function clipBrief(text) {
+  const clean = String(text || '')
+    .replace(/\*/g, '')
+    .replace(/https?:\/\/\S+/gi, '')
+    .replace(/[ \t]+\n/g, '\n')
+    .trim();
+  if (clean.length < 20) return DEFAULT_WHATSAPP_BRIEF;
+  if (clean.length <= 550) return clean;
+  const sliced = clean.slice(0, 549).replace(/\s+\S*$/, '').trim();
+  return `${sliced || clean.slice(0, 549).trim()}…`;
+}
+
 /**
  * AI Service for Ausauth Dev Chatbot
  * This service handles communication with Google Gemini (or fallbacks).
@@ -88,6 +122,56 @@ class AIService {
     } catch (error) {
       console.error('❌ Error in AIService detail:', error);
       return `[DEBUG ERROR] ${error.message || 'Error desconocido'}. Disculpa, estoy experimentando una pequeña interrupción en mis circuitos. ¿Podrías intentar contactarnos directamente por WhatsApp?`;
+    }
+  }
+
+  /**
+   * Arma el texto que la persona va a enviar por WhatsApp.
+   * Resume qué hay que desarrollar. Si la charla no alcanza, devuelve el mensaje genérico.
+   */
+  async summarizeForWhatsApp(history) {
+    const turns = normalizeTurns(history);
+    if (!needsWhatsAppBrief(turns)) return DEFAULT_WHATSAPP_BRIEF;
+
+    if (!this.genAI) this.initializeAI();
+    if (!this.genAI) return DEFAULT_WHATSAPP_BRIEF;
+
+    const transcript = turns
+      .map((turn) => `${turn.role === 'assistant' ? 'Consultor' : 'Persona'}: ${turn.content}`)
+      .join('\n');
+
+    try {
+      const model = this.genAI.getGenerativeModel({ model: 'gemini-3-flash-preview' });
+      const prompt = `
+      La persona va a escribirle a AUSAUTH por WhatsApp. Redactá el mensaje que ella envía.
+      Resumí qué hay que desarrollar, no transcribas la charla.
+
+      Formato exacto, texto plano, sin asteriscos, sin links y en menos de 500 caracteres:
+
+      Hola, vengo del chat de la web de AUSAUTH.
+
+      Quiero: (una línea)
+      Para: (quién lo usa o el negocio; si no se dijo, "no se dijo")
+      Tiene que:
+      - (función o resultado)
+      - (otra, si aparece)
+      Falta definir: (lo que no se dijo y haría falta para avanzar; si está claro, "nada por ahora")
+
+      Reglas:
+      - Usá solo lo que la persona dijo o confirmó. No inventes precios, plazos, nombres ni funciones.
+      - "Tiene que" son de uno a cuatro ítems cortos.
+      - Español rioplatense, concreto.
+      - No agregues saludo extra, firma ni explicación fuera del formato.
+
+      CHARLA:
+      ${transcript}`;
+
+      const result = await model.generateContent(prompt);
+      const response = await result.response;
+      return clipBrief(response.text());
+    } catch (error) {
+      console.error('No se pudo resumir la charla para WhatsApp:', error.message);
+      return DEFAULT_WHATSAPP_BRIEF;
     }
   }
 

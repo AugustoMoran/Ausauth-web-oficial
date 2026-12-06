@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { FiSend, FiX, FiMessageSquare, FiShoppingBag, FiShoppingCart, FiArrowRight } from 'react-icons/fi';
 import { RiRobot2Line } from 'react-icons/ri';
 import { useNavigate } from 'react-router-dom';
-import { sendChatMessage } from '../../services/chatApi';
+import { requestWhatsAppBrief, sendChatMessage } from '../../services/chatApi';
 import { formatCurrency } from '../../utils/formatCurrency';
 import useCart from '../../hooks/useCart';
 import { DEFAULT_WHATSAPP_MESSAGE, whatsappLink } from '../../utils/whatsapp';
@@ -10,6 +10,48 @@ import { DEFAULT_WHATSAPP_MESSAGE, whatsappLink } from '../../utils/whatsapp';
 // ─── Session ID ───────────────────────────────────────────────────────────────
 // Persisted per browser tab so the analytics plugin can track sessions
 const SESSION_ID = `session_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+const CHAT_STORAGE_KEY = 'ausauth_chat_messages';
+const GREETING_RE = /^(hola|buenas?|buen[oa]s?\s+(d[ií]as?|tardes?|noches?)|hey|hi|ola)[!.?\s]*$/i;
+
+function loadStoredMessages() {
+  try {
+    const raw = sessionStorage.getItem(CHAT_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    if (!Array.isArray(parsed) || parsed.length === 0) return [INITIAL_MESSAGE];
+    const restored = parsed
+      .filter((item) => item && (item.role === 'user' || item.role === 'assistant') && typeof item.text === 'string' && item.text.trim())
+      .slice(-30)
+      .map((item, index) => ({
+        id: typeof item.id === 'string' ? item.id : `s_${index}`,
+        role: item.role,
+        text: item.text.slice(0, 2000),
+        products: [],
+        actions: [],
+      }));
+    return restored.length ? restored : [INITIAL_MESSAGE];
+  } catch {
+    return [INITIAL_MESSAGE];
+  }
+}
+
+function navigateWhatsApp(popup, url) {
+  try {
+    if (popup && !popup.closed) {
+      popup.opener = null;
+      popup.location.replace(url);
+      return;
+    }
+  } catch {
+    /* Seguimos por la misma pestaña si el navegador bloquea la ventana. */
+  }
+  window.location.assign(url);
+}
+
+function shouldSummarize(list) {
+  const person = list.filter((item) => item.role === 'user' && item.id !== 'init' && item.text?.trim());
+  const substantive = person.some((item) => item.text.trim().length >= 12 && !GREETING_RE.test(item.text.trim()));
+  return substantive || person.length >= 2;
+}
 
 // ─── Initial greeting ─────────────────────────────────────────────────────────
 const INITIAL_MESSAGE = {
@@ -21,7 +63,7 @@ const INITIAL_MESSAGE = {
 };
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
-function ProductCard({ product, onAddToCart, onBuyNow }) {
+function ProductCard({ product, onWhatsApp, preparingWhatsApp }) {
   // Normalizar campos comunes que pueden venir con nombres distintos
   const name = product.name || product.nombre || 'Producto';
   const image = product.image || (product.imagenes && product.imagenes[0]?.url) || null;
@@ -55,14 +97,14 @@ function ProductCard({ product, onAddToCart, onBuyNow }) {
 
       {/* Bottom row: buttons */}
       <div className="flex gap-1">
-        <a
-          href="https://wa.me/5491168393582?text=Hola%2C%20llegu%C3%A9%20a%20trav%C3%A9s%20de%20la%20web%20de%20AUSAUTH%20y%20quisiera%20consultar%20por%20un%20desarrollo%20digital."
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex-1 px-2 py-1 text-xs rounded-md bg-primary-400 hover:bg-primary-500 text-black font-medium transition-colors text-center"
+        <button
+          type="button"
+          onClick={onWhatsApp}
+          disabled={preparingWhatsApp}
+          className="flex-1 px-2 py-1 text-xs rounded-md bg-primary-400 hover:bg-primary-500 text-black font-medium transition-colors text-center disabled:opacity-70"
         >
-          Consultar
-        </a>
+          {preparingWhatsApp ? 'Armando el mensaje…' : 'Consultar'}
+        </button>
       </div>
     </div>
   );
@@ -85,26 +127,35 @@ function whatsappHref(rawUrl) {
   return { href, trailing, isWhatsApp: href.includes('wa.me/') };
 }
 
-function MessageText({ text, isUser }) {
+function MessageText({ text, isUser, onWhatsApp, preparingWhatsApp }) {
   const parts = String(text || '').split(URL_RE);
   return parts.map((part, index) => {
     if (!/^https?:\/\//.test(part)) return <React.Fragment key={index}>{part}</React.Fragment>;
     const { href, trailing, isWhatsApp } = whatsappHref(part);
+    if (isWhatsApp) {
+      return (
+        <React.Fragment key={index}>
+          <button
+            type="button"
+            onClick={onWhatsApp}
+            disabled={preparingWhatsApp}
+            className="flex w-fit mt-2 rounded-full bg-[#25D366] px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-70"
+          >
+            {preparingWhatsApp ? 'Armando el mensaje…' : 'Escribir por WhatsApp'}
+          </button>
+          {trailing}
+        </React.Fragment>
+      );
+    }
     return (
       <React.Fragment key={index}>
         <a
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className={
-            isWhatsApp
-              ? 'flex w-fit mt-2 rounded-full bg-[#25D366] px-3 py-1.5 text-xs font-semibold text-white no-underline'
-              : isUser
-                ? 'underline font-medium'
-                : 'text-[#F97316] underline font-medium break-all'
-          }
+          className={isUser ? 'underline font-medium' : 'text-[#F97316] underline font-medium break-all'}
         >
-          {isWhatsApp ? 'Escribir por WhatsApp' : part.replace(/[),.;]+$/, '')}
+          {part.replace(/[),.;]+$/, '')}
         </a>
         {trailing}
       </React.Fragment>
@@ -112,7 +163,7 @@ function MessageText({ text, isUser }) {
   });
 }
 
-function Message({ msg, onAddToCart, onBuyNow }) {
+function Message({ msg, onAddToCart, onBuyNow, onWhatsApp, preparingWhatsApp }) {
   const isUser = msg.role === 'user';
 
   return (
@@ -133,7 +184,12 @@ function Message({ msg, onAddToCart, onBuyNow }) {
               : 'bg-gray-900 border border-gray-700 text-gray-100 rounded-tl-sm shadow-sm'
           }`}
         >
-          <MessageText text={msg.text} isUser={isUser} />
+          <MessageText
+            text={msg.text}
+            isUser={isUser}
+            onWhatsApp={onWhatsApp}
+            preparingWhatsApp={preparingWhatsApp}
+          />
         </div>
 
         {/* Product cards */}
@@ -145,6 +201,8 @@ function Message({ msg, onAddToCart, onBuyNow }) {
                 product={p}
                 onAddToCart={onAddToCart}
                 onBuyNow={onBuyNow}
+                onWhatsApp={onWhatsApp}
+                preparingWhatsApp={preparingWhatsApp}
               />
             ))}
           </div>
@@ -174,11 +232,13 @@ function TypingIndicator() {
 // ─── Main widget ──────────────────────────────────────────────────────────────
 export default function ChatWidget() {
   const [open, setOpen]           = useState(false);
-  const [messages, setMessages]   = useState([INITIAL_MESSAGE]);
+  const [messages, setMessages]   = useState(loadStoredMessages);
   const [input, setInput]         = useState('');
   const [loading, setLoading]     = useState(false);
+  const [preparingWhatsApp, setPreparingWhatsApp] = useState(false);
   const [error, setError]         = useState(null);
   const [unread, setUnread]       = useState(0);
+  const briefCache = useRef({ key: '', text: '' });
 
   const navigate = useNavigate();
   const { addToCart } = useCart();
@@ -220,6 +280,15 @@ export default function ChatWidget() {
     await addToCart(productForCart, 1);
     navigate('/checkout');
   };
+
+  useEffect(() => {
+    try {
+      const slim = messages.slice(-30).map(({ id, role, text }) => ({ id, role, text }));
+      sessionStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(slim));
+    } catch {
+      /* Si el navegador rechaza sessionStorage, la charla sigue en memoria. */
+    }
+  }, [messages]);
 
   // Scroll to latest message
   useEffect(() => {
@@ -286,6 +355,35 @@ export default function ChatWidget() {
     }
   }, [input, loading, buildHistory, open]);
 
+  const openWhatsAppBrief = useCallback(async () => {
+    if (preparingWhatsApp) return;
+    const turns = messages.filter((item) => item.id !== 'init' && item.text?.trim());
+    if (!shouldSummarize(turns)) {
+      window.open(whatsappLink(DEFAULT_WHATSAPP_MESSAGE), '_blank', 'noopener,noreferrer');
+      return;
+    }
+
+    const key = turns.map((item) => `${item.role}:${item.text}`).join('\n');
+    if (briefCache.current.key === key && briefCache.current.text) {
+      window.open(whatsappLink(briefCache.current.text), '_blank', 'noopener,noreferrer');
+      return;
+    }
+
+    const popup = window.open('', '_blank');
+    setPreparingWhatsApp(true);
+    try {
+      const history = turns.slice(-30).map((item) => ({ role: item.role, content: item.text }));
+      const response = await requestWhatsAppBrief(history);
+      const brief = String(response?.text || '').trim() || DEFAULT_WHATSAPP_MESSAGE;
+      briefCache.current = { key, text: brief };
+      navigateWhatsApp(popup, whatsappLink(brief));
+    } catch {
+      navigateWhatsApp(popup, whatsappLink(DEFAULT_WHATSAPP_MESSAGE));
+    } finally {
+      setPreparingWhatsApp(false);
+    }
+  }, [messages, preparingWhatsApp]);
+
   const handleKeyDown = (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
@@ -329,6 +427,19 @@ export default function ChatWidget() {
             </button>
           </div>
 
+          {shouldSummarize(messages) && (
+            <div className="px-3 py-2 border-b border-white/5">
+              <button
+                type="button"
+                onClick={openWhatsAppBrief}
+                disabled={preparingWhatsApp}
+                className="w-full rounded-full bg-[#25D366] px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-70"
+              >
+                {preparingWhatsApp ? 'Armando el mensaje…' : 'Seguir por WhatsApp'}
+              </button>
+            </div>
+          )}
+
           {/* Messages */}
           <div className="flex-1 overflow-y-auto p-3 sm:p-4 flex flex-col gap-3 sm:gap-4 min-h-[250px] sm:min-h-[200px] custom-scrollbar">
             {messages.map((msg, idx) => (
@@ -337,6 +448,8 @@ export default function ChatWidget() {
                 msg={msg}
                 onAddToCart={handleAddToCart}
                 onBuyNow={handleBuyNow}
+                onWhatsApp={openWhatsAppBrief}
+                preparingWhatsApp={preparingWhatsApp}
               />
             ))}
 

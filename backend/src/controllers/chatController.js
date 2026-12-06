@@ -56,6 +56,18 @@ async function handleChat(req, res) {
   }
 }
 
+async function handleWhatsAppBrief(req, res) {
+  try {
+    const text = await aiService.summarizeForWhatsApp(req.body?.history);
+    return res.json({ text });
+  } catch (error) {
+    console.error('No se pudo armar el resumen de WhatsApp:', error.message);
+    return res.json({
+      text: 'Hola, llegué a través de la web de AUSAUTH y quisiera consultar por un desarrollo digital.',
+    });
+  }
+}
+
 async function getChatStats(req, res) {
   res.json({ status: 'active', engine: 'Gemini 3 Flash (Preview)' });
 }
@@ -70,6 +82,7 @@ async function clearChatCache(req, res) {
 
 module.exports = {
   handleChat,
+  handleWhatsAppBrief,
   getChatStats,
   getChatAnalytics,
   clearChatCache,

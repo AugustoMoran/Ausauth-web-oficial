@@ -29,3 +29,23 @@ export async function sendChatMessage(message, sessionId, conversationHistory = 
 
   return res.json();
 }
+
+/**
+ * Pide un resumen corto de la charla para el mensaje predeterminado de WhatsApp.
+ * @param {Array} history - [{ role: 'user'|'assistant', content }]
+ * @returns {Promise<{ text: string }>}
+ */
+export async function requestWhatsAppBrief(history = []) {
+  const res = await fetch(`${BASE_URL}/chat/whatsapp-brief`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ history }),
+  });
+
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error || 'No se pudo armar el mensaje.');
+  }
+
+  return res.json();
+}
