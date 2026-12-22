@@ -2,11 +2,14 @@ export function createVideoScrubber(video) {
   let target = 0;
   let current = 0;
   let seeking = false;
+  let seekTimer = 0;
   let frame = 0;
   let destroyed = false;
 
   const onSeeked = () => {
     seeking = false;
+    if (seekTimer) window.clearTimeout(seekTimer);
+    seekTimer = 0;
   };
 
   video.pause();
@@ -25,6 +28,10 @@ export function createVideoScrubber(video) {
         seeking = true;
         try {
           video.currentTime = nextTime;
+          seekTimer = window.setTimeout(() => {
+            seeking = false;
+            seekTimer = 0;
+          }, 220);
         } catch {
           seeking = false;
         }
@@ -42,6 +49,7 @@ export function createVideoScrubber(video) {
     destroy() {
       destroyed = true;
       cancelAnimationFrame(frame);
+      if (seekTimer) window.clearTimeout(seekTimer);
       video.removeEventListener('seeked', onSeeked);
       video.pause();
     },

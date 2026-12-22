@@ -8,7 +8,6 @@ import CinematicOverlay from './CinematicOverlay';
 import { CINEMATIC_BEATS, beatOpacity } from './cinematicBeats';
 import { createFrameScrubber } from './frameScrubber';
 import { createVideoScrubber } from './videoScrubber';
-import { whatsappLink } from '../../utils/whatsapp';
 import './cinematic.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -30,18 +29,18 @@ function useDesktopScene() {
   return desktop && !reduced && canUseWebGL();
 }
 
-function useFrameMode() {
-  const [frameMode, setFrameMode] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 1023px)').matches);
+function useNarrowScreen() {
+  const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 1023px)').matches);
 
   useEffect(() => {
     const media = window.matchMedia('(max-width: 1023px)');
-    const onChange = () => setFrameMode(media.matches);
+    const onChange = () => setNarrow(media.matches);
     onChange();
     media.addEventListener('change', onChange);
     return () => media.removeEventListener('change', onChange);
   }, []);
 
-  return frameMode;
+  return narrow;
 }
 
 function applyBeats(nodes, cta, progress) {
@@ -64,9 +63,10 @@ function readProgress(section, stage) {
 }
 
 export default function CinematicScrollExperience() {
-  const reduced = usePrefersReducedMotion();
   const desktopScene = useDesktopScene();
-  const frameMode = useFrameMode();
+  const narrow = useNarrowScreen();
+  const [videoFailed, setVideoFailed] = useState(false);
+  const frameMode = narrow || videoFailed;
   const sectionRef = useRef(null);
   const stageRef = useRef(null);
   const videoRef = useRef(null);
@@ -78,11 +78,10 @@ export default function CinematicScrollExperience() {
   const [videoReady, setVideoReady] = useState(false);
 
   useLayoutEffect(() => {
-    if (!reduced) applyBeats(beatsRef.current, ctaRef.current, 0);
-  }, [reduced]);
+    applyBeats(beatsRef.current, ctaRef.current, 0);
+  }, [frameMode]);
 
   useEffect(() => {
-    if (reduced) return undefined;
     const section = sectionRef.current;
     const stage = stageRef.current;
     if (!section || !stage) return undefined;
@@ -121,6 +120,13 @@ export default function CinematicScrollExperience() {
     const video = videoRef.current;
     if (!video) return undefined;
     const scrubber = createVideoScrubber(video);
+    let seekCheck = 0;
+    const failVideo = () => setVideoFailed(true);
+    const onVideoError = () => failVideo();
+    video.addEventListener('error', onVideoError);
+    const watch = window.setTimeout(() => {
+      if (video.error || video.readyState < 2 || !Number.isFinite(video.duration) || video.duration <= 0) failVideo();
+    }, 4500);
     const trigger = ScrollTrigger.create({
       trigger: section,
       start: 'top 64px',
@@ -132,6 +138,11 @@ export default function CinematicScrollExperience() {
       onUpdate: (self) => {
         paint(self.progress);
         scrubber.setProgress(self.progress);
+        if (self.progress > 0.18 && !seekCheck) {
+          seekCheck = window.setTimeout(() => {
+            if (video.currentTime < 0.08) failVideo();
+          }, 1600);
+        }
       },
     });
 
@@ -140,10 +151,13 @@ export default function CinematicScrollExperience() {
 
     return () => {
       window.clearTimeout(refresh);
+      window.clearTimeout(watch);
+      window.clearTimeout(seekCheck);
+      video.removeEventListener('error', onVideoError);
       trigger.kill();
       scrubber.destroy();
     };
-  }, [reduced, frameMode]);
+  }, [frameMode]);
 
   const skip = () => {
     const next = sectionRef.current?.nextElementSibling;
@@ -151,31 +165,6 @@ export default function CinematicScrollExperience() {
     if (window.__lenis) window.__lenis.scrollTo(next, { offset: -64 });
     else next.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
-
-  if (reduced) {
-    return (
-      <section className="cinematic-static" aria-label="Presentación de AUSAUTH">
-        <img className="cinematic-still" src="/cinematic/ausauth-cinematic-finale.png" alt="" />
-        <div className="cinematic-shade" />
-        <div className="cinematic-copy">
-          <article className="cinematic-beat" data-width="frame">
-            <p className="cinematic-kicker">Empecemos</p>
-            <h2 className="cinematic-title">Tu próximo proyecto empieza acá.</h2>
-            <div className="cinematic-cta">
-              <a
-                href={whatsappLink('Hola, llegué a través de la web de AUSAUTH y quiero hablar de mi proyecto.')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#1EB6FF] px-6 py-3 text-sm font-semibold text-[#041018]"
-              >
-                Hablemos de tu proyecto
-              </a>
-            </div>
-          </article>
-        </div>
-      </section>
-    );
-  }
 
   return (
     <section
@@ -196,6 +185,7 @@ export default function CinematicScrollExperience() {
             playsInline
             preload="auto"
             onLoadedData={() => setVideoReady(true)}
+            onError={() => setVideoFailed(true)}
           />
         )}
         {desktopScene ? (

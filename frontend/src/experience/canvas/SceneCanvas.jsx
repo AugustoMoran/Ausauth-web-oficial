@@ -28,6 +28,7 @@ export default function SceneCanvas({
   eventSource,
   dpr,
   antialias,
+  allowReducedMotion = false,
 }) {
   const profile = useDeviceProfile();
   const wrapRef = useRef(null);
@@ -45,7 +46,7 @@ export default function SceneCanvas({
     return () => observer.disconnect();
   }, []);
 
-  if (!webgl || profile.reducedMotion) {
+  if (!webgl || (profile.reducedMotion && !allowReducedMotion)) {
     return (
       <div ref={wrapRef} className={className}>
         {fallback}
@@ -61,7 +62,7 @@ export default function SceneCanvas({
             dpr={dpr || [1, profile.dpr]}
             camera={camera}
             frameloop={visible ? 'always' : 'never'}
-            gl={{ antialias: antialias ?? profile.tier === 'high', alpha: true, powerPreference: 'high-performance' }}
+            gl={{ antialias: antialias ?? profile.tier === 'high', alpha: true, powerPreference: 'default' }}
             eventSource={eventSource}
             style={{ width: '100%', height: '100%' }}
           >

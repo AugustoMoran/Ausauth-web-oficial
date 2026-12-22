@@ -227,11 +227,11 @@ function applyPose(object, pose, dt) {
   object.scale.setScalar(Math.max(0.001, nextScale));
 }
 
-function Rig({ progressRef, sceneId }) {
+function Rig({ progressRef, sceneId, compact, calm }) {
   const laptop = useRef();
   const monitor = useRef();
   const phone = useRef();
-  const { camera } = useThree();
+  const { camera, size } = useThree();
 
   useFrame((state, dt) => {
     const progress = THREE.MathUtils.clamp(progressRef.current, 0, 0.999);
@@ -240,8 +240,8 @@ function Rig({ progressRef, sceneId }) {
     const local = progress * 4 - index;
     const blend = THREE.MathUtils.smoothstep(local, 0.7, 1);
     const drift = local;
-    const bob = Math.sin(state.clock.elapsedTime * 1.15) * 0.014;
-    const sway = Math.sin(state.clock.elapsedTime * 0.72) * 0.018 + (drift - 0.5) * 0.08;
+    const bob = calm ? 0 : Math.sin(state.clock.elapsedTime * 1.15) * 0.014;
+    const sway = (calm ? 0 : Math.sin(state.clock.elapsedTime * 0.72) * 0.018) + (drift - 0.5) * 0.08;
     const from = POSES[index];
     const to = POSES[next];
     const mixPose = (key, lift = 0) => ({
@@ -265,7 +265,9 @@ function Rig({ progressRef, sceneId }) {
     const cam = from.camera.map((value, axis) => THREE.MathUtils.lerp(value, to.camera[axis], blend));
     camera.position.x = damp(camera.position.x, cam[0] + state.pointer.x * 0.06 + (drift - 0.5) * 0.04, 5.2, dt);
     camera.position.y = damp(camera.position.y, cam[1] - state.pointer.y * 0.03 + bob * 0.4, 5.2, dt);
-    camera.position.z = damp(camera.position.z, cam[2] + (drift - 0.5) * 0.05, 5.2, dt);
+    const aspect = size.width / Math.max(size.height, 1);
+    const fit = compact ? Math.min(1.45, Math.max(1.02, 0.92 / Math.max(aspect, 0.55))) : 1;
+    camera.position.z = damp(camera.position.z, cam[2] * fit + (drift - 0.5) * 0.05, 5.2, dt);
     camera.lookAt(0, 0.02, 0);
   });
 
@@ -285,7 +287,7 @@ function Rig({ progressRef, sceneId }) {
   );
 }
 
-export default function JourneyScene({ progressRef, sceneId = 'sitio' }) {
+export default function JourneyScene({ progressRef, sceneId = 'sitio', compact = false, calm = false }) {
   useEffect(() => {
     loadFonts();
     loadStoreImage();
@@ -303,7 +305,7 @@ export default function JourneyScene({ progressRef, sceneId = 'sitio' }) {
         <Lightformer intensity={1.1} color={CYAN} position={[-1.8, 0.4, 0.6]} scale={[1.2, 2, 1]} />
         <Lightformer intensity={0.8} color={VIOLET} position={[1.8, 0.2, 0.4]} scale={[1.2, 1.6, 1]} />
       </Environment>
-      <Rig progressRef={progressRef} sceneId={sceneId} />
+      <Rig progressRef={progressRef} sceneId={sceneId} compact={compact} calm={calm} />
     </>
   );
 }
