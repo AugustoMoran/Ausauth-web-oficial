@@ -5,25 +5,145 @@ const EXIT_MS = 520;
 
 function keyLogoBackground(image) {
   const canvas = document.createElement('canvas');
-  canvas.width = image.width;
-  canvas.height = image.height;
-  const ctx = canvas.getContext('2d');
+  const width = image.width;
+  const height = image.height;
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
   ctx.drawImage(image, 0, 0);
-  const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const pixels = ctx.getImageData(0, 0, width, height);
   const data = pixels.data;
+  const total = width * height;
+  const maxAt = (pixel) => Math.max(data[pixel * 4], data[pixel * 4 + 1], data[pixel * 4 + 2]);
 
-  for (let i = 0; i < data.length; i += 4) {
-    const r = data[i];
-    const g = data[i + 1];
-    const b = data[i + 2];
-    const max = Math.max(r, g, b);
-    const chroma = max - Math.min(r, g, b);
-
-    if (max <= 24 && chroma < 18) {
-      data[i + 3] = 0;
-    } else if (max < 52 && chroma < 28) {
-      data[i + 3] = Math.round(((max - 24) / 28) * 255);
+  const grad = new Uint16Array(total);
+  for (let y = 1; y < height - 1; y += 1) {
+    for (let x = 1; x < width - 1; x += 1) {
+      const pixel = y * width + x;
+      grad[pixel] = Math.round(Math.hypot(maxAt(pixel + 1) - maxAt(pixel - 1), maxAt(pixel + width) - maxAt(pixel - width)));
     }
+  }
+
+  const blocked = new Uint8Array(total);
+  for (let pixel = 0; pixel < total; pixel += 1) {
+    if (grad[pixel] >= 30 || maxAt(pixel) >= 108) blocked[pixel] = 1;
+  }
+
+  const background = new Uint8Array(total);
+  const queue = new Int32Array(total);
+  let head = 0;
+  let tail = 0;
+  const pushBackground = (pixel) => {
+    if (background[pixel] || blocked[pixel]) return;
+    background[pixel] = 1;
+    queue[tail] = pixel;
+    tail += 1;
+  };
+
+  for (let x = 0; x < width; x += 1) {
+    pushBackground(x);
+    pushBackground((height - 1) * width + x);
+  }
+  for (let y = 0; y < height; y += 1) {
+    pushBackground(y * width);
+    pushBackground(y * width + width - 1);
+  }
+  for (let pixel = 0; pixel < total; pixel += 1) {
+    if (maxAt(pixel) <= 12) pushBackground(pixel);
+  }
+
+  while (head < tail) {
+    const pixel = queue[head];
+    head += 1;
+    const x = pixel % width;
+    const y = (pixel - x) / width;
+    if (x > 0) pushBackground(pixel - 1);
+    if (x + 1 < width) pushBackground(pixel + 1);
+    if (y > 0) pushBackground(pixel - width);
+    if (y + 1 < height) pushBackground(pixel + width);
+  }
+
+  const keep = new Uint8Array(total);
+  for (let pixel = 0; pixel < total; pixel += 1) {
+    if (!background[pixel]) keep[pixel] = 1;
+  }
+
+  const seen = new Uint8Array(total);
+  const stack = new Int32Array(total);
+  for (let start = 0; start < total; start += 1) {
+    if (!keep[start] || seen[start]) continue;
+    let stackSize = 0;
+    stack[stackSize] = start;
+    stackSize += 1;
+    seen[start] = 1;
+    const members = [];
+    let bright = false;
+    while (stackSize) {
+      stackSize -= 1;
+      const pixel = stack[stackSize];
+      members.push(pixel);
+      if (maxAt(pixel) >= 130) bright = true;
+      const x = pixel % width;
+      const y = (pixel - x) / width;
+      const visit = (neighbor) => {
+        if (seen[neighbor] || !keep[neighbor]) return;
+        seen[neighbor] = 1;
+        stack[stackSize] = neighbor;
+        stackSize += 1;
+      };
+      if (x > 0) visit(pixel - 1);
+      if (x + 1 < width) visit(pixel + 1);
+      if (y > 0) visit(pixel - width);
+      if (y + 1 < height) visit(pixel + width);
+    }
+    if (!bright) {
+      for (let index = 0; index < members.length; index += 1) keep[members[index]] = 0;
+    }
+  }
+
+  const neighborCount = (pixel) => {
+    const x = pixel % width;
+    const y = (pixel - x) / width;
+    let count = 0;
+    for (let dy = -1; dy <= 1; dy += 1) {
+      for (let dx = -1; dx <= 1; dx += 1) {
+        if (!dx && !dy) continue;
+        const nx = x + dx;
+        const ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
+        if (keep[ny * width + nx]) count += 1;
+      }
+    }
+    return count;
+  };
+
+  const prune = (limit, passes, darkMax) => {
+    for (let pass = 0; pass < passes; pass += 1) {
+      const drop = [];
+      for (let pixel = 0; pixel < total; pixel += 1) {
+        if (!keep[pixel] || maxAt(pixel) >= darkMax) continue;
+        if (neighborCount(pixel) <= limit) drop.push(pixel);
+      }
+      for (let index = 0; index < drop.length; index += 1) keep[drop[index]] = 0;
+    }
+  };
+  prune(4, 5, 120);
+  prune(2, 3, 100);
+
+  for (let pixel = 0; pixel < total; pixel += 1) {
+    const offset = pixel * 4;
+    if (!keep[pixel]) {
+      data[offset + 3] = 0;
+      continue;
+    }
+    const x = pixel % width;
+    const y = (pixel - x) / width;
+    const boundary = x === 0 || y === 0 || x === width - 1 || y === height - 1
+      || !keep[pixel - 1] || !keep[pixel + 1] || !keep[pixel - width] || !keep[pixel + width];
+    const max = maxAt(pixel);
+    let alpha = 255;
+    if (boundary && max < 96) alpha = Math.max(0, Math.min(255, Math.round(((max - 16) / 80) * 255)));
+    data[offset + 3] = alpha;
   }
 
   ctx.putImageData(pixels, 0, 0);
