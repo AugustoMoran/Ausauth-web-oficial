@@ -28,6 +28,7 @@ import FAQSection from '../components/home/FAQSection';
 import TestimonialsSection from '../components/home/TestimonialsSection';
 import CinematicHero from '../components/home/CinematicHero';
 import ScrollJourney from '../components/home/ScrollJourney';
+import CinematicScrollExperience from '../experience/cinematic/CinematicScrollExperience';
 import TiltSurface from '../components/ui/TiltSurface';
 import Seo from '../components/seo/Seo';
 import { whatsappLink } from '../utils/whatsapp';
@@ -79,6 +80,7 @@ const Home = () => {
         path="/"
       />
 
+      <CinematicScrollExperience />
       <CinematicHero />
       <ScrollJourney />
 
