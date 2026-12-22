@@ -74,6 +74,7 @@ export default function CinematicScrollExperience() {
   const beatsRef = useRef([]);
   const ctaRef = useRef(null);
   const progressBarRef = useRef(null);
+  const scrollHintRef = useRef(null);
   const progressRef = useRef(0);
   const [videoReady, setVideoReady] = useState(false);
 
@@ -90,6 +91,11 @@ export default function CinematicScrollExperience() {
       progressRef.current = progress;
       applyBeats(beatsRef.current, ctaRef.current, progress);
       if (progressBarRef.current) progressBarRef.current.style.width = `${progress * 100}%`;
+      if (scrollHintRef.current) {
+        const visible = progress < 0.02;
+        scrollHintRef.current.style.opacity = visible ? '1' : '0';
+        scrollHintRef.current.setAttribute('aria-hidden', visible ? 'false' : 'true');
+      }
     };
 
     if (frameMode) {
@@ -202,6 +208,14 @@ export default function CinematicScrollExperience() {
         <button type="button" className="cinematic-skip" onClick={skip}>
           Saltar
         </button>
+        <p ref={scrollHintRef} className="cinematic-scroll-hint">
+          <span className="cinematic-scroll-hint-mark" aria-hidden="true" />
+          <span>
+            Deslizá hacia abajo{' '}
+            <span className="cinematic-scroll-hint-break" aria-hidden="true" />
+            para continuar
+          </span>
+        </p>
         <div className="cinematic-progress" aria-hidden="true">
           <span ref={progressBarRef} />
         </div>
