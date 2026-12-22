@@ -34,6 +34,8 @@ export default function SceneCanvas({
   const wrapRef = useRef(null);
   const [visible, setVisible] = useState(true);
   const [webgl] = useState(() => canUseWebGL());
+  const [contextEpoch, setContextEpoch] = useState(0);
+  const [contextLost, setContextLost] = useState(false);
 
   useEffect(() => {
     const node = wrapRef.current;
@@ -46,6 +48,31 @@ export default function SceneCanvas({
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const node = wrapRef.current;
+    if (!node || !webgl) return undefined;
+
+    const onLost = (event) => {
+      const canvas = node.querySelector('canvas');
+      if (event.target !== canvas) return;
+      event.preventDefault();
+      setContextLost(true);
+    };
+    const onRestored = (event) => {
+      const canvas = node.querySelector('canvas');
+      if (event.target !== canvas) return;
+      setContextLost(false);
+      setContextEpoch((value) => value + 1);
+    };
+
+    node.addEventListener('webglcontextlost', onLost, true);
+    node.addEventListener('webglcontextrestored', onRestored, true);
+    return () => {
+      node.removeEventListener('webglcontextlost', onLost, true);
+      node.removeEventListener('webglcontextrestored', onRestored, true);
+    };
+  }, [webgl]);
+
   if (!webgl || (profile.reducedMotion && !allowReducedMotion)) {
     return (
       <div ref={wrapRef} className={className}>
@@ -56,15 +83,17 @@ export default function SceneCanvas({
 
   return (
     <div ref={wrapRef} className={className}>
+      {contextLost ? fallback : null}
       <SceneErrorBoundary fallback={fallback}>
-        <Suspense fallback={fallback}>
+        <Suspense fallback={null}>
           <Canvas
+            key={contextEpoch}
             dpr={dpr || [1, profile.dpr]}
             camera={camera}
-            frameloop={visible ? 'always' : 'never'}
+            frameloop={visible && !contextLost ? 'always' : 'never'}
             gl={{ antialias: antialias ?? profile.tier === 'high', alpha: true, powerPreference: 'default' }}
             eventSource={eventSource}
-            style={{ width: '100%', height: '100%' }}
+            style={{ width: '100%', height: '100%', visibility: contextLost ? 'hidden' : 'visible' }}
           >
             {children}
           </Canvas>

@@ -90,9 +90,14 @@ function sharpenMaterials(root, anisotropy) {
         const texture = material[key];
         if (!texture) return;
         texture.anisotropy = anisotropy;
-        texture.minFilter = THREE.LinearMipmapLinearFilter;
         texture.magFilter = THREE.LinearFilter;
-        texture.generateMipmaps = true;
+        if (texture.isCompressedTexture) {
+          texture.minFilter = THREE.LinearFilter;
+          texture.generateMipmaps = false;
+        } else {
+          texture.minFilter = THREE.LinearMipmapLinearFilter;
+          texture.generateMipmaps = true;
+        }
         texture.needsUpdate = true;
       });
     });

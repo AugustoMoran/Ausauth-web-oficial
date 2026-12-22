@@ -27,7 +27,7 @@ function JourneyFallback({ sceneId }) {
     <img
       src={`/journey/devices-${sceneId}.webp`}
       alt=""
-      className="h-full w-full object-contain"
+      className="h-full w-full bg-[#05060A] object-contain"
     />
   );
 }
@@ -35,7 +35,7 @@ function JourneyFallback({ sceneId }) {
 export default function ScrollJourney() {
   const reduced = usePrefersReducedMotion();
   const compact = useCompactJourney();
-  const webgl = canUseWebGL();
+  const [webgl] = useState(() => canUseWebGL());
   const sectionRef = useRef(null);
   const progressRef = useRef(0);
   const progressBarRef = useRef(null);
