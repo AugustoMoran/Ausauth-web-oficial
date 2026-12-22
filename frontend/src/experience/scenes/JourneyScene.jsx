@@ -292,7 +292,19 @@ function Rig({ progressRef, sceneId, compact, calm }) {
   );
 }
 
-export default function JourneyScene({ progressRef, sceneId = 'sitio', compact = false, calm = false }) {
+function SceneReady({ onReady }) {
+  const done = useRef(false);
+
+  useFrame(() => {
+    if (done.current || !onReady) return;
+    done.current = true;
+    onReady();
+  });
+
+  return null;
+}
+
+export default function JourneyScene({ progressRef, sceneId = 'sitio', compact = false, calm = false, onReady }) {
   useEffect(() => {
     loadFonts();
     loadStoreImage();
@@ -301,6 +313,7 @@ export default function JourneyScene({ progressRef, sceneId = 'sitio', compact =
   return (
     <>
       <color attach="background" args={['#05060A']} />
+      <SceneReady onReady={onReady} />
       <ambientLight intensity={1.15} />
       <directionalLight position={[1.6, 2.4, 2.2]} intensity={3.4} color="#F4FBFF" />
       <pointLight position={[-1.4, 0.8, 1.4]} intensity={0.7} color={CYAN} distance={5} />

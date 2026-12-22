@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import SceneCanvas from '../../experience/canvas/SceneCanvas';
@@ -40,7 +40,17 @@ export default function ScrollJourney() {
   const progressRef = useRef(0);
   const progressBarRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [sceneReady, setSceneReady] = useState(false);
   const active = SERVICE_EXAMPLES[activeIndex];
+  const markReady = useCallback(() => setSceneReady(true), []);
+
+  useEffect(() => {
+    import('../../experience/scenes/JourneyScene');
+    SERVICE_EXAMPLES.forEach((item) => {
+      const image = new Image();
+      image.src = `/journey/devices-${item.id}.webp`;
+    });
+  }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -106,9 +116,14 @@ export default function ScrollJourney() {
 
           <div className="relative min-h-0 flex-1 lg:h-[min(74vh,680px)] lg:flex-none">
             <div className="absolute inset-y-0 left-0 right-12 lg:right-0">
+              {(!webgl || !sceneReady) && (
+                <div className="absolute inset-0">
+                  <JourneyFallback sceneId={active.id} />
+                </div>
+              )}
               {webgl ? (
                 <SceneCanvas
-                  className="absolute inset-0"
+                  className={`absolute inset-0 ${sceneReady ? 'opacity-100' : 'opacity-0'}`}
                   camera={{ position: [0.05, 0.08, compact ? 2.05 : 1.85], fov: compact ? 34 : 32 }}
                   dpr={compact ? [1, 1.5] : 2.5}
                   antialias
@@ -116,12 +131,16 @@ export default function ScrollJourney() {
                   fallback={<JourneyFallback sceneId={active.id} />}
                 >
                   <Suspense fallback={null}>
-                    <JourneyScene progressRef={progressRef} sceneId={active.id} compact={compact} calm={reduced} />
+                    <JourneyScene
+                      progressRef={progressRef}
+                      sceneId={active.id}
+                      compact={compact}
+                      calm={reduced}
+                      onReady={markReady}
+                    />
                   </Suspense>
                 </SceneCanvas>
-              ) : (
-                <JourneyFallback sceneId={active.id} />
-              )}
+              ) : null}
             </div>
           </div>
         </div>
