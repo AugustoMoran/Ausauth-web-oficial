@@ -4,8 +4,10 @@ import { whatsappLink } from '../../utils/whatsapp';
 import { StaggerContainer, StaggerItem } from '../ui/MotionPrimitives';
 
 const Footer = () => (
-  <footer className="border-t border-white/10 bg-[#090909] text-zinc-400 pb-24 lg:pb-0">
-    <StaggerContainer className="max-w-6xl mx-auto px-4 sm:px-6 py-14 grid gap-10 md:grid-cols-4">
+  <footer className="relative overflow-hidden border-t border-white/10 bg-[#05060A] text-zinc-400 pb-24 lg:pb-0">
+    <div className="pointer-events-none absolute -left-16 top-0 h-48 w-48 rounded-full bg-[#1EB6FF]/10 blur-[90px]" />
+    <div className="pointer-events-none absolute -right-10 bottom-0 h-48 w-48 rounded-full bg-[#7C5CFF]/10 blur-[90px]" />
+    <StaggerContainer className="relative max-w-6xl mx-auto px-4 sm:px-6 py-14 grid gap-10 md:grid-cols-4">
       <StaggerItem>
         <Link to="/" className="inline-flex items-center gap-3">
           <img src="/logooficial.png" alt="AUSAUTH" className="h-10 w-auto" />
@@ -50,16 +52,16 @@ const Footer = () => (
           <li><Link className="hover:text-white" to="/demos/gym">Gimnasio</Link></li>
         </ul>
         <div className="mt-5 flex flex-col gap-2 text-sm">
-          <a className="text-white hover:text-[#F97316]" href={config.instagramUrl} target="_blank" rel="noopener noreferrer">
+          <a className="text-white hover:text-[#1EB6FF]" href={config.instagramUrl} target="_blank" rel="noopener noreferrer">
             Instagram
           </a>
-          <a className="text-white hover:text-[#F97316]" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+          <a className="text-white hover:text-[#1EB6FF]" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
             WhatsApp
           </a>
         </div>
-        </StaggerItem>
-      </StaggerContainer>
-    <div className="border-t border-white/10">
+      </StaggerItem>
+    </StaggerContainer>
+    <div className="relative border-t border-white/10">
       <p className="max-w-6xl mx-auto px-4 sm:px-6 py-5 text-xs text-zinc-500">
         © {new Date().getFullYear()} AUSAUTH. Todos los derechos reservados.
       </p>

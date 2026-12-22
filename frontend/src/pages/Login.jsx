@@ -23,7 +23,7 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-[70vh] flex items-center justify-center px-4 py-16 bg-[#090909]">
+    <div className="min-h-[70vh] flex items-center justify-center px-4 py-16 bg-[#05060A]">
       <Seo title="Ingresar | AUSAUTH" description="Acceso de clientes y administradores de AUSAUTH." path="/login" />
       <div className="w-full max-w-md rounded-3xl border border-white/10 bg-[#111111] p-8">
         <img src="/logooficial.png" alt="AUSAUTH" className="h-12 w-auto mb-6" />
@@ -39,7 +39,7 @@ const Login = () => {
               autoComplete="email"
               value={form.email}
               onChange={handleChange}
-              className="mt-2 w-full rounded-xl border border-white/10 bg-[#090909] px-4 py-3 text-white outline-none focus:border-[#F97316]"
+              className="mt-2 w-full rounded-xl border border-white/10 bg-[#05060A] px-4 py-3 text-white outline-none focus:border-[#1EB6FF]"
             />
           </label>
           <label className="block text-sm text-zinc-300">
@@ -51,15 +51,15 @@ const Login = () => {
               autoComplete="current-password"
               value={form.password}
               onChange={handleChange}
-              className="mt-2 w-full rounded-xl border border-white/10 bg-[#090909] px-4 py-3 text-white outline-none focus:border-[#F97316]"
+              className="mt-2 w-full rounded-xl border border-white/10 bg-[#05060A] px-4 py-3 text-white outline-none focus:border-[#1EB6FF]"
             />
           </label>
-          <button type="submit" disabled={isLoading} className="w-full rounded-full bg-[#F97316] py-3 text-sm font-semibold text-black disabled:opacity-60">
+          <button type="submit" disabled={isLoading} className="w-full rounded-full bg-[#1EB6FF] py-3 text-sm font-semibold text-black disabled:opacity-60">
             {isLoading ? 'Ingresando…' : 'Ingresar'}
           </button>
         </form>
         <p className="mt-6 text-sm text-zinc-400">
-          ¿No tenés cuenta? <Link to="/registro" className="text-[#F97316]">Crear cuenta</Link>
+          ¿No tenés cuenta? <Link to="/registro" className="text-[#1EB6FF]">Crear cuenta</Link>
         </p>
       </div>
     </div>

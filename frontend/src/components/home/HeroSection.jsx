@@ -7,10 +7,10 @@ const MotionLink = motion(Link);
 
 const HeroSection = () => {
   return (
-    <section className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center overflow-hidden bg-[#090909] px-4 pt-16 text-white sm:px-6">
+    <section className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center overflow-hidden bg-[#05060A] px-4 pt-16 text-white sm:px-6">
       {/* Background Elements */}
       <div className="absolute inset-0 z-0">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-[#F97316]/[0.07] blur-[128px]"></div>
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-[#1EB6FF]/[0.07] blur-[128px]"></div>
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full bg-white/[0.03] blur-[128px]"></div>
       </div>
 
@@ -20,16 +20,16 @@ const HeroSection = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         >
-          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-[#F97316] text-sm font-medium mb-6">
+          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-[#1EB6FF] text-sm font-medium mb-6">
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F97316] opacity-50"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#F97316]"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#1EB6FF] opacity-50"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#1EB6FF]"></span>
             </span>
             Innovación en cada línea de código
           </span>
           
           <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight mb-6 sm:mb-8 leading-tight">
-            Desarrollamos <span className="text-[#F97316] italic">software</span>, aplicaciones y experiencias digitales.
+            Desarrollamos <span className="text-[#1EB6FF] italic">software</span>, aplicaciones y experiencias digitales.
           </h1>
           
           <p className="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-zinc-400 mb-8 sm:mb-10 leading-relaxed">
@@ -39,9 +39,9 @@ const HeroSection = () => {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <MotionLink
               to="/proyectos"
-              whileHover={{ y: -2, boxShadow: '0 10px 28px rgba(249, 115, 22, 0.2)' }}
+              whileHover={{ y: -2, boxShadow: '0 10px 28px rgba(30, 182, 255, 0.2)' }}
               whileTap={{ scale: 0.97 }}
-              className="min-h-12 px-7 py-3 bg-[#F97316] text-black font-semibold rounded-full hover:bg-[#fb923c] transition-all flex items-center justify-center gap-2 group"
+              className="min-h-12 px-7 py-3 bg-[#1EB6FF] text-black font-semibold rounded-full hover:bg-[#4DC6FF] transition-all flex items-center justify-center gap-2 group"
             >
               Ver Proyectos
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -65,7 +65,7 @@ const HeroSection = () => {
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
             className="absolute top-20 left-10 opacity-20 hidden lg:block"
           >
-            <Code className="w-16 h-16 text-[#F97316]" />
+            <Code className="w-16 h-16 text-[#1EB6FF]" />
           </motion.div>
           <motion.div 
             animate={{ y: [0, 20, 0] }}
@@ -79,7 +79,7 @@ const HeroSection = () => {
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
             className="absolute top-1/2 right-20 opacity-10 hidden lg:block"
           >
-            <Laptop className="w-32 h-32 text-[#F97316]" />
+            <Laptop className="w-32 h-32 text-[#1EB6FF]" />
           </motion.div>
         </div>
       </div>

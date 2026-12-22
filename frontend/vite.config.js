@@ -50,7 +50,12 @@ function injectAnalyticsPlugin(env) {
 }
 
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), '');
+  let env = {};
+  try {
+    env = loadEnv(mode, process.cwd(), '');
+  } catch {
+    env = {};
+  }
   const API_URL = env.VITE_API_URL || 'http://localhost:5001/api';
 
   return {
@@ -72,14 +77,6 @@ export default defineConfig(({ mode }) => {
     build: {
       outDir: 'dist',
       sourcemap: false,
-      rollupOptions: {
-        output: {
-          manualChunks: {
-            vendor: ['react', 'react-dom', 'react-router-dom'],
-            redux: ['@reduxjs/toolkit', 'react-redux'],
-          },
-        },
-      },
     },
   };
 });

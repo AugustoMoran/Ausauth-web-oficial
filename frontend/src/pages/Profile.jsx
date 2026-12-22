@@ -54,7 +54,7 @@ const Profile = () => {
   };
 
   return (
-    <div className="bg-black min-h-screen pt-32 pb-24 text-white">
+    <div className="bg-[#05060A] min-h-screen pt-32 pb-24 text-white">
       <div className="max-w-xl mx-auto px-6">
         <h1 className="text-5xl sm:text-7xl font-black italic tracking-tighter uppercase leading-none mb-12">
           MI <span className="text-primary-400">PERFIL</span>
@@ -62,8 +62,8 @@ const Profile = () => {
 
         <div className="bg-white/5 border border-white/10 rounded-[2.5rem] p-8 backdrop-blur-xl">
           <div className="flex items-center gap-6 mb-10 pb-10 border-b border-white/10">
-            <div className="w-20 h-20 bg-primary-400 rounded-3xl flex items-center justify-center shadow-[0_0_30px_rgba(139,92,246,0.2)]">
-              <span className="text-black font-black text-3xl italic">
+            <div className="w-20 h-20 bg-primary-400 rounded-3xl flex items-center justify-center shadow-[0_0_30px_rgba(30,182,255,0.22)]">
+              <span className="text-[#041018] font-black text-3xl italic">
                 {user.nombre?.[0]?.toUpperCase()}
               </span>
             </div>
@@ -93,7 +93,7 @@ const Profile = () => {
           </div>
 
           <div className="pt-6 border-t border-white/10">
-            <h3 className="text-sm font-semibold text-[#F97316] mb-6">Ubicación</h3>
+            <h3 className="text-sm font-semibold text-[#1EB6FF] mb-6">Ubicación</h3>
             <div className="space-y-6">
               <div>
                 <label className="block text-[10px] font-black uppercase tracking-widest text-gray-500 mb-2 ml-4">Calle y número</label>
@@ -133,7 +133,7 @@ const Profile = () => {
           <button 
             type="submit" 
             disabled={isSaving}
-            className="w-full bg-primary-400 hover:bg-white text-black font-black py-5 rounded-2xl shadow-[0_10px_30px_rgba(139,92,246,0.3)] transition-all hover:scale-[1.02] active:scale-95 disabled:opacity-50 mt-4 uppercase italic tracking-tighter text-lg"
+            className="w-full bg-primary-400 hover:bg-white text-[#041018] font-black py-5 rounded-2xl shadow-[0_10px_30px_rgba(30,182,255,0.28)] transition-all hover:scale-[1.02] active:scale-95 disabled:opacity-50 mt-4 uppercase italic tracking-tighter text-lg"
           >
             {isSaving ? 'Sincronizando...' : 'Guardar Cambios'}
           </button>

@@ -6,7 +6,7 @@ import authReducer from '../features/auth/authSlice';
 import uiReducer from '../features/ui/uiSlice';
 import cartReducer from '../features/cart/cartSlice';
 
-const store = configureStore({
+export const store = configureStore({
   reducer: {
     [baseApi.reducerPath]: baseApi.reducer,
     [quoteApi.reducerPath]: quoteApi.reducer,
@@ -16,10 +16,5 @@ const store = configureStore({
     cart: cartReducer,
   },
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware()
-      .concat(baseApi.middleware)
-      .concat(quoteApi.middleware)
-      .concat(quotesApi.middleware),
+    getDefaultMiddleware().concat(baseApi.middleware, quoteApi.middleware, quotesApi.middleware),
 });
-
-export default store;

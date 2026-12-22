@@ -7,26 +7,15 @@ export const faqApi = baseApi.injectEndpoints({
       providesTags: ['FAQ'],
     }),
     createFAQ: builder.mutation({
-      query: (body) => ({
-        url: '/faqs',
-        method: 'POST',
-        body,
-      }),
+      query: (body) => ({ url: '/faqs', method: 'POST', body }),
       invalidatesTags: ['FAQ'],
     }),
     updateFAQ: builder.mutation({
-      query: ({ id, ...body }) => ({
-        url: `/faqs/${id}`,
-        method: 'PUT',
-        body,
-      }),
+      query: ({ id, ...body }) => ({ url: `/faqs/${id}`, method: 'PUT', body }),
       invalidatesTags: ['FAQ'],
     }),
     deleteFAQ: builder.mutation({
-      query: (id) => ({
-        url: `/faqs/${id}`,
-        method: 'DELETE',
-      }),
+      query: (id) => ({ url: `/faqs/${id}`, method: 'DELETE' }),
       invalidatesTags: ['FAQ'],
     }),
   }),

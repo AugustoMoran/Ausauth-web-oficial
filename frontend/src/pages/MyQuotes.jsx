@@ -44,7 +44,7 @@ const MyQuotes = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#050505] py-20">
+    <div className="min-h-screen bg-[#05060A] py-20">
       <div className="max-w-4xl mx-auto px-4">
         <motion.header 
           initial={{ opacity: 0, y: -20 }}
@@ -75,7 +75,7 @@ const MyQuotes = () => {
             </div>
             <p className="text-white text-xl font-black uppercase italic tracking-tighter">No hay cotizaciones activas</p>
             <p className="text-gray-500 mt-2 font-medium">Los presupuestos que te enviemos van a aparecer acá.</p>
-            <a href="/contact" className="inline-flex mt-6 text-sm font-semibold text-[#F97316]">Hacer una consulta</a>
+            <a href="/contact" className="inline-flex mt-6 text-sm font-semibold text-[#1EB6FF]">Hacer una consulta</a>
           </motion.div>
         ) : (
           <div className="grid gap-10">

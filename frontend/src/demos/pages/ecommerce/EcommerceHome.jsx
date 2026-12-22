@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import DemoNavbar from '../../shared/DemoNavbar';
 import DemoHero from '../../shared/DemoHero';
@@ -58,6 +58,7 @@ const ProductCard = ({ product }) => {
 
 const EcommerceHome = () => {
   const { count } = useDemoCart();
+  const navigate = useNavigate();
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('all');
   const [sort, setSort] = useState('featured');
@@ -69,7 +70,7 @@ const EcommerceHome = () => {
     { label: 'Admin', href: '/demos/ecommerce/admin' },
   ];
 
-  const navActions = [{ label: `🛒 (${count})`, onClick: () => window.location.href = '/demos/ecommerce/carrito' }];
+  const navActions = [{ label: `🛒 (${count})`, onClick: () => navigate('/demos/ecommerce/carrito') }];
 
   const filtered = products
     .filter((product) => category === 'all' || product.category === category)

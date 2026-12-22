@@ -4,11 +4,15 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
   }
   body {
     @apply font-sans text-gray-100 antialiased;
-    background-color: #090909;
+    background-color: #05060A;
   }
   * {
     @apply box-border;
@@ -16,11 +20,9 @@
 }
 
 @layer components {
-  /* Primary CTA — Global Theme */
   .btn-primary {
-    @apply bg-primary-400 hover:bg-primary-500 text-black font-black uppercase tracking-tighter px-6 py-2.5 rounded-xl transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_0_20px_rgba(249,115,22,0.2)];
+    @apply bg-primary-400 hover:bg-primary-300 text-[#041018] font-black uppercase tracking-tighter px-6 py-2.5 rounded-xl transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_0_20px_rgba(30,182,255,0.22)];
   }
-  /* Secondary — Glassmorphism style */
   .btn-secondary {
     @apply bg-white/5 hover:bg-white/10 text-white font-bold px-6 py-2.5 rounded-xl border border-white/10 backdrop-blur-md transition-all duration-200 active:scale-95 shadow-sm;
   }
@@ -41,40 +43,49 @@
   }
 }
 
-/* Glassmorphism Generic */
 .glass {
   @apply bg-white/5 backdrop-blur-xl border border-white/10;
 }
 
-/* Swiper — Theme colors */
 .swiper-pagination-bullet-active {
-  background: #F97316 !important;
+  background: #1EB6FF !important;
 }
 .swiper-button-next,
 .swiper-button-prev {
-  color: #F97316 !important;
-  filter: drop-shadow(0 0 10px rgba(249,115,22,0.3));
+  color: #1EB6FF !important;
+  filter: drop-shadow(0 0 10px rgba(30,182,255,0.3));
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 4px;
 }
 ::-webkit-scrollbar-track {
-  background: #090909;
+  background: #05060A;
 }
 ::-webkit-scrollbar-thumb {
   background: #222;
   border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #F97316;
+  background: #1EB6FF;
 }
 
-/* Line clamp utilities */
 .line-clamp-2 {
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

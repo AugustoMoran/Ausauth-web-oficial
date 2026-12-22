@@ -7,11 +7,11 @@ export const downloadApi = baseApi.injectEndpoints({
       providesTags: ['Download'],
     }),
     createDownload: builder.mutation({
-      query: (data) => ({ url: '/downloads', method: 'POST', body: data }),
+      query: (body) => ({ url: '/downloads', method: 'POST', body }),
       invalidatesTags: ['Download'],
     }),
     updateDownload: builder.mutation({
-      query: ({ id, ...data }) => ({ url: `/downloads/${id}`, method: 'PUT', body: data }),
+      query: ({ id, ...body }) => ({ url: `/downloads/${id}`, method: 'PUT', body }),
       invalidatesTags: ['Download'],
     }),
     deleteDownload: builder.mutation({

@@ -1,4 +1,3 @@
-import React from 'react';
 import { useGetTestimonialsQuery } from '../../services/testimonialsApi';
 import { Star, MessageSquare } from 'lucide-react';
 import { FadeIn, StaggerContainer, StaggerItem } from '../ui/MotionPrimitives';
@@ -9,53 +8,48 @@ const TestimonialsSection = () => {
   if (isLoading || testimonials.length === 0) return null;
 
   return (
-    <section className="py-24 bg-black relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#F97316]/5 blur-[150px] -z-10 rounded-full"></div>
-      
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <FadeIn className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F97316]/10 text-[#F97316] text-sm font-bold mb-6">
-            <MessageSquare size={16} /> CASOS DE ÉXITO
+    <section className="relative overflow-hidden border-t border-white/10 bg-[#05060A] py-24">
+      <div className="absolute top-0 right-0 h-[420px] w-[420px] rounded-full bg-[#7C5CFF]/10 blur-[150px]" />
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="mb-16 text-center">
+          <FadeIn className="mb-6 inline-flex items-center gap-2 rounded-full bg-[#1EB6FF]/10 px-4 py-2 text-sm font-medium text-[#1EB6FF]">
+            <MessageSquare size={16} /> Casos de éxito
           </FadeIn>
           <FadeIn delay={0.08}>
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4 italic">
-              Confían en nuestra <span className="text-[#F97316] underline decoration-2 underline-offset-8">visión</span>
+            <h2 className="font-display text-4xl font-semibold text-white md:text-5xl">
+              Confían en nuestra visión
             </h2>
-            <p className="text-gray-500 max-w-2xl mx-auto text-lg">
+            <p className="mx-auto mt-4 max-w-2xl text-lg text-zinc-400">
               La mejor forma de conocer nuestro trabajo es escuchando a quienes ya lo han experimentado.
             </p>
           </FadeIn>
         </div>
 
-        <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <StaggerContainer className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {testimonials.map((t) => (
             <StaggerItem
               key={t._id}
-              className="p-8 rounded-[2rem] bg-[#111111] border border-white/10 relative group hover:border-[#F97316]/30 transition-all"
+              className="group relative rounded-[1.6rem] border border-white/10 bg-[#101218] p-8 transition-all hover:border-[#1EB6FF]/30"
             >
-              <div className="flex gap-1 mb-6 text-[#F97316]">
-                {[...Array(t.estrellas)].map((_, j) => (
+              <div className="mb-6 flex gap-1 text-[#1EB6FF]">
+                {[...Array(t.estrellas || 0)].map((_, j) => (
                   <Star key={j} size={16} fill="currentColor" />
                 ))}
               </div>
-              
-              <p className="text-lg text-gray-300 mb-8 italic leading-relaxed">
-                "{t.comentario}"
-              </p>
-
-              <div className="flex items-center gap-4 pt-6 border-t border-white/5">
-                <div className="w-12 h-12 rounded-full overflow-hidden bg-zinc-800 grayscale group-hover:grayscale-0 transition-all duration-500">
+              <p className="mb-8 text-lg leading-relaxed text-zinc-300">"{t.comentario}"</p>
+              <div className="flex items-center gap-4 border-t border-white/5 pt-6">
+                <div className="h-12 w-12 overflow-hidden rounded-full bg-zinc-800">
                   {t.imagen?.url ? (
-                    <img src={t.imagen.url} alt={t.nombre} className="w-full h-full object-cover" />
+                    <img src={t.imagen.url} alt={t.nombre} className="h-full w-full object-cover" />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-gray-600 font-bold bg-zinc-800">
-                      {t.nombre[0]}
+                    <div className="flex h-full w-full items-center justify-center bg-zinc-800 font-bold text-zinc-500">
+                      {t.nombre?.[0]}
                     </div>
                   )}
                 </div>
                 <div>
-                  <h4 className="font-bold text-white">{t.nombre}</h4>
-                  <p className="text-xs text-gray-600 font-bold uppercase tracking-widest">
+                  <h4 className="font-semibold text-white">{t.nombre}</h4>
+                  <p className="text-xs uppercase tracking-widest text-zinc-500">
                     {t.puesto} {t.empresa && `/ ${t.empresa}`}
                   </p>
                 </div>

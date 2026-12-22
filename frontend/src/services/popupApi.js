@@ -7,7 +7,7 @@ export const popupApi = baseApi.injectEndpoints({
       providesTags: ['Popup'],
     }),
     updatePopupConfig: builder.mutation({
-      query: (data) => ({ url: '/popup', method: 'PUT', body: data }),
+      query: (body) => ({ url: '/popup', method: 'PUT', body }),
       invalidatesTags: ['Popup'],
     }),
   }),

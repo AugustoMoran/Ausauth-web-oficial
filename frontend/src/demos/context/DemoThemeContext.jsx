@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import { DEMO_THEMES } from '../config/demoConfig';
 
 const DemoThemeContext = createContext(null);
@@ -9,16 +9,16 @@ export const DemoThemeProvider = ({ demoId, children }) => {
 
   useEffect(() => {
     const root = document.documentElement;
-    const c = theme.colors;
-    root.style.setProperty('--demo-primary', c.primary);
-    root.style.setProperty('--demo-primary-dark', c.primaryDark);
-    root.style.setProperty('--demo-secondary', c.secondary);
-    root.style.setProperty('--demo-accent', c.accent);
-    root.style.setProperty('--demo-bg', isDark ? c.bg : '#FFFFFF');
-    root.style.setProperty('--demo-bg-card', isDark ? c.bgCard : '#F9FAFB');
-    root.style.setProperty('--demo-text', isDark ? c.text : '#111827');
-    root.style.setProperty('--demo-text-muted', isDark ? c.textMuted : '#6B7280');
-    root.style.setProperty('--demo-border', isDark ? c.border : 'rgba(0,0,0,0.08)');
+    const colors = theme.colors;
+    root.style.setProperty('--demo-primary', colors.primary);
+    root.style.setProperty('--demo-primary-dark', colors.primaryDark);
+    root.style.setProperty('--demo-secondary', colors.secondary);
+    root.style.setProperty('--demo-accent', colors.accent);
+    root.style.setProperty('--demo-bg', isDark ? colors.bg : '#FFFFFF');
+    root.style.setProperty('--demo-bg-card', isDark ? colors.bgCard : '#F9FAFB');
+    root.style.setProperty('--demo-text', isDark ? colors.text : '#111827');
+    root.style.setProperty('--demo-text-muted', isDark ? colors.textMuted : '#6B7280');
+    root.style.setProperty('--demo-border', isDark ? colors.border : 'rgba(0,0,0,0.08)');
   }, [theme, isDark]);
 
   return (

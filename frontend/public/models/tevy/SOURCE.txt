@@ -1,0 +1,7 @@
+CC0 1.0 device models from https://tevy.dev
+
+- laptop.glb: https://tevy.dev/models/laptop/v1/lod1.glb
+- smartphone.glb: https://tevy.dev/models/smartphone/v1/lod1.glb
+- monitor.glb: https://tevy.dev/models/desktop-monitor/v1/lod1.glb
+
+License: https://creativecommons.org/publicdomain/zero/1.0/

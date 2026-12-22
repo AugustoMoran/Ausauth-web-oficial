@@ -23,14 +23,14 @@ const Projects = () => {
   };
 
   return (
-    <div className="bg-[#090909] text-white min-h-screen">
+    <div className="bg-[#05060A] text-white min-h-screen">
       <Seo
         title="Proyectos | AUSAUTH"
         description="Proyectos publicados por AUSAUTH. Si todavía no hay casos cargados, las demos muestran el tipo de solución que desarrollamos."
         path="/proyectos"
       />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-        <p className="text-sm text-[#F97316] mb-3">Portfolio</p>
+        <p className="text-sm text-[#1EB6FF] mb-3">Portfolio</p>
         <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight max-w-3xl">
           Proyectos y demostraciones
         </h1>
@@ -39,7 +39,7 @@ const Projects = () => {
         </p>
 
         <div className="mt-8">
-          <Link to="/demos" className="text-sm text-[#F97316] hover:text-white">Ver demos interactivas</Link>
+          <Link to="/demos" className="text-sm text-[#1EB6FF] hover:text-white">Ver demos interactivas</Link>
         </div>
 
         <form
@@ -54,7 +54,7 @@ const Projects = () => {
             value={searchQuery}
             onChange={(event) => setSearchQuery(event.target.value)}
             placeholder="Buscar un proyecto"
-            className="flex-1 rounded-xl border border-white/10 bg-[#111111] px-4 py-3 text-sm outline-none focus:border-[#F97316]"
+            className="flex-1 rounded-xl border border-white/10 bg-[#111111] px-4 py-3 text-sm outline-none focus:border-[#1EB6FF]"
           />
           <button type="submit" className="rounded-xl bg-white text-black px-5 py-3 text-sm font-semibold">
             Buscar
@@ -62,7 +62,7 @@ const Projects = () => {
         </form>
 
         <div className="mt-4 flex flex-wrap gap-2">
-          <button type="button" onClick={() => updateFilter('categoria', '')} className={`rounded-full px-4 py-2 text-sm ${!categoria ? 'bg-[#F97316] text-black' : 'bg-[#111111] text-zinc-300'}`}>
+          <button type="button" onClick={() => updateFilter('categoria', '')} className={`rounded-full px-4 py-2 text-sm ${!categoria ? 'bg-[#1EB6FF] text-black' : 'bg-[#111111] text-zinc-300'}`}>
             Todos
           </button>
           {categories.map((cat) => (
@@ -70,7 +70,7 @@ const Projects = () => {
               key={cat._id}
               type="button"
               onClick={() => updateFilter('categoria', cat._id)}
-              className={`rounded-full px-4 py-2 text-sm ${categoria === cat._id ? 'bg-[#F97316] text-black' : 'bg-[#111111] text-zinc-300'}`}
+              className={`rounded-full px-4 py-2 text-sm ${categoria === cat._id ? 'bg-[#1EB6FF] text-black' : 'bg-[#111111] text-zinc-300'}`}
             >
               {cat.nombre}
             </button>
@@ -92,7 +92,7 @@ const Projects = () => {
               <p className="mt-3 text-zinc-400 max-w-xl">
                 Las demos muestran tiendas, sitios gastronómicos, inmobiliarias, estética y gimnasios con datos de ejemplo.
               </p>
-              <Link to="/demos" className="inline-flex mt-6 rounded-full bg-[#F97316] px-5 py-3 text-sm font-semibold text-black">
+              <Link to="/demos" className="inline-flex mt-6 rounded-full bg-[#1EB6FF] px-5 py-3 text-sm font-semibold text-black">
                 Explorar demos
               </Link>
             </div>
@@ -105,7 +105,7 @@ const Projects = () => {
             href={whatsappLink('Hola, llegué a través de la web de AUSAUTH, vi la sección de proyectos y quisiera consultar por un desarrollo digital.')}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex mt-5 rounded-full bg-[#F97316] px-5 py-3 text-sm font-semibold text-black"
+            className="inline-flex mt-5 rounded-full bg-[#1EB6FF] px-5 py-3 text-sm font-semibold text-black"
           >
             Solicitar presupuesto
           </a>

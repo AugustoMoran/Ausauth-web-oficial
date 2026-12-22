@@ -23,14 +23,14 @@ const ProjectDetail = () => {
   }, [id]);
 
   if (isLoading) {
-    return <div className="min-h-[50vh] bg-[#090909] text-zinc-400 flex items-center justify-center">Cargando proyecto…</div>;
+    return <div className="min-h-[50vh] bg-[#05060A] text-zinc-400 flex items-center justify-center">Cargando proyecto…</div>;
   }
 
   if (error || !project) {
     return (
-      <div className="min-h-[50vh] bg-[#090909] text-white flex flex-col items-center justify-center px-6 text-center">
+      <div className="min-h-[50vh] bg-[#05060A] text-white flex flex-col items-center justify-center px-6 text-center">
         <h1 className="text-3xl font-semibold">No encontramos este proyecto</h1>
-        <Link to="/proyectos" className="mt-6 text-[#F97316]">Volver a proyectos</Link>
+        <Link to="/proyectos" className="mt-6 text-[#1EB6FF]">Volver a proyectos</Link>
       </div>
     );
   }
@@ -38,7 +38,7 @@ const ProjectDetail = () => {
   const message = `Hola, llegué a través de la web de AUSAUTH. Vi el proyecto ${project.nombre} y quisiera consultar por un desarrollo similar.`;
 
   return (
-    <div className="bg-[#090909] text-white">
+    <div className="bg-[#05060A] text-white">
       <Seo
         title={`${project.nombre} | AUSAUTH`}
         description={project.descripcion || `Proyecto ${project.nombre} publicado por AUSAUTH.`}
@@ -46,12 +46,12 @@ const ProjectDetail = () => {
       />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
         <Link to="/proyectos" className="text-sm text-zinc-400 hover:text-white">Volver a proyectos</Link>
-        <p className="mt-8 text-sm text-[#F97316]">{project.categoria?.nombre || 'Proyecto'}</p>
+        <p className="mt-8 text-sm text-[#1EB6FF]">{project.categoria?.nombre || 'Proyecto'}</p>
         <h1 className="mt-2 text-4xl sm:text-5xl font-semibold tracking-tight">{project.nombre}</h1>
         {project.descripcion && <p className="mt-5 max-w-2xl text-lg text-zinc-400 leading-relaxed">{project.descripcion}</p>}
 
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#F97316] px-5 py-3 text-sm font-semibold text-black">
+          <a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#1EB6FF] px-5 py-3 text-sm font-semibold text-black">
             Consultar por WhatsApp
           </a>
           {project.urlProyecto && (

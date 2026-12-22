@@ -1,13 +1,18 @@
-import { useSendQuoteMutation, useUpdateQuoteStatusMutation, useDeleteQuoteMutation } from '../../services/quotesApi';
-import { getMemoryToken } from '../../services/baseApi';
 import toast from 'react-hot-toast';
+import {
+  useDeleteQuoteMutation,
+  useSendQuoteMutation,
+  useUpdateQuoteStatusMutation,
+} from '../../services/quotesApi';
+
+const getToken = () => sessionStorage.getItem('quoteToken') || sessionStorage.getItem('_auth_token');
 
 const QuoteCard = ({ quote, isAdmin = false, onDeleteSuccess }) => {
-  const [sendQuote, { isLoading: isSending }] = useSendQuoteMutation();
-  const [updateStatus] = useUpdateQuoteStatusMutation();
-  const [deleteQuote, { isLoading: isDeleting }] = useDeleteQuoteMutation();
+  const [sendQuote, { isLoading: sending }] = useSendQuoteMutation();
+  const [updateQuoteStatus] = useUpdateQuoteStatusMutation();
+  const [deleteQuote, { isLoading: deleting }] = useDeleteQuoteMutation();
 
-  const handleSendQuote = async () => {
+  const handleSend = async () => {
     try {
       await sendQuote(quote._id).unwrap();
       toast.success('Presupuesto enviado por email');
@@ -16,54 +21,32 @@ const QuoteCard = ({ quote, isAdmin = false, onDeleteSuccess }) => {
     }
   };
 
-  const handleDownloadPDF = async () => {
+  const handlePdf = async () => {
     try {
-      const token = getMemoryToken();
-      const headers = {
-        'Content-Type': 'application/json',
-      };
-      if (token) {
-        headers['Authorization'] = `Bearer ${token}`;
-      }
-
-      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
-      const pdfUrl = `${apiUrl}/quotes/${quote._id}/pdf`;
-
-      const response = await fetch(pdfUrl, {
+      const token = getToken();
+      const headers = { 'Content-Type': 'application/json' };
+      if (token) headers.Authorization = `Bearer ${token}`;
+      const apiUrl = import.meta.env.VITE_API_URL || 'https://ausauth-web-oficial.onrender.com/api';
+      const response = await fetch(`${apiUrl}/quotes/${quote._id}/pdf`, {
         method: 'GET',
         headers,
         credentials: 'include',
       });
-
-      if (!response.ok) {
-        throw new Error('Error al descargar PDF');
-      }
-
-      // Backend now returns JSON with base64 PDF
-      const data = await response.json();
-      
-      if (!data.success || !data.pdf) {
-        throw new Error('Respuesta inválida del servidor');
-      }
-
-      // Decode base64 and create blob
-      const binaryString = atob(data.pdf);
-      const bytes = new Uint8Array(binaryString.length);
-      for (let i = 0; i < binaryString.length; i++) {
-        bytes[i] = binaryString.charCodeAt(i);
-      }
+      if (!response.ok) throw new Error('Error al descargar PDF');
+      const payload = await response.json();
+      if (!payload.success || !payload.pdf) throw new Error('Respuesta inválida del servidor');
+      const binary = atob(payload.pdf);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
       const blob = new Blob([bytes], { type: 'application/pdf' });
-      
-      // Download
       const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = data.filename || `presupuesto-${quote.numero}.pdf`;
-      document.body.appendChild(a);
-      a.click();
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = payload.filename || `presupuesto-${quote.numero}.pdf`;
+      document.body.appendChild(link);
+      link.click();
       window.URL.revokeObjectURL(url);
-      document.body.removeChild(a);
-      
+      document.body.removeChild(link);
       toast.success('PDF descargado correctamente');
     } catch (error) {
       toast.error('Error al descargar PDF');
@@ -73,30 +56,28 @@ const QuoteCard = ({ quote, isAdmin = false, onDeleteSuccess }) => {
 
   const handleAccept = async () => {
     try {
-      await updateStatus({ id: quote._id, estado: 'aceptado' }).unwrap();
+      await updateQuoteStatus({ id: quote._id, estado: 'aceptado' }).unwrap();
       toast.success('Presupuesto aceptado');
-    } catch (error) {
+    } catch {
       toast.error('Error al aceptar');
     }
   };
 
   const handleReject = async () => {
     try {
-      await updateStatus({ id: quote._id, estado: 'rechazado' }).unwrap();
+      await updateQuoteStatus({ id: quote._id, estado: 'rechazado' }).unwrap();
       toast.success('Presupuesto rechazado');
-    } catch (error) {
+    } catch {
       toast.error('Error al rechazar');
     }
   };
 
   const handleDelete = async () => {
-    if (!window.confirm('¿Eliminar este presupuesto? Esta acción no se puede deshacer.')) {
-      return;
-    }
+    if (!window.confirm('¿Eliminar este presupuesto? Esta acción no se puede deshacer.')) return;
     try {
       await deleteQuote(quote._id).unwrap();
       toast.success('Presupuesto eliminado');
-      if (onDeleteSuccess) onDeleteSuccess();
+      onDeleteSuccess?.();
     } catch (error) {
       toast.error(error?.data?.message || 'Error al eliminar');
     }
@@ -108,24 +89,27 @@ const QuoteCard = ({ quote, isAdmin = false, onDeleteSuccess }) => {
         <>
           {['borrador', 'enviado'].includes(quote.estado) && (
             <button
+              type="button"
               onClick={handleDelete}
-              disabled={isDeleting}
+              disabled={deleting}
               className="bg-red-600 hover:bg-red-700 disabled:bg-gray-400 text-white px-3 py-1 rounded text-sm transition"
             >
-              {isDeleting ? 'Eliminando...' : '🗑️ Eliminar'}
+              {deleting ? 'Eliminando...' : '🗑️ Eliminar'}
             </button>
           )}
           {quote.estado === 'borrador' && (
             <button
-              onClick={handleSendQuote}
-              disabled={isSending}
+              type="button"
+              onClick={handleSend}
+              disabled={sending}
               className="bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white px-3 py-1 rounded text-sm transition"
             >
-              {isSending ? 'Enviando...' : '📧 Enviar'}
+              {sending ? 'Enviando...' : '📧 Enviar'}
             </button>
           )}
           <button
-            onClick={handleDownloadPDF}
+            type="button"
+            onClick={handlePdf}
             className="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded text-sm inline-block transition"
           >
             📄 PDF
@@ -134,21 +118,23 @@ const QuoteCard = ({ quote, isAdmin = false, onDeleteSuccess }) => {
       ) : (
         <>
           <button
-            onClick={handleDownloadPDF}
+            type="button"
+            onClick={handlePdf}
             className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm transition"
           >
             📄 Descargar PDF
           </button>
-
           {quote.estado === 'enviado' && (
             <>
               <button
+                type="button"
                 onClick={handleAccept}
                 className="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm transition"
               >
                 ✅ Aceptar
               </button>
               <button
+                type="button"
                 onClick={handleReject}
                 className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm transition"
               >

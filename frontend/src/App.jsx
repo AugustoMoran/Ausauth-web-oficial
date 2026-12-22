@@ -125,7 +125,7 @@ class AppErrorBoundary extends Component {
     if (!this.state.failed) return this.props.children;
 
     return (
-      <div style={{ minHeight: '100vh', background: '#090909', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24, fontFamily: 'Inter, sans-serif' }}>
+      <div style={{ minHeight: '100vh', background: '#05060A', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24, fontFamily: 'Inter, sans-serif' }}>
         <div style={{ maxWidth: 420 }}>
           <h1 style={{ fontSize: 22, fontWeight: 600 }}>No se pudo mostrar la página</h1>
           <p style={{ color: '#a1a1aa', lineHeight: 1.5 }}>
@@ -134,7 +134,7 @@ class AppErrorBoundary extends Component {
           <button
             type="button"
             onClick={this.recover}
-            style={{ marginTop: 16, background: '#F97316', color: '#000', border: 0, borderRadius: 999, padding: '12px 18px', fontWeight: 600, cursor: 'pointer' }}
+            style={{ marginTop: 16, background: '#1EB6FF', color: '#000', border: 0, borderRadius: 999, padding: '12px 18px', fontWeight: 600, cursor: 'pointer' }}
           >
             Borrar datos y recargar
           </button>
@@ -150,7 +150,7 @@ const App = () => {
 
   return (
     <AppErrorBoundary>
-    <div className="bg-[#090909]">
+    <div className="bg-[#05060A]">
       {showSplash && <SplashScreen onComplete={hideSplash} />}
       <Suspense fallback={<Loading />}>
         <AuthInitializer />

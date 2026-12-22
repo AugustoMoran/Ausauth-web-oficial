@@ -1,23 +1,19 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { trackPageView, trackDemoView } from '../../utils/analytics';
+import { trackDemoView, trackPageView } from '../../utils/analytics';
+import { DEMO_THEMES } from '../../demos/config/demoConfig';
 
-/**
- * SPA route tracking — scripts are injected in index.html at build time
- * when VITE_GA_ID / VITE_META_PIXEL_ID are set in Vercel.
- */
 const Analytics = () => {
-  const location = useLocation();
+  const { pathname } = useLocation();
 
   useEffect(() => {
-    const path = `${location.pathname}${location.search}`;
-    trackPageView(path);
-
-    if (location.pathname.startsWith('/demos/')) {
-      const demoId = location.pathname.split('/')[2];
-      if (demoId) trackDemoView(demoId, demoId);
+    trackPageView(pathname, document.title);
+    const match = pathname.match(/^\/demos\/([^/]+)/);
+    const demoId = match?.[1];
+    if (demoId && DEMO_THEMES[demoId]) {
+      trackDemoView(demoId, DEMO_THEMES[demoId].rubro);
     }
-  }, [location.pathname, location.search]);
+  }, [pathname]);
 
   return null;
 };

@@ -1,72 +1,56 @@
-import { baseApi, setMemoryToken, clearMemoryToken } from './baseApi';
-import { setCredentials, logout } from '../features/auth/authSlice';
+import { baseApi } from './baseApi';
+import { logout, setCredentials } from '../features/auth/authSlice';
+import { clearMemoryToken, setMemoryToken } from './baseApi';
 
 export const authApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     register: builder.mutation({
-      query: (data) => ({ url: '/auth/register', method: 'POST', body: data }),
-      async onQueryStarted(_, { dispatch, queryFulfilled }) {
+      query: (body) => ({ url: '/auth/register', method: 'POST', body }),
+      async onQueryStarted(_arg, { dispatch, queryFulfilled }) {
         try {
           const { data } = await queryFulfilled;
-          // Guardar token en memoria Y en Redux (para cross-domain Vercel → Render)
-          if (data.accessToken) {
-            setMemoryToken(data.accessToken);
-          }
-          dispatch(setCredentials({ 
-            user: data.user,
-            accessToken: data.accessToken 
-          }));
+          if (data.accessToken) setMemoryToken(data.accessToken);
+          dispatch(setCredentials({ user: data.user, accessToken: data.accessToken }));
         } catch {
-          // Component handles error display
+          /* handled by the form */
         }
       },
     }),
     login: builder.mutation({
-      query: (data) => ({ url: '/auth/login', method: 'POST', body: data }),
-      async onQueryStarted(_, { dispatch, queryFulfilled }) {
+      query: (body) => ({ url: '/auth/login', method: 'POST', body }),
+      async onQueryStarted(_arg, { dispatch, queryFulfilled }) {
         try {
           const { data } = await queryFulfilled;
-          // Guardar token en memoria Y en Redux (para cross-domain Vercel → Render)
-          if (data.accessToken) {
-            setMemoryToken(data.accessToken);
-          }
-          dispatch(setCredentials({ 
-            user: data.user,
-            accessToken: data.accessToken 
-          }));
+          if (data.accessToken) setMemoryToken(data.accessToken);
+          dispatch(setCredentials({ user: data.user, accessToken: data.accessToken }));
         } catch {
-          // Component handles error display
+          /* handled by the form */
         }
       },
     }),
     logout: builder.mutation({
       query: () => ({ url: '/auth/logout', method: 'POST' }),
-      async onQueryStarted(_, { dispatch, queryFulfilled }) {
+      async onQueryStarted(_arg, { dispatch, queryFulfilled }) {
         try {
           await queryFulfilled;
-          clearMemoryToken();
-          dispatch(logout());
         } catch {
-          clearMemoryToken();
-          dispatch(logout());
+          /* still clear local session */
         }
+        clearMemoryToken();
+        dispatch(logout());
       },
     }),
     getMe: builder.query({
       query: () => '/auth/me',
       providesTags: ['User'],
       transformResponse: (response) => {
-        // Capture token before it's stored in cache
-        if (response?.accessToken) {
-          setMemoryToken(response.accessToken);
-        }
-        // Return response without accessToken so Redux only stores user data
-        const { accessToken, ...userData } = response;
-        return userData;
+        if (response?.accessToken) setMemoryToken(response.accessToken);
+        const { accessToken, ...user } = response || {};
+        return user;
       },
     }),
     updateProfile: builder.mutation({
-      query: (data) => ({ url: '/users/profile', method: 'PUT', body: data }),
+      query: (body) => ({ url: '/users/profile', method: 'PUT', body }),
       invalidatesTags: ['User'],
     }),
     getFavorites: builder.query({
@@ -74,7 +58,7 @@ export const authApi = baseApi.injectEndpoints({
       providesTags: ['User'],
     }),
     toggleFavorite: builder.mutation({
-      query: (productId) => ({ url: `/users/favorites/${productId}`, method: 'POST' }),
+      query: (id) => ({ url: `/users/favorites/${id}`, method: 'POST' }),
       invalidatesTags: ['User'],
     }),
   }),

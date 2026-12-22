@@ -1,104 +1,48 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { HiOutlineExternalLink, HiOutlineArrowNarrowRight } from 'react-icons/hi';
+import { ArrowUpRight } from 'lucide-react';
 
-const ProjectGraphic = () => {
-  const getGradient = () => 'from-[#F97316]/40 to-[#090909]';
-  return (
-    <div className={`absolute inset-0 bg-gradient-to-br ${getGradient(name)} opacity-40 group-hover:opacity-60 transition-opacity duration-700`}>
-      <svg className="w-full h-full opacity-30" viewBox="0 0 100 100" preserveAspectRatio="none">
-        <defs>
-          <pattern id={`pattern-${name}`} x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
-            <circle cx="2" cy="2" r="1" fill="currentColor" className="text-white/20" />
-          </pattern>
-        </defs>
-        <rect width="100" height="100" fill={`url(#pattern-${name})`} />
-        
-        {/* Elementos abstractos animados */}
-        <motion.circle 
-          cx="70" cy="30" r="20" 
-          fill="currentColor" className="text-white/10"
-          animate={{ x: [0, 10, 0], y: [0, -10, 0] }}
-          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.path 
-          d="M0,80 Q50,20 100,80" 
-          stroke="currentColor" strokeWidth="0.5" fill="none" className="text-white/20"
-          animate={{ d: ["M0,80 Q50,20 100,80", "M0,80 Q50,140 100,80", "M0,80 Q50,20 100,80"] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        />
-      </svg>
-      
-      {/* Glow effect */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-white/20 blur-[60px] rounded-full group-hover:bg-white/40 transition-all duration-700" />
-    </div>
-  );
-};
+const ProjectCard = ({ project, index = 0 }) => {
+  const image = project.imagenes?.[0]?.url;
 
-const ProjectCard = ({ project, index }) => {
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.8, delay: index * 0.1 }}
+      transition={{ duration: 0.8, delay: index * 0.08 }}
       className="group relative"
     >
-      <Link to={`/proyectos/${project._id}`} className="block">
-        <div className="relative h-[480px] w-full bg-[#0a0a0a] rounded-[2.5rem] border border-white/5 overflow-hidden transition-all duration-700 hover:border-primary-500/30 hover:shadow-[0_0_50px_rgba(249,115,22,0.12)] group-hover:-translate-y-2">
-          {/* Card Background / Graphic */}
-          <ProjectGraphic />
-
-          {/* Content Overlay */}
-          <div className="absolute inset-0 p-8 flex flex-col justify-end z-10">
-            {/* Glass Header */}
-            <div className="mb-auto flex justify-between items-start">
-              <div className="px-4 py-2 bg-white/5 backdrop-blur-xl border border-white/10 rounded-xl">
-                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-primary-400">
-                  {project.categoria?.nombre || project.categoria_nombre || "Premium Software"}
+      <Link to={`/proyectos/${project._id}`} className="block overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#101218] transition-all duration-500 hover:-translate-y-1 hover:border-[#1EB6FF]/35">
+        <div className="relative h-56 overflow-hidden bg-[#141824]">
+          {image ? (
+            <img src={image} alt={project.nombre} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+          ) : (
+            <div className="absolute inset-0 bg-gradient-to-br from-[#1EB6FF]/25 via-[#101218] to-[#7C5CFF]/20" />
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#101218] via-transparent to-transparent" />
+          <span className="absolute left-4 top-4 rounded-full border border-white/10 bg-black/40 px-3 py-1 text-[11px] font-medium text-[#1EB6FF] backdrop-blur-md">
+            {project.categoria?.nombre || project.categoria_nombre || 'Proyecto'}
+          </span>
+        </div>
+        <div className="p-5">
+          <h3 className="text-xl font-semibold text-white">{project.nombre}</h3>
+          {project.descripcion && (
+            <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-zinc-400">{project.descripcion}</p>
+          )}
+          {project.tecnologias?.length > 0 && (
+            <div className="mt-4 flex flex-wrap gap-2">
+              {project.tecnologias.slice(0, 4).map((tech) => (
+                <span key={tech} className="rounded-full border border-white/10 px-2.5 py-1 text-[11px] text-zinc-300">
+                  {tech}
                 </span>
-              </div>
+              ))}
             </div>
-
-            {/* Project Details */}
-            <div className="space-y-4">
-              <h3 className="text-3xl md:text-4xl font-black italic uppercase tracking-tighter text-white leading-none">
-                {project.nombre}
-              </h3>
-              
-              <p className="text-gray-400 text-sm font-medium leading-relaxed line-clamp-2 uppercase">
-                {project.descripcion}
-              </p>
-
-              {/* Tech Stack Pills */}
-              <div className="flex flex-wrap gap-2 py-2">
-                {project.tecnologias?.map((tech, i) => (
-                  <span key={i} className="text-[9px] font-black uppercase tracking-widest text-white/50 border border-white/10 px-2 py-1 rounded-md bg-white/5">
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
-              {/* Footer Action */}
-              <div className="pt-4 flex items-center justify-between border-t border-white/5">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-black uppercase tracking-widest text-primary-400">
-                    Concepto de Alta Ingeniería
-                  </span>
-                </div>
-                
-                <div className="flex gap-2">
-                  <span className="text-[9px] font-black uppercase tracking-widest text-gray-600 border border-white/10 px-3 py-1 rounded-lg">
-                    Ausauth Original
-                  </span>
-                </div>
-              </div>
-            </div>
+          )}
+          <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-4 text-sm text-zinc-400">
+            <span className="group-hover:text-[#1EB6FF]">Ver proyecto</span>
+            <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#1EB6FF]" />
           </div>
-
-          {/* Shine Animation */}
-          <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none" />
         </div>
       </Link>
     </motion.div>

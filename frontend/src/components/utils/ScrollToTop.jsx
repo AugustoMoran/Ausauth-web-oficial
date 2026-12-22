@@ -5,8 +5,11 @@ const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    const lenis = window.__lenis;
+
     if (!hash) {
-      window.scrollTo(0, 0);
+      if (lenis) lenis.scrollTo(0, { immediate: true });
+      else window.scrollTo(0, 0);
       return undefined;
     }
 
@@ -17,7 +20,8 @@ const ScrollToTop = () => {
     const scrollToSection = () => {
       const target = document.getElementById(id);
       if (target) {
-        target.scrollIntoView({ block: 'start' });
+        if (lenis) lenis.scrollTo(target, { offset: -96 });
+        else target.scrollIntoView({ block: 'start' });
         return;
       }
       if (attempts < 40) {

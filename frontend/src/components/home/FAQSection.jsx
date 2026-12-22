@@ -25,7 +25,7 @@ const FAQItem = ({ faq }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <StaggerItem className="rounded-2xl border border-white/[0.08] bg-[#111111] transition-colors hover:border-[#F97316]/40">
+    <StaggerItem className="rounded-2xl border border-white/[0.08] bg-[#111111] transition-colors hover:border-[#1EB6FF]/40">
       <button
         type="button"
         aria-expanded={isOpen}
@@ -38,7 +38,7 @@ const FAQItem = ({ faq }) => {
         <motion.span
           animate={{ rotate: isOpen ? 180 : 0 }}
           transition={{ duration: 0.25, ease }}
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/5 text-zinc-400 transition-colors group-hover:text-[#F97316]"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/5 text-zinc-400 transition-colors group-hover:text-[#1EB6FF]"
         >
           <ChevronDown size={18} />
         </motion.span>
@@ -68,10 +68,10 @@ const FAQSection = () => {
   const items = Array.isArray(faqs) && faqs.length > 0 ? faqs : DEFAULT_FAQS;
 
   return (
-    <section className="border-t border-white/10 bg-[#090909] py-16 sm:py-20">
+    <section className="border-t border-white/10 bg-[#05060A] py-16 sm:py-20">
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12">
         <FadeIn className="lg:col-span-5">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#F97316]/25 bg-[#F97316]/10 px-3 py-1 text-xs font-medium text-[#F97316]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#1EB6FF]/25 bg-[#1EB6FF]/10 px-3 py-1 text-xs font-medium text-[#1EB6FF]">
             <HelpCircle size={15} />
             FAQ
           </div>
@@ -83,7 +83,7 @@ const FAQSection = () => {
           </p>
           <a
             href="/contact"
-            className="group mt-6 inline-flex items-center gap-2 rounded-full border border-[#F97316]/30 bg-[#F97316]/10 px-4 py-2 text-sm font-medium text-[#F97316] transition-all hover:bg-[#F97316] hover:text-black"
+            className="group mt-6 inline-flex items-center gap-2 rounded-full border border-[#1EB6FF]/30 bg-[#1EB6FF]/10 px-4 py-2 text-sm font-medium text-[#1EB6FF] transition-all hover:bg-[#1EB6FF] hover:text-black"
           >
             <MessageSquare size={16} />
             Hacer una consulta

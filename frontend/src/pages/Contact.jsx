@@ -69,7 +69,7 @@ const Contact = () => {
     .join('\n');
 
   return (
-    <div className="relative min-h-screen bg-[#090909] text-white overflow-hidden">
+    <div className="relative min-h-screen bg-[#05060A] text-white overflow-hidden">
       <Seo
         title="Contacto | AUSAUTH"
         description="Pedí un presupuesto por WhatsApp o Instagram. Contanos qué necesita tu negocio."
@@ -83,14 +83,14 @@ const Contact = () => {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-28 right-1/4 h-72 w-72 rounded-full bg-[#F97316]/[0.07] blur-[120px]"
+        className="pointer-events-none absolute top-28 right-1/4 h-72 w-72 rounded-full bg-[#1EB6FF]/[0.07] blur-[120px]"
       />
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-20 grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         {/* Columna izquierda: Info + Canales directos */}
         <div className="lg:col-span-5">
           <FadeIn>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#F97316]/25 bg-[#F97316]/10 px-3 py-1 text-xs font-medium text-[#F97316] mb-4">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#1EB6FF]/25 bg-[#1EB6FF]/10 px-3 py-1 text-xs font-medium text-[#1EB6FF] mb-4">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Contacto directo</span>
             </div>
@@ -110,10 +110,10 @@ const Contact = () => {
                 href={whatsappLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#111111] p-4 transition-all duration-300 hover:border-[#F97316]/40 hover:bg-[#151515]"
+                className="group flex items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#111111] p-4 transition-all duration-300 hover:border-[#1EB6FF]/40 hover:bg-[#151515]"
               >
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <div className="h-10 w-10 shrink-0 rounded-xl border border-white/10 bg-white/[0.04] text-zinc-300 group-hover:border-[#F97316]/25 group-hover:bg-[#F97316]/10 group-hover:text-[#F97316] flex items-center justify-center transition-all duration-300 group-hover:scale-105">
+                  <div className="h-10 w-10 shrink-0 rounded-xl border border-white/10 bg-white/[0.04] text-zinc-300 group-hover:border-[#1EB6FF]/25 group-hover:bg-[#1EB6FF]/10 group-hover:text-[#1EB6FF] flex items-center justify-center transition-all duration-300 group-hover:scale-105">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="24"
@@ -134,7 +134,7 @@ const Contact = () => {
                   </div>
                   <div className="min-w-0">
                     <p className="text-xs text-zinc-500">WhatsApp directo</p>
-                    <p className="text-sm font-medium text-white truncate group-hover:text-[#F97316] transition-colors">
+                    <p className="text-sm font-medium text-white truncate group-hover:text-[#1EB6FF] transition-colors">
                       +54 9 11 6839-3582
                     </p>
                   </div>
@@ -153,7 +153,7 @@ const Contact = () => {
                       <Copy className="w-3.5 h-3.5" />
                     )}
                   </button>
-                  <span className="h-8 w-8 rounded-lg flex items-center justify-center text-zinc-500 group-hover:text-[#F97316] transition-colors">
+                  <span className="h-8 w-8 rounded-lg flex items-center justify-center text-zinc-500 group-hover:text-[#1EB6FF] transition-colors">
                     <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>
                 </div>
@@ -165,21 +165,21 @@ const Contact = () => {
                 href={config.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#111111] p-4 transition-all duration-300 hover:border-[#F97316]/40 hover:bg-[#151515]"
+                className="group flex items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#111111] p-4 transition-all duration-300 hover:border-[#1EB6FF]/40 hover:bg-[#151515]"
               >
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <div className="h-10 w-10 shrink-0 rounded-xl border border-white/10 bg-white/[0.04] text-zinc-300 group-hover:border-[#F97316]/25 group-hover:bg-[#F97316]/10 group-hover:text-[#F97316] flex items-center justify-center transition-all duration-300 group-hover:scale-105">
+                  <div className="h-10 w-10 shrink-0 rounded-xl border border-white/10 bg-white/[0.04] text-zinc-300 group-hover:border-[#1EB6FF]/25 group-hover:bg-[#1EB6FF]/10 group-hover:text-[#1EB6FF] flex items-center justify-center transition-all duration-300 group-hover:scale-105">
                     <InstagramIcon className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
                     <p className="text-xs text-zinc-500">Instagram</p>
-                    <p className="text-sm font-medium text-white truncate group-hover:text-[#F97316] transition-colors">
+                    <p className="text-sm font-medium text-white truncate group-hover:text-[#1EB6FF] transition-colors">
                       @ausauth.dev
                     </p>
                   </div>
                 </div>
 
-                <span className="h-8 w-8 rounded-lg flex items-center justify-center text-zinc-500 group-hover:text-[#F97316] transition-colors shrink-0">
+                <span className="h-8 w-8 rounded-lg flex items-center justify-center text-zinc-500 group-hover:text-[#1EB6FF] transition-colors shrink-0">
                   <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
               </a>
@@ -189,11 +189,11 @@ const Contact = () => {
           {/* Garantías breves */}
           <FadeIn delay={0.15} className="mt-7 pt-6 border-t border-white/[0.08] flex flex-wrap gap-5 text-xs text-zinc-400">
             <div className="inline-flex items-center gap-2">
-              <Clock className="w-4 h-4 text-[#F97316]" />
+              <Clock className="w-4 h-4 text-[#1EB6FF]" />
               <span>Respuesta en el día</span>
             </div>
             <div className="inline-flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#F97316]" />
+              <ShieldCheck className="w-4 h-4 text-[#1EB6FF]" />
               <span>Presupuesto sin compromiso</span>
             </div>
           </FadeIn>
@@ -223,8 +223,8 @@ const Contact = () => {
                       onClick={() => setSelectedTopic(active ? '' : topic)}
                       className={`rounded-full px-3.5 py-1.5 text-xs font-medium border transition-all ${
                         active
-                          ? 'border-[#F97316] bg-[#F97316]/15 text-[#F97316]'
-                          : 'border-white/10 bg-[#090909] text-zinc-400 hover:border-white/25 hover:text-zinc-200'
+                          ? 'border-[#1EB6FF] bg-[#1EB6FF]/15 text-[#1EB6FF]'
+                          : 'border-white/10 bg-[#05060A] text-zinc-400 hover:border-white/25 hover:text-zinc-200'
                       }`}
                     >
                       {topic}
@@ -245,7 +245,7 @@ const Contact = () => {
                     placeholder="Tu nombre"
                     value={form.nombre}
                     onChange={onChange}
-                    className="w-full rounded-xl border border-white/10 bg-[#090909] pl-10 pr-4 py-3 text-sm text-white placeholder:text-zinc-600 outline-none transition-all focus:border-[#F97316] focus:ring-2 focus:ring-[#F97316]/20"
+                    className="w-full rounded-xl border border-white/10 bg-[#05060A] pl-10 pr-4 py-3 text-sm text-white placeholder:text-zinc-600 outline-none transition-all focus:border-[#1EB6FF] focus:ring-2 focus:ring-[#1EB6FF]/20"
                   />
                 </div>
               </label>
@@ -261,7 +261,7 @@ const Contact = () => {
                     placeholder="Nombre del negocio"
                     value={form.empresa}
                     onChange={onChange}
-                    className="w-full rounded-xl border border-white/10 bg-[#090909] pl-10 pr-4 py-3 text-sm text-white placeholder:text-zinc-600 outline-none transition-all focus:border-[#F97316] focus:ring-2 focus:ring-[#F97316]/20"
+                    className="w-full rounded-xl border border-white/10 bg-[#05060A] pl-10 pr-4 py-3 text-sm text-white placeholder:text-zinc-600 outline-none transition-all focus:border-[#1EB6FF] focus:ring-2 focus:ring-[#1EB6FF]/20"
                   />
                 </div>
               </label>
@@ -278,7 +278,7 @@ const Contact = () => {
                   placeholder="Contanos brevemente qué querés construir, mejorar o automatizar..."
                   value={form.mensaje}
                   onChange={onChange}
-                  className="w-full rounded-xl border border-white/10 bg-[#090909] pl-10 pr-4 py-3 text-sm text-white placeholder:text-zinc-600 outline-none transition-all focus:border-[#F97316] focus:ring-2 focus:ring-[#F97316]/20 resize-y"
+                  className="w-full rounded-xl border border-white/10 bg-[#05060A] pl-10 pr-4 py-3 text-sm text-white placeholder:text-zinc-600 outline-none transition-all focus:border-[#1EB6FF] focus:ring-2 focus:ring-[#1EB6FF]/20 resize-y"
                 />
               </div>
             </label>
@@ -287,7 +287,7 @@ const Contact = () => {
               whileHover={{ scale: 1.01 }}
               whileTap={{ scale: 0.99 }}
               type="submit"
-              className="group relative overflow-hidden w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#F97316] py-3.5 px-6 text-sm font-semibold text-black hover:bg-[#fb923c] transition-all shadow-[0_0_25px_rgba(249,115,22,0.28)]"
+              className="group relative overflow-hidden w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#1EB6FF] py-3.5 px-6 text-sm font-semibold text-black hover:bg-[#4DC6FF] transition-all shadow-[0_0_25px_rgba(30,182,255,0.28)]"
             >
               <span
                 aria-hidden="true"

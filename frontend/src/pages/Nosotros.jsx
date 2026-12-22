@@ -1,6 +1,10 @@
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Seo from '../components/seo/Seo';
 import { whatsappLink } from '../utils/whatsapp';
+import useGsapReveal from '../experience/motion/useGsapReveal';
+import ServiceMockup from '../components/home/ServiceMockup';
+import TiltSurface from '../components/ui/TiltSurface';
 
 const points = [
   {
@@ -25,36 +29,50 @@ const points = [
   },
 ];
 
-const Nosotros = () => (
-  <div className="bg-[#090909] text-white">
-    <Seo
-      title="Nosotros | AUSAUTH"
-      description="AUSAUTH es una empresa de desarrollo digital. Diseñamos e implementamos sitios, sistemas y aplicaciones a medida."
-      path="/nosotros"
-    />
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-      <p className="text-sm text-[#F97316] mb-3">La empresa</p>
-      <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight max-w-3xl">
-        Tecnología aplicada al trabajo real de un negocio
-      </h1>
-      <div className="mt-12 grid gap-8 md:grid-cols-2">
-        {points.map((point) => (
-          <article key={point.title} className="border-t border-white/10 pt-5">
-            <h2 className="text-xl font-semibold">{point.title}</h2>
-            <p className="mt-3 text-zinc-400 leading-relaxed">{point.text}</p>
-          </article>
-        ))}
+const Nosotros = () => {
+  const pageRef = useRef(null);
+  useGsapReveal(pageRef);
+
+  return (
+    <div ref={pageRef} className="bg-[#05060A] text-white">
+      <Seo
+        title="Nosotros | AUSAUTH"
+        description="AUSAUTH es una empresa de desarrollo digital. Diseñamos e implementamos sitios, sistemas y aplicaciones a medida."
+        path="/nosotros"
+      />
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+        <div data-reveal>
+          <p className="mb-3 text-sm text-[#1EB6FF]">La empresa</p>
+          <h1 className="font-display max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+            Tecnología aplicada al trabajo real de un negocio
+          </h1>
+        </div>
+        <div data-reveal>
+          <TiltSurface max={5}>
+            <ServiceMockup kind="sistema" />
+          </TiltSurface>
+        </div>
       </div>
-      <div className="mt-14 flex flex-wrap gap-3">
-        <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#F97316] px-5 py-3 text-sm font-semibold text-black">
-          Escribir por WhatsApp
-        </a>
-        <Link to="/demos" className="rounded-full border border-white/15 px-5 py-3 text-sm font-semibold">
-          Ver demostraciones
-        </Link>
+      <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+        <div className="grid gap-8 md:grid-cols-2">
+          {points.map((point) => (
+            <article key={point.title} className="border-t border-white/10 pt-5" data-reveal>
+              <h2 className="text-xl font-semibold">{point.title}</h2>
+              <p className="mt-3 leading-relaxed text-zinc-400">{point.text}</p>
+            </article>
+          ))}
+        </div>
+        <div className="mt-14 flex flex-wrap gap-3">
+          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#1EB6FF] px-5 py-3 text-sm font-semibold text-[#041018]">
+            Escribir por WhatsApp
+          </a>
+          <Link to="/demos" className="rounded-full border border-white/15 px-5 py-3 text-sm font-semibold">
+            Ver demostraciones
+          </Link>
+        </div>
       </div>
     </div>
-  </div>
-);
+  );
+};
 
 export default Nosotros;

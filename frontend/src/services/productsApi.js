@@ -11,7 +11,7 @@ export const productsApi = baseApi.injectEndpoints({
     }),
     getProduct: builder.query({
       query: (id) => `/products/${id}`,
-      providesTags: (result, error, id) => [{ type: 'Product', id }],
+      providesTags: (_result, _error, id) => [{ type: 'Product', id }],
     }),
     getRelatedProducts: builder.query({
       query: (id) => `/products/${id}/related`,
@@ -21,12 +21,12 @@ export const productsApi = baseApi.injectEndpoints({
       query: (q) => ({ url: '/products/suggestions', params: { q, limit: 10 } }),
     }),
     createProduct: builder.mutation({
-      query: (data) => ({ url: '/products', method: 'POST', body: data }),
+      query: (body) => ({ url: '/products', method: 'POST', body }),
       invalidatesTags: [{ type: 'Product', id: 'LIST' }],
     }),
     updateProduct: builder.mutation({
-      query: ({ id, ...data }) => ({ url: `/products/${id}`, method: 'PUT', body: data }),
-      invalidatesTags: (result, error, { id }) => [{ type: 'Product', id }, { type: 'Product', id: 'LIST' }],
+      query: ({ id, ...body }) => ({ url: `/products/${id}`, method: 'PUT', body }),
+      invalidatesTags: (_result, _error, { id }) => [{ type: 'Product', id }, { type: 'Product', id: 'LIST' }],
     }),
     deleteProduct: builder.mutation({
       query: (id) => ({ url: `/products/${id}`, method: 'DELETE' }),
@@ -34,30 +34,30 @@ export const productsApi = baseApi.injectEndpoints({
     }),
     addProductImage: builder.mutation({
       query: ({ id, url, publicId }) => ({ url: `/products/${id}/images`, method: 'POST', body: { url, publicId } }),
-      invalidatesTags: (result, error, { id }) => [{ type: 'Product', id }],
+      invalidatesTags: (_result, _error, { id }) => [{ type: 'Product', id }],
     }),
     removeProductImage: builder.mutation({
       query: ({ id, publicId }) => ({ url: `/products/${id}/images`, method: 'DELETE', body: { publicId } }),
-      invalidatesTags: (result, error, { id }) => [{ type: 'Product', id }],
+      invalidatesTags: (_result, _error, { id }) => [{ type: 'Product', id }],
     }),
     addProductVideo: builder.mutation({
       query: ({ id, url, publicId }) => ({ url: `/products/${id}/videos`, method: 'POST', body: { url, publicId } }),
-      invalidatesTags: (result, error, { id }) => [{ type: 'Product', id }],
+      invalidatesTags: (_result, _error, { id }) => [{ type: 'Product', id }],
     }),
     removeProductVideo: builder.mutation({
       query: ({ id, publicId }) => ({ url: `/products/${id}/videos`, method: 'DELETE', body: { publicId } }),
-      invalidatesTags: (result, error, { id }) => [{ type: 'Product', id }],
+      invalidatesTags: (_result, _error, { id }) => [{ type: 'Product', id }],
     }),
     getCategories: builder.query({
       query: () => '/categories',
       providesTags: ['Category'],
     }),
     createCategory: builder.mutation({
-      query: (data) => ({ url: '/categories', method: 'POST', body: data }),
+      query: (body) => ({ url: '/categories', method: 'POST', body }),
       invalidatesTags: ['Category'],
     }),
     updateCategory: builder.mutation({
-      query: ({ id, ...data }) => ({ url: `/categories/${id}`, method: 'PUT', body: data }),
+      query: ({ id, ...body }) => ({ url: `/categories/${id}`, method: 'PUT', body }),
       invalidatesTags: ['Category'],
     }),
     deleteCategory: builder.mutation({

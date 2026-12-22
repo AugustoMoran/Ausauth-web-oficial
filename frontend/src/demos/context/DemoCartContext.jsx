@@ -1,10 +1,33 @@
-import React, { createContext, useContext, useState, useCallback } from 'react';
+import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
 
 const DemoCartContext = createContext(null);
+const STORAGE_KEY = 'ausauth_demo_cart';
+
+const readStoredCart = () => {
+  try {
+    const raw = sessionStorage.getItem(STORAGE_KEY);
+    if (!raw) return { items: [], wishlist: [] };
+    const parsed = JSON.parse(raw);
+    return {
+      items: Array.isArray(parsed.items) ? parsed.items : [],
+      wishlist: Array.isArray(parsed.wishlist) ? parsed.wishlist : [],
+    };
+  } catch {
+    return { items: [], wishlist: [] };
+  }
+};
 
 export const DemoCartProvider = ({ children }) => {
-  const [items, setItems] = useState([]);
-  const [wishlist, setWishlist] = useState([]);
+  const [items, setItems] = useState(() => readStoredCart().items);
+  const [wishlist, setWishlist] = useState(() => readStoredCart().wishlist);
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ items, wishlist }));
+    } catch {
+      /* private mode */
+    }
+  }, [items, wishlist]);
 
   const addToCart = useCallback((product, qty = 1) => {
     setItems((prev) => {

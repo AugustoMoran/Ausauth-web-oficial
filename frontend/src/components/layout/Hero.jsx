@@ -7,10 +7,10 @@ const MotionLink = motion(Link);
 
 const Hero = () => {
   return (
-    <div className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#090909] px-4 pt-20 text-white sm:px-6">
+    <div className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#05060A] px-4 pt-20 text-white sm:px-6">
       {/* Background Elements */}
       <div className="absolute inset-0">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-[#F97316]/[0.08] rounded-full blur-[120px]" />
+        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-[#1EB6FF]/[0.08] rounded-full blur-[120px]" />
         <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-white/[0.03] rounded-full blur-[120px]" />
       </div>
 
@@ -23,7 +23,7 @@ const Hero = () => {
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 mb-6 backdrop-blur-md">
-              <span className="flex h-2 w-2 rounded-full bg-[#F97316] animate-pulse" />
+              <span className="flex h-2 w-2 rounded-full bg-[#1EB6FF] animate-pulse" />
               <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest">
                 Software Agency | Ausauth
               </span>
@@ -32,7 +32,7 @@ const Hero = () => {
             <h1 className="text-4xl md:text-6xl font-black text-white leading-tight mb-6">
               TRANSFORMAMOS <br className="hidden md:block" />
               IDEAS EN <br />
-              <span className="text-[#F97316] italic inline-block pr-2 pb-2">
+              <span className="text-[#1EB6FF] italic inline-block pr-2 pb-2">
                 SOLUCIONES DIGITALES
               </span>
             </h1>
@@ -44,9 +44,9 @@ const Hero = () => {
             <div className="flex flex-wrap gap-4">
               <MotionLink
                 to="/proyectos" 
-                whileHover={{ y: -2, boxShadow: '0 10px 28px rgba(249, 115, 22, 0.2)' }}
+                whileHover={{ y: -2, boxShadow: '0 10px 28px rgba(30, 182, 255, 0.2)' }}
                 whileTap={{ scale: 0.97 }}
-                className="px-7 py-4 bg-[#F97316] text-black font-bold uppercase tracking-tight rounded-2xl transition-all flex items-center gap-2 group"
+                className="px-7 py-4 bg-[#1EB6FF] text-black font-bold uppercase tracking-tight rounded-2xl transition-all flex items-center gap-2 group"
               >
                 Ver Proyectos
                 <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
@@ -84,15 +84,15 @@ const Hero = () => {
           >
             <div className="relative z-10 grid grid-cols-2 gap-4">
               <div className="space-y-4 pt-12">
-                <div className="p-6 rounded-3xl bg-[#111111]/90 border border-white/10 backdrop-blur-xl hover:border-[#F97316]/40 transition-all group">
-                <div className="w-12 h-12 rounded-2xl bg-[#F97316]/10 flex items-center justify-center mb-4 text-[#F97316] group-hover:scale-110 transition-transform">
+                <div className="p-6 rounded-3xl bg-[#111111]/90 border border-white/10 backdrop-blur-xl hover:border-[#1EB6FF]/40 transition-all group">
+                <div className="w-12 h-12 rounded-2xl bg-[#1EB6FF]/10 flex items-center justify-center mb-4 text-[#1EB6FF] group-hover:scale-110 transition-transform">
                   <Zap size={24} />
                   </div>
                   <h3 className="text-white font-bold mb-1 uppercase tracking-tighter italic text-sm">Desarrollo Ágil</h3>
                   <p className="text-zinc-400 text-xs leading-relaxed">Entregas rápidas y procesos optimizados para lanzar proyectos de forma eficiente.</p>
                 </div>
-                <div className="p-6 rounded-3xl bg-[#111111]/90 border border-white/10 backdrop-blur-xl hover:border-[#F97316]/40 transition-all group">
-                  <div className="w-12 h-12 rounded-2xl bg-[#F97316]/10 flex items-center justify-center mb-4 text-[#F97316] group-hover:scale-110 transition-transform">
+                <div className="p-6 rounded-3xl bg-[#111111]/90 border border-white/10 backdrop-blur-xl hover:border-[#1EB6FF]/40 transition-all group">
+                  <div className="w-12 h-12 rounded-2xl bg-[#1EB6FF]/10 flex items-center justify-center mb-4 text-[#1EB6FF] group-hover:scale-110 transition-transform">
                     <ShieldCheck size={24} />
                   </div>
                   <h3 className="text-white font-bold mb-1 uppercase tracking-tighter italic text-sm">Seguridad Empresarial</h3>
@@ -100,15 +100,15 @@ const Hero = () => {
                 </div>
               </div>
               <div className="space-y-4">
-                <div className="p-6 rounded-3xl bg-[#111111]/90 border border-white/10 backdrop-blur-xl hover:border-[#F97316]/40 transition-all group">
+                <div className="p-6 rounded-3xl bg-[#111111]/90 border border-white/10 backdrop-blur-xl hover:border-[#1EB6FF]/40 transition-all group">
                   <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center mb-4 text-white group-hover:scale-110 transition-transform">
                     <img src="/logooficial.png" alt="Logo" className="w-8 h-8 object-contain" />
                   </div>
                   <h3 className="text-white font-bold mb-1 uppercase tracking-tighter italic text-sm">Crecimiento sin límites</h3>
                   <p className="text-zinc-400 text-xs leading-relaxed">Soluciones preparadas para acompañar la evolución y expansión de tu empresa.</p>
                 </div>
-                <div className="p-6 rounded-3xl bg-[#111111]/90 border border-white/10 backdrop-blur-xl hover:border-[#F97316]/40 transition-all group">
-                  <div className="w-12 h-12 rounded-2xl bg-[#F97316]/10 flex items-center justify-center mb-4 text-[#F97316] group-hover:scale-110 transition-transform">
+                <div className="p-6 rounded-3xl bg-[#111111]/90 border border-white/10 backdrop-blur-xl hover:border-[#1EB6FF]/40 transition-all group">
+                  <div className="w-12 h-12 rounded-2xl bg-[#1EB6FF]/10 flex items-center justify-center mb-4 text-[#1EB6FF] group-hover:scale-110 transition-transform">
                     <Box size={24} />
                   </div>
                   <h3 className="text-white font-bold mb-1 uppercase tracking-tighter italic text-sm">Ecosistema Integrado</h3>
@@ -118,7 +118,7 @@ const Hero = () => {
             </div>
             
             {/* Glow Orbs */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-[#F97316]/10 rounded-full blur-[80px] -z-10 animate-pulse" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-[#1EB6FF]/10 rounded-full blur-[80px] -z-10 animate-pulse" />
           </motion.div>
         </div>
       </div>

@@ -23,7 +23,7 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-[70vh] flex items-center justify-center px-4 py-16 bg-[#090909]">
+    <div className="min-h-[70vh] flex items-center justify-center px-4 py-16 bg-[#05060A]">
       <Seo title="Crear cuenta | AUSAUTH" description="Creá una cuenta para ver tus presupuestos en AUSAUTH." path="/registro" />
       <div className="w-full max-w-md rounded-3xl border border-white/10 bg-[#111111] p-8">
         <img src="/logooficial.png" alt="AUSAUTH" className="h-12 w-auto mb-6" />
@@ -33,31 +33,31 @@ const Register = () => {
           <div className="grid grid-cols-2 gap-3">
             <label className="block text-sm text-zinc-300">
               Nombre
-              <input name="nombre" required value={form.nombre} onChange={handleChange} className="mt-2 w-full rounded-xl border border-white/10 bg-[#090909] px-4 py-3 text-white outline-none focus:border-[#F97316]" />
+              <input name="nombre" required value={form.nombre} onChange={handleChange} className="mt-2 w-full rounded-xl border border-white/10 bg-[#05060A] px-4 py-3 text-white outline-none focus:border-[#1EB6FF]" />
             </label>
             <label className="block text-sm text-zinc-300">
               Apellido
-              <input name="apellido" required value={form.apellido} onChange={handleChange} className="mt-2 w-full rounded-xl border border-white/10 bg-[#090909] px-4 py-3 text-white outline-none focus:border-[#F97316]" />
+              <input name="apellido" required value={form.apellido} onChange={handleChange} className="mt-2 w-full rounded-xl border border-white/10 bg-[#05060A] px-4 py-3 text-white outline-none focus:border-[#1EB6FF]" />
             </label>
           </div>
           <label className="block text-sm text-zinc-300">
             Email
-            <input type="email" name="email" required autoComplete="email" value={form.email} onChange={handleChange} className="mt-2 w-full rounded-xl border border-white/10 bg-[#090909] px-4 py-3 text-white outline-none focus:border-[#F97316]" />
+            <input type="email" name="email" required autoComplete="email" value={form.email} onChange={handleChange} className="mt-2 w-full rounded-xl border border-white/10 bg-[#05060A] px-4 py-3 text-white outline-none focus:border-[#1EB6FF]" />
           </label>
           <label className="block text-sm text-zinc-300">
             Contraseña
-            <input type="password" name="password" required autoComplete="new-password" placeholder="Mínimo 6 caracteres" value={form.password} onChange={handleChange} className="mt-2 w-full rounded-xl border border-white/10 bg-[#090909] px-4 py-3 text-white outline-none focus:border-[#F97316]" />
+            <input type="password" name="password" required autoComplete="new-password" placeholder="Mínimo 6 caracteres" value={form.password} onChange={handleChange} className="mt-2 w-full rounded-xl border border-white/10 bg-[#05060A] px-4 py-3 text-white outline-none focus:border-[#1EB6FF]" />
           </label>
           <label className="block text-sm text-zinc-300">
             Teléfono
-            <input type="tel" name="telefono" value={form.telefono} onChange={handleChange} className="mt-2 w-full rounded-xl border border-white/10 bg-[#090909] px-4 py-3 text-white outline-none focus:border-[#F97316]" />
+            <input type="tel" name="telefono" value={form.telefono} onChange={handleChange} className="mt-2 w-full rounded-xl border border-white/10 bg-[#05060A] px-4 py-3 text-white outline-none focus:border-[#1EB6FF]" />
           </label>
-          <button type="submit" disabled={isLoading} className="w-full rounded-full bg-[#F97316] py-3 text-sm font-semibold text-black disabled:opacity-60">
+          <button type="submit" disabled={isLoading} className="w-full rounded-full bg-[#1EB6FF] py-3 text-sm font-semibold text-black disabled:opacity-60">
             {isLoading ? 'Creando cuenta…' : 'Crear cuenta'}
           </button>
         </form>
         <p className="mt-6 text-sm text-zinc-400">
-          ¿Ya tenés cuenta? <Link to="/login" className="text-[#F97316]">Ingresar</Link>
+          ¿Ya tenés cuenta? <Link to="/login" className="text-[#1EB6FF]">Ingresar</Link>
         </p>
       </div>
     </div>

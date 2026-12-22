@@ -46,7 +46,7 @@ const AdminLayout = ({ children }) => {
   if (!isAdmin) return <Navigate to="/" replace />;
 
   return (
-    <div className="flex h-screen bg-[#050505]">
+    <div className="flex h-screen bg-[#05060A]">
       {/* Desktop Sidebar */}
       <aside className="w-64 bg-[#0D0D0D] border-r border-white/5 text-gray-100 flex-shrink-0 hidden md:flex flex-col relative z-20 shadow-2xl">
         <div className="p-8 border-b border-white/5 bg-gradient-to-br from-white/5 to-transparent">
@@ -70,7 +70,7 @@ const AdminLayout = ({ children }) => {
                 to={to}
                 className={`flex items-center gap-4 px-4 py-3 rounded-2xl text-[11px] uppercase tracking-widest font-bold transition-all ${
                   active 
-                    ? 'bg-primary-400 text-black shadow-[0_0_15px_rgba(139,92,246,0.3)]' 
+                    ? 'bg-primary-400 text-black shadow-[0_0_15px_rgba(30,182,255,0.28)]' 
                     : 'text-gray-500 hover:bg-white/5 hover:text-white border border-transparent hover:border-white/5'
                 }`}
               >

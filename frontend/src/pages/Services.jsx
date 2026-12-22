@@ -17,6 +17,17 @@ import { serviceCatalog } from '../content/serviceCatalog';
 import Seo from '../components/seo/Seo';
 import { serviceWhatsappMessage, whatsappLink } from '../utils/whatsapp';
 import { FadeIn, StaggerContainer, StaggerItem } from '../components/ui/MotionPrimitives';
+import { useEffect, useState } from 'react';
+import ServiceMockup from '../components/home/ServiceMockup';
+import TiltSurface from '../components/ui/TiltSurface';
+
+const MOCKUP_BY_SERVICE = {
+  'desarrollo-web': 'sitio',
+  ecommerce: 'tienda',
+  sistemas: 'sistema',
+  aplicaciones: 'aplicacion',
+  integraciones: 'sistema',
+};
 
 const lines = (value) => (Array.isArray(value) ? value.filter(Boolean) : []);
 
@@ -44,8 +55,8 @@ const LIST_META = {
   },
   'Qué puede incluir': {
     icon: Layers,
-    accent: 'text-[#F97316]',
-    badgeBg: 'bg-[#F97316]/10 border-[#F97316]/25 text-[#F97316]',
+    accent: 'text-[#1EB6FF]',
+    badgeBg: 'bg-[#1EB6FF]/10 border-[#1EB6FF]/25 text-[#1EB6FF]',
   },
   Beneficios: {
     icon: CheckCircle2,
@@ -60,7 +71,7 @@ const anchorFor = (titulo, fallback) =>
 const ListCard = ({ title, items }) => {
   const meta = LIST_META[title] || {
     icon: Layers,
-    badgeBg: 'bg-[#F97316]/10 border-[#F97316]/25 text-[#F97316]',
+    badgeBg: 'bg-[#1EB6FF]/10 border-[#1EB6FF]/25 text-[#1EB6FF]',
   };
   const Icon = meta.icon;
 
@@ -78,7 +89,7 @@ const ListCard = ({ title, items }) => {
           <ul className="space-y-2.5 text-sm text-zinc-400">
             {items.map((item) => (
               <li key={item} className="flex items-start gap-2.5 leading-relaxed">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F97316]" />
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1EB6FF]" />
                 <span>{item}</span>
               </li>
             ))}
@@ -93,28 +104,30 @@ const ListCard = ({ title, items }) => {
   );
 };
 
-const ServiceBlock = ({ id, index, titulo, descripcion, problemas, funcionalidades, beneficios }) => {
+const ServiceBlock = ({ id, index, titulo, descripcion, problemas, funcionalidades, beneficios, onActive }) => {
   const ServiceIcon = SERVICE_ICONS[id] || Globe;
   const stepNumber = String(index + 1).padStart(2, '0');
+  const mockupKind = MOCKUP_BY_SERVICE[id] || 'sitio';
 
   return (
     <FadeIn>
       <article
         id={id}
-        className="group scroll-mt-28 relative overflow-hidden rounded-3xl border border-white/[0.08] bg-[#111111]/90 p-6 sm:p-8 lg:p-10 transition-all duration-300 hover:border-[#F97316]/35"
+        onMouseEnter={() => onActive?.(id)}
+        onFocus={() => onActive?.(id)}
+        className="group scroll-mt-28 relative overflow-hidden rounded-3xl border border-white/[0.08] bg-[#111111]/90 p-6 sm:p-8 lg:p-10 transition-all duration-300 hover:border-[#1EB6FF]/35"
       >
-        {/* Resplandor radial naranja sutil en hover */}
-        <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#F97316]/[0.06] blur-3xl opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+        <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#1EB6FF]/[0.06] blur-3xl opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
         <div className="relative grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Columna izquierda: Info + CTA */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-3 mb-5">
-                <div className="h-11 w-11 rounded-2xl border border-[#F97316]/25 bg-[#F97316]/10 text-[#F97316] flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                <div className="h-11 w-11 rounded-2xl border border-[#1EB6FF]/25 bg-[#1EB6FF]/10 text-[#1EB6FF] flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
                   <ServiceIcon className="w-5 h-5" />
                 </div>
-                <span className="font-mono text-xs text-zinc-600 group-hover:text-[#F97316]/80 transition-colors">
+                <span className="font-mono text-xs text-zinc-600 group-hover:text-[#1EB6FF]/80 transition-colors">
                   /{stepNumber}
                 </span>
               </div>
@@ -134,7 +147,7 @@ const ServiceBlock = ({ id, index, titulo, descripcion, problemas, funcionalidad
                 href={whatsappLink(serviceWhatsappMessage(titulo))}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/btn inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#F97316] px-5 py-2.5 text-sm font-semibold text-black hover:bg-[#fb923c] transition-all shadow-[0_0_20px_rgba(249,115,22,0.22)]"
+                className="group/btn inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#1EB6FF] px-5 py-2.5 text-sm font-semibold text-black hover:bg-[#4DC6FF] transition-all shadow-[0_0_20px_rgba(30,182,255,0.22)]"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>Consultar por WhatsApp</span>
@@ -146,12 +159,16 @@ const ServiceBlock = ({ id, index, titulo, descripcion, problemas, funcionalidad
           {/* Columna derecha: 3 sub-tarjetas */}
           <StaggerContainer
             staggerDelay={0.07}
-            className="lg:col-span-7 grid sm:grid-cols-3 gap-4"
+            className="lg:col-span-7 grid gap-4 sm:grid-cols-3 lg:grid-cols-1"
           >
             <ListCard title="Problemas que resuelve" items={problemas} />
             <ListCard title="Qué puede incluir" items={funcionalidades} />
             <ListCard title="Beneficios" items={beneficios} />
           </StaggerContainer>
+        </div>
+
+        <div className="relative mt-6 lg:hidden">
+          <ServiceMockup kind={mockupKind} />
         </div>
       </article>
     </FadeIn>
@@ -159,6 +176,7 @@ const ServiceBlock = ({ id, index, titulo, descripcion, problemas, funcionalidad
 };
 
 const Services = () => {
+  const [activeId, setActiveId] = useState('desarrollo-web');
   const { data, isError } = useGetServicesQuery();
   const fromAdmin = !isError && Array.isArray(data) && data.length > 0;
   const services = fromAdmin
@@ -172,8 +190,24 @@ const Services = () => {
       }))
     : serviceCatalog;
 
+  useEffect(() => {
+    const nodes = services.map((service) => document.getElementById(service.id)).filter(Boolean);
+    if (!nodes.length) return undefined;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible?.target?.id) setActiveId(visible.target.id);
+      },
+      { threshold: [0.35, 0.6] }
+    );
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, [services]);
+
   return (
-    <div className="relative min-h-screen bg-[#090909] text-white overflow-hidden">
+    <div className="relative min-h-screen bg-[#05060A] text-white overflow-x-clip">
       <Seo
         title="Servicios | AUSAUTH"
         description="Desarrollo web, ecommerce, sistemas empresariales, aplicaciones y automatizaciones."
@@ -189,19 +223,18 @@ const Services = () => {
       {/* Hero de Servicios */}
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-10">
         <FadeIn>
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#F97316]/25 bg-[#F97316]/10 px-3 py-1 text-xs font-medium text-[#F97316] mb-4">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#1EB6FF]/25 bg-[#1EB6FF]/10 px-3 py-1 text-xs font-medium text-[#1EB6FF] mb-4">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Servicios</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight max-w-3xl leading-[1.12]">
+          <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-tight max-w-3xl leading-[1.12]">
             Lo que podemos desarrollar para tu negocio
           </h1>
           <p className="mt-5 text-base sm:text-lg text-zinc-400 max-w-2xl leading-relaxed">
             Cada pieza se define según la operación real. Estas son las líneas de trabajo.
           </p>
 
-          {/* Píldoras de salto rápido */}
           {services.length > 1 && (
             <div className="mt-8 flex flex-wrap gap-2">
               {services.map((service) => {
@@ -210,9 +243,11 @@ const Services = () => {
                   <a
                     key={service.id}
                     href={`#${service.id}`}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs font-medium text-zinc-300 hover:border-[#F97316]/40 hover:bg-[#F97316]/10 hover:text-white transition-all"
+                    onMouseEnter={() => setActiveId(service.id)}
+                    onFocus={() => setActiveId(service.id)}
+                    className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs font-medium text-zinc-300 hover:border-[#1EB6FF]/40 hover:bg-[#1EB6FF]/10 hover:text-white transition-all"
                   >
-                    <Icon className="w-3.5 h-3.5 text-[#F97316]" />
+                    <Icon className="w-3.5 h-3.5 text-[#1EB6FF]" />
                     <span>{service.titulo}</span>
                   </a>
                 );
@@ -223,10 +258,19 @@ const Services = () => {
       </div>
 
       {/* Lista de bloques de servicio */}
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pb-24 space-y-6">
-        {services.map((service, index) => (
-          <ServiceBlock key={service.id} index={index} {...service} />
-        ))}
+      <div className="relative mx-auto grid max-w-6xl gap-6 px-4 pb-24 sm:px-6 lg:grid-cols-[minmax(0,1fr)_300px]">
+        <div className="space-y-6">
+          {services.map((service, index) => (
+            <ServiceBlock key={service.id} index={index} onActive={setActiveId} {...service} />
+          ))}
+        </div>
+        <div className="hidden lg:block">
+          <div className="sticky top-28">
+            <TiltSurface max={5}>
+              <ServiceMockup kind={MOCKUP_BY_SERVICE[activeId] || 'sitio'} />
+            </TiltSurface>
+          </div>
+        </div>
       </div>
     </div>
   );

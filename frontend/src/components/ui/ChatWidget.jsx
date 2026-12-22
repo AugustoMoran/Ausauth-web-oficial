@@ -153,7 +153,7 @@ function MessageText({ text, isUser, onWhatsApp, preparingWhatsApp }) {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className={isUser ? 'underline font-medium' : 'text-[#F97316] underline font-medium break-all'}
+          className={isUser ? 'underline font-medium' : 'text-[#1EB6FF] underline font-medium break-all'}
         >
           {part.replace(/[),.;]+$/, '')}
         </a>

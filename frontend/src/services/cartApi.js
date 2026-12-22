@@ -11,7 +11,7 @@ export const cartApi = baseApi.injectEndpoints({
       invalidatesTags: ['Cart'],
     }),
     addToCart: builder.mutation({
-      query: (data) => ({ url: '/cart/add', method: 'POST', body: data }),
+      query: (body) => ({ url: '/cart/add', method: 'POST', body }),
       invalidatesTags: ['Cart'],
     }),
     updateCartItem: builder.mutation({
@@ -23,9 +23,9 @@ export const cartApi = baseApi.injectEndpoints({
       invalidatesTags: ['Cart'],
     }),
     removeFromCart: builder.mutation({
-      query: ({ productoId, talla, color }) => ({ 
-        url: `/cart/${productoId}?talla=${encodeURIComponent(talla || '')}&color=${encodeURIComponent(color || '')}`, 
-        method: 'DELETE' 
+      query: ({ productoId, talla, color }) => ({
+        url: `/cart/${productoId}?talla=${encodeURIComponent(talla || '')}&color=${encodeURIComponent(color || '')}`,
+        method: 'DELETE',
       }),
       invalidatesTags: ['Cart'],
     }),
@@ -38,11 +38,7 @@ export const cartApi = baseApi.injectEndpoints({
       providesTags: ['Upload'],
     }),
     uploadImage: builder.mutation({
-      query: (formData) => ({
-        url: '/upload',
-        method: 'POST',
-        body: formData,
-      }),
+      query: (body) => ({ url: '/upload', method: 'POST', body }),
       invalidatesTags: ['Upload'],
     }),
   }),
