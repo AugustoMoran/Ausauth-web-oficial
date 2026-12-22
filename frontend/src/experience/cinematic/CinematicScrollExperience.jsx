@@ -6,6 +6,7 @@ import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 import { canUseWebGL } from '../canvas/webgl';
 import CinematicOverlay from './CinematicOverlay';
 import { CINEMATIC_BEATS, beatOpacity } from './cinematicBeats';
+import { createFrameScrubber } from './frameScrubber';
 import { createVideoScrubber } from './videoScrubber';
 import { whatsappLink } from '../../utils/whatsapp';
 import './cinematic.css';
@@ -29,6 +30,20 @@ function useDesktopScene() {
   return desktop && !reduced && canUseWebGL();
 }
 
+function useFrameMode() {
+  const [frameMode, setFrameMode] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 1023px)').matches);
+
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 1023px)');
+    const onChange = () => setFrameMode(media.matches);
+    onChange();
+    media.addEventListener('change', onChange);
+    return () => media.removeEventListener('change', onChange);
+  }, []);
+
+  return frameMode;
+}
+
 function applyBeats(nodes, cta, progress) {
   CINEMATIC_BEATS.forEach((beat, index) => {
     const node = nodes[index];
@@ -41,12 +56,21 @@ function applyBeats(nodes, cta, progress) {
   if (cta) cta.style.pointerEvents = progress >= 0.86 ? 'auto' : 'none';
 }
 
+function readProgress(section, stage) {
+  const rect = section.getBoundingClientRect();
+  const scrollable = Math.max(1, section.offsetHeight - stage.offsetHeight);
+  const passed = 64 - rect.top;
+  return Math.min(1, Math.max(0, passed / scrollable));
+}
+
 export default function CinematicScrollExperience() {
   const reduced = usePrefersReducedMotion();
   const desktopScene = useDesktopScene();
+  const frameMode = useFrameMode();
   const sectionRef = useRef(null);
   const stageRef = useRef(null);
   const videoRef = useRef(null);
+  const canvasRef = useRef(null);
   const beatsRef = useRef([]);
   const ctaRef = useRef(null);
   const progressBarRef = useRef(null);
@@ -61,27 +85,57 @@ export default function CinematicScrollExperience() {
     if (reduced) return undefined;
     const section = sectionRef.current;
     const stage = stageRef.current;
-    const video = videoRef.current;
-    if (!section || !stage || !video) return undefined;
+    if (!section || !stage) return undefined;
 
+    const paint = (progress) => {
+      progressRef.current = progress;
+      applyBeats(beatsRef.current, ctaRef.current, progress);
+      if (progressBarRef.current) progressBarRef.current.style.width = `${progress * 100}%`;
+    };
+
+    if (frameMode) {
+      const canvas = canvasRef.current;
+      if (!canvas) return undefined;
+      const scrubber = createFrameScrubber(canvas);
+      let frame = 0;
+      const update = () => {
+        frame = 0;
+        const progress = readProgress(section, stage);
+        paint(progress);
+        scrubber.setProgress(progress);
+      };
+      const onScroll = () => {
+        if (!frame) frame = requestAnimationFrame(update);
+      };
+      update();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      return () => {
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onScroll);
+        if (frame) cancelAnimationFrame(frame);
+        scrubber.destroy();
+      };
+    }
+
+    const video = videoRef.current;
+    if (!video) return undefined;
     const scrubber = createVideoScrubber(video);
     const trigger = ScrollTrigger.create({
       trigger: section,
       start: 'top 64px',
-      end: () => (window.innerWidth < 768 ? '+=480%' : '+=640%'),
+      end: '+=640%',
       pin: stage,
       scrub: true,
       anticipatePin: 1,
       invalidateOnRefresh: true,
       onUpdate: (self) => {
-        progressRef.current = self.progress;
+        paint(self.progress);
         scrubber.setProgress(self.progress);
-        applyBeats(beatsRef.current, ctaRef.current, self.progress);
-        if (progressBarRef.current) progressBarRef.current.style.width = `${self.progress * 100}%`;
       },
     });
 
-    applyBeats(beatsRef.current, ctaRef.current, progressRef.current);
+    paint(progressRef.current);
     const refresh = window.setTimeout(() => ScrollTrigger.refresh(), 240);
 
     return () => {
@@ -89,7 +143,7 @@ export default function CinematicScrollExperience() {
       trigger.kill();
       scrubber.destroy();
     };
-  }, [reduced]);
+  }, [reduced, frameMode]);
 
   const skip = () => {
     const next = sectionRef.current?.nextElementSibling;
@@ -124,18 +178,26 @@ export default function CinematicScrollExperience() {
   }
 
   return (
-    <section ref={sectionRef} className="cinematic-scroll" aria-label="Experiencia cinematográfica de AUSAUTH">
-      <div ref={stageRef} className="cinematic-stage">
-        <video
-          ref={videoRef}
-          className="cinematic-video"
-          src="/cinematic/ausauth-cinematic.mp4"
-          poster="/cinematic/ausauth-cinematic-poster.png"
-          muted
-          playsInline
-          preload="auto"
-          onLoadedData={() => setVideoReady(true)}
-        />
+    <section
+      ref={sectionRef}
+      className={`cinematic-scroll${frameMode ? ' is-frames' : ''}`}
+      aria-label="Experiencia cinematográfica de AUSAUTH"
+    >
+      <div ref={stageRef} className={`cinematic-stage${frameMode ? ' is-sticky' : ''}`}>
+        {frameMode ? (
+          <canvas ref={canvasRef} className="cinematic-frames" />
+        ) : (
+          <video
+            ref={videoRef}
+            className="cinematic-video"
+            src="/cinematic/ausauth-cinematic.mp4"
+            poster="/cinematic/ausauth-cinematic-poster.png"
+            muted
+            playsInline
+            preload="auto"
+            onLoadedData={() => setVideoReady(true)}
+          />
+        )}
         {desktopScene ? (
           <div className="cinematic-canvas">
             <SceneCanvas camera={{ position: [0, 0, 5.4], fov: 42 }} dpr={[1, 1.5]} antialias>
@@ -153,7 +215,7 @@ export default function CinematicScrollExperience() {
         <div className="cinematic-progress" aria-hidden="true">
           <span ref={progressBarRef} />
         </div>
-        <span className="sr-only">{videoReady ? 'Video listo' : 'Cargando video'}</span>
+        <span className="sr-only">{frameMode || videoReady ? 'Secuencia lista' : 'Cargando video'}</span>
       </div>
     </section>
   );
